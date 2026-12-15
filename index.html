@@ -535,6 +535,11 @@
   .pet-shop-title { font-size: 21px; font-weight: 900; margin: 16px 0 10px; }
   .shop-item .s-count { font-size: 15px; color: #4361ee; background: #d8f3ff; border-radius: 999px; padding: 1px 11px; }
   .shop-item.shake { animation: shake .5s ease-in-out; }
+  .breed-preview { display: block; width: 104px; max-width: 100%; line-height: 0; }
+  .breed-preview svg { width: 100%; height: auto; display: block; }
+  .pet-name-tag { position: absolute; left: 10px; top: 10px; z-index: 6; background: rgba(255,255,255,.94);
+    border: 3px solid #ffb703; border-radius: 999px; padding: 5px 14px; font-size: 17px; font-weight: 900;
+    color: #7a4a00; box-shadow: 0 4px 0 rgba(91,74,138,.25); pointer-events: none; }
 
   /* ---------- two players: switch / race / turtle / steal ---------- */
   .player-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 4px; }
@@ -742,7 +747,7 @@
       <div class="mascot-wrap"><div class="mascot" id="homeMascot" aria-hidden="true"></div><span class="outfit" hidden></span></div>
       <div class="bubble" id="heroBubble">
         <span class="en">Hello, Yuanfang!</span> 原方你好呀 🦉<br/>我是猫头鹰老师，一起玩英语吧！
-        <small>答对有英语夸奖和积分，连对越多分越多 🔥</small>
+        <small>答对有英语夸奖和积分：简单题 ⭐+1 分，难一点的 ⭐+2 分</small>
       </div>
     </div>
 
@@ -750,7 +755,7 @@
 
     <h2 class="section-title" id="homeSectionTitle">🎈 选一个玩吧 <span class="wave-line"></span></h2>
     <div class="themes" id="themeGrid"></div>
-    <p class="module-note">每个大按钮都是一个单独的地方 🏠 难一点的短语、句子积分更多 ⭐ 简单单词积分少一点，敢挑战难的，分就多！</p>
+    <p class="module-note">每个大按钮都是一个单独的地方 🏠 简单单词答对 ⭐+1 分，短语、句子、跟读这些难一点的答对 ⭐+2 分，慢慢攒，攒够了买小房子、大房子 🏠</p>
   </section>
 
   <!-- ===== RACE / LEADERBOARD ===== -->
@@ -811,6 +816,7 @@
       </div>
       <div class="pet-bubble" id="petBubble">豆豆在等原方哦！</div>
       <div class="pet-stage" id="petStage">
+        <span class="pet-name-tag" id="petNameTag">🐶 小土狗「豆豆」陪伴中</span>
         <span class="pet-sun" aria-hidden="true">☀️</span>
         <span class="pet-cloud" aria-hidden="true">☁️</span>
         <span class="pet-birds" aria-hidden="true">🐦🦋</span>
@@ -863,7 +869,7 @@
       </div>
       <button class="steal-btn" id="petStealBtn" type="button" style="width:100%;margin-top:16px">🍖 第一名抢宠物粮<small id="petStealHint"></small></button>
       <div class="pet-inv" id="petInv"></div>
-      <div class="pet-shop-title">🐾 宠物领养中心（越稀有越贵，养多只可以切换陪伴）</div>
+      <div class="pet-shop-title">🐾 宠物领养中心（越稀有越贵，领养了大场景里立刻换成它的样子，点已领养的可以切换陪伴）</div>
       <div class="shop-grid" id="breedBox"></div>
       <div class="pet-shop-title">🛒 宠物大商店（用积分买，买了就摆进大场景）</div>
       <div class="shop-grid" id="petShopBox"></div>
@@ -973,7 +979,7 @@
     <div class="game-panel" id="gameStart">
       <div class="mascot-wrap"><div class="game-mascot" id="gameMascot" aria-hidden="true"></div><span class="outfit" hidden></span></div>
       <div class="game-title" id="gameReadyTitle">原方，准备好了吗？</div>
-      <p class="game-desc">一共 10 关，答对有夸奖和积分，连对积分加倍 🔥</p>
+      <p class="game-desc">一共 10 关，答对有夸奖和积分，简单题 ⭐+1 分，难一点的 ⭐+2 分</p>
       <div class="mode-row">
         <button class="mode-btn selected" id="modePicBtn" type="button"><span class="ico">🍎👆</span>看图选中文<small id="modePicSub">点水果、动物听英语<br/>再选它的中文意思</small></button>
         <button class="mode-btn" id="modeListenBtn" type="button"><span class="ico">👂</span>听音选图片<small id="modeListenSub">只听英语<br/>选出对的图片</small></button>
@@ -1026,7 +1032,7 @@
         <button class="role-btn selected" id="roleWatchBtn" type="button">▶️ 先听一遍<small>一句一句跟着听</small></button>
         <button class="role-btn" id="roleABtn" type="button">🅰️ 我当 A<small id="roleASub">我是老师</small></button>
         <button class="role-btn" id="roleBBtn" type="button">🅱️ 我当 B<small id="roleBSub">我是原方</small></button>
-        <button class="role-btn" id="roleFreeBtn" type="button">🎤 自由对话<small>自己回答，答对得分 ⭐+20</small></button>
+        <button class="role-btn" id="roleFreeBtn" type="button">🎤 自由对话<small>自己回答，答对得分 ⭐+2</small></button>
       </div>
 
       <div class="talk-stage">
@@ -1052,7 +1058,7 @@
       <button class="icon-btn back-btn" data-back type="button" aria-label="返回首页">⬅️ 首页</button>
       <div>
         <h2>六年级单词 📚</h2>
-        <div class="sub">人教版六年级上下册 · 点单词听发音，选中文意思，答对 ⭐+15 分</div>
+        <div class="sub">人教版六年级上下册 · 点单词听发音，选中文意思，答对 ⭐+2 分</div>
       </div>
     </div>
     <div class="themes" id="g6UnitGrid"></div>
@@ -1065,12 +1071,12 @@
       <button class="icon-btn back-btn" data-back type="button" aria-label="返回首页">⬅️ 首页</button>
       <div>
         <h2>重点句型 ✏️</h2>
-        <div class="sub">听一听，选词填空 / 选正确的句子，答对 ⭐+25 分</div>
+        <div class="sub">听一听，选词填空 / 选正确的句子，答对 ⭐+2 分</div>
       </div>
     </div>
     <div class="game-panel" id="sentStart">
       <div class="game-title">原源，句型挑战来啦！</div>
-      <p class="game-desc">一共 10 题，题目和选项都打乱啦 🎲<br/>每题自动发音，答对自动下一题，连对积分加倍 🔥</p>
+      <p class="game-desc">一共 10 题，题目和选项都打乱啦 🎲<br/>每题自动发音，答对自动下一题，答对 ⭐+2 分</p>
       <button class="song-btn" id="startSentBtn" type="button">🚀 开始挑战</button>
     </div>
     <div class="game-panel" id="sentPlay" hidden>
@@ -1102,12 +1108,12 @@
       <button class="icon-btn back-btn" data-back type="button" aria-label="返回首页">⬅️ 首页</button>
       <div>
         <h2>听力挑战 👂</h2>
-        <div class="sub">听句子选意思、选图片、选答句，答对 ⭐+20 分</div>
+        <div class="sub">听句子选意思、选图片、选答句，答对 ⭐+2 分</div>
       </div>
     </div>
     <div class="game-panel" id="listenStart">
       <div class="game-title">原源，耳朵准备好了吗？</div>
-      <p class="game-desc">一共 10 题，听力题型混合出 🎧<br/>每题自动播放，答对自动下一题，连对积分加倍 🔥</p>
+      <p class="game-desc">一共 10 题，听力题型混合出 🎧<br/>每题自动播放，答对自动下一题，答对 ⭐+2 分</p>
       <button class="song-btn" id="startListenBtn" type="button">🚀 开始听力</button>
     </div>
     <div class="game-panel" id="listenPlay" hidden>
@@ -1144,7 +1150,7 @@
     </div>
     <div class="game-panel" id="readStart">
       <div class="game-title" id="readReadyTitle">准备好了吗？</div>
-      <p class="game-desc" id="readDesc">一共 8 句，只按一次开始 🎤<br/>每句先听示范，再跟读，自动打分、自动下一句<br/>句子越难，积分越多 ⭐</p>
+      <p class="game-desc" id="readDesc">一共 8 句，只按一次开始 🎤<br/>每句先听示范，再跟读，自动打分、自动下一句<br/>读对一句 ⭐+2 分，慢慢攒 ⭐</p>
       <button class="song-btn" id="startReadBtn" type="button">🎤 开始跟读</button>
     </div>
     <div class="game-panel" id="readPlay" hidden>
@@ -1156,7 +1162,7 @@
       <div class="read-emoji" id="readEmoji">😊</div>
       <div class="read-sentence" id="readSentence">How are you?</div>
       <div class="read-zh" id="readZh">你好吗？</div>
-      <div style="margin-top:8px"><span class="pts-badge" id="readPtsBadge">⭐ 读对最多 +20 分</span></div>
+      <div style="margin-top:8px"><span class="pts-badge" id="readPtsBadge">⭐ 读对 +2 分</span></div>
       <div class="read-status" id="readStatus" aria-live="polite">听示范…👂</div>
       <div class="card-controls">
         <button class="act-btn btn-listen" id="readHearBtn" type="button"><span class="ico">🔊</span>听示范</button>
@@ -1294,8 +1300,8 @@ var THEMES = [
 ];
 
 /* ===== grade-6 content for Yuanyuan (PEP 六年级上下册) + young phrases =====
-   Difficulty points: simple young words +8, grade-6 words +15,
-   phrases +20, grade-6 sentences +25, reading up to +20/+30. */
+   Difficulty points: simple young words +1; grade-6 words, phrases,
+   sentences, spelling, listening and reading +2 (first try). */
 var G6_THEMES = [{"id": "g6-places", "en": "Places", "zh": "六年级单词 · 场所和方向", "grad": "linear-gradient(160deg,#4cc9f0,#4361ee)", "shadow": "#2f47b8", "trio": ["🏛️", "📮", "🎬"], "pts": 15, "words": [{"en": "science museum", "zh": "科学博物馆", "emoji": "🏛️", "ph": "/ˈsaɪəns mjuˈziːəm/", "ex": "Let's go to the science museum.", "exzh": "我们去科学博物馆吧。", "clip": "g6word-science-museum.mp3", "g6": true}, {"en": "post office", "zh": "邮局", "emoji": "📮", "ph": "/pəʊst ˈɒfɪs/", "ex": "The post office is near the school.", "exzh": "邮局在学校附近。", "clip": "g6word-post-office.mp3", "g6": true}, {"en": "bookstore", "zh": "书店", "emoji": "📚", "ph": "/ˈbʊkstɔː(r)/", "ex": "I want to buy a book at the bookstore.", "exzh": "我想在书店买一本书。", "clip": "g6word-bookstore.mp3", "g6": true}, {"en": "cinema", "zh": "电影院", "emoji": "🎬", "ph": "/ˈsɪnəmə/", "ex": "We are going to the cinema tonight.", "exzh": "我们今晚要去电影院。", "clip": "g6word-cinema.mp3", "g6": true}, {"en": "hospital", "zh": "医院", "emoji": "🏥", "ph": "/ˈhɒspɪtl/", "ex": "The hospital is next to the park.", "exzh": "医院在公园旁边。", "clip": "g6word-hospital.mp3", "g6": true}, {"en": "crossing", "zh": "十字路口", "emoji": "🚦", "ph": "/ˈkrɒsɪŋ/", "ex": "Turn left at the crossing.", "exzh": "在十字路口向左转。", "clip": "g6word-crossing.mp3", "g6": true}, {"en": "library", "zh": "图书馆", "emoji": "📖", "ph": "/ˈlaɪbrəri/", "ex": "Please be quiet in the library.", "exzh": "在图书馆请保持安静。", "clip": "g6word-library.mp3", "g6": true}, {"en": "supermarket", "zh": "超市", "emoji": "🛒", "ph": "/ˈsuːpəmɑːkɪt/", "ex": "Mum buys fruit at the supermarket.", "exzh": "妈妈在超市买水果。", "clip": "g6word-supermarket.mp3", "g6": true}, {"en": "restaurant", "zh": "餐馆", "emoji": "🍽️", "ph": "/ˈrestrɒnt/", "ex": "Let's eat at the restaurant.", "exzh": "我们在餐馆吃饭吧。", "clip": "g6word-restaurant.mp3", "g6": true}, {"en": "university", "zh": "大学", "emoji": "🎓", "ph": "/ˌjuːnɪˈvɜːsəti/", "ex": "My sister studies at a university.", "exzh": "我姐姐在一所大学学习。", "clip": "g6word-university.mp3", "g6": true}, {"en": "station", "zh": "车站", "emoji": "🚉", "ph": "/ˈsteɪʃn/", "ex": "The station is far from here.", "exzh": "车站离这里很远。", "clip": "g6word-station.mp3", "g6": true}]}, {"id": "g6-travel", "en": "Travel", "zh": "六年级单词 · 交通和旅行", "grad": "linear-gradient(160deg,#80ed99,#38b000)", "shadow": "#2b8a00", "trio": ["🚇", "✈️", "🚆"], "pts": 15, "words": [{"en": "subway", "zh": "地铁", "emoji": "🚇", "ph": "/ˈsʌbweɪ/", "ex": "I go to school by subway.", "exzh": "我乘地铁去学校。", "clip": "g6word-subway.mp3", "g6": true}, {"en": "plane", "zh": "飞机", "emoji": "✈️", "ph": "/pleɪn/", "ex": "We will go to Beijing by plane.", "exzh": "我们将乘飞机去北京。", "clip": "g6word-plane.mp3", "g6": true}, {"en": "train", "zh": "火车", "emoji": "🚆", "ph": "/treɪn/", "ex": "The train is very fast.", "exzh": "火车非常快。", "clip": "g6word-train.mp3", "g6": true}, {"en": "ship", "zh": "轮船", "emoji": "🚢", "ph": "/ʃɪp/", "ex": "They travel by ship.", "exzh": "他们乘轮船旅行。", "clip": "g6word-ship.mp3", "g6": true}, {"en": "taxi", "zh": "出租车", "emoji": "🚕", "ph": "/ˈtæksi/", "ex": "Let's take a taxi.", "exzh": "我们打车吧。", "clip": "g6word-taxi.mp3", "g6": true}, {"en": "traffic", "zh": "交通", "emoji": "🚗", "ph": "/ˈtræfɪk/", "ex": "Look at the traffic lights.", "exzh": "看交通信号灯。", "clip": "g6word-traffic.mp3", "g6": true}, {"en": "trip", "zh": "旅行", "emoji": "🧳", "ph": "/trɪp/", "ex": "We are going to take a trip.", "exzh": "我们要去旅行。", "clip": "g6word-trip.mp3", "g6": true}, {"en": "travel", "zh": "旅行；出行", "emoji": "🌍", "ph": "/ˈtrævl/", "ex": "I like to travel with my family.", "exzh": "我喜欢和家人一起旅行。", "clip": "g6word-travel.mp3", "g6": true}, {"en": "visit", "zh": "拜访；参观", "emoji": "👋", "ph": "/ˈvɪzɪt/", "ex": "I will visit my grandparents tomorrow.", "exzh": "我明天要去看望爷爷奶奶。", "clip": "g6word-visit.mp3", "g6": true}, {"en": "ticket", "zh": "票", "emoji": "🎫", "ph": "/ˈtɪkɪt/", "ex": "I need two tickets.", "exzh": "我需要两张票。", "clip": "g6word-ticket.mp3", "g6": true}, {"en": "map", "zh": "地图", "emoji": "🗺️", "ph": "/mæp/", "ex": "Look at the map, please.", "exzh": "请看地图。", "clip": "g6word-map.mp3", "g6": true}]}, {"id": "g6-weekend", "en": "Weekend Plans", "zh": "六年级单词 · 周末计划", "grad": "linear-gradient(160deg,#ff8fab,#ff5d8f)", "shadow": "#d63d6e", "trio": ["🎞️", "📕", "🌙"], "pts": 15, "words": [{"en": "evening", "zh": "晚上", "emoji": "🌆", "ph": "/ˈiːvnɪŋ/", "ex": "We watch TV in the evening.", "exzh": "我们晚上看电视。", "clip": "g6word-evening.mp3", "g6": true}, {"en": "tonight", "zh": "今晚", "emoji": "🌙", "ph": "/təˈnaɪt/", "ex": "What are you going to do tonight?", "exzh": "你今晚打算做什么？", "clip": "g6word-tonight.mp3", "g6": true}, {"en": "tomorrow", "zh": "明天", "emoji": "🌅", "ph": "/təˈmɒrəʊ/", "ex": "See you tomorrow.", "exzh": "明天见。", "clip": "g6word-tomorrow.mp3", "g6": true}, {"en": "next week", "zh": "下周", "emoji": "📅", "ph": "/nekst wiːk/", "ex": "We will have a test next week.", "exzh": "我们下周有考试。", "clip": "g6word-next-week.mp3", "g6": true}, {"en": "dictionary", "zh": "词典", "emoji": "📕", "ph": "/ˈdɪkʃənri/", "ex": "I need a new dictionary.", "exzh": "我需要一本新词典。", "clip": "g6word-dictionary.mp3", "g6": true}, {"en": "comic book", "zh": "漫画书", "emoji": "💥", "ph": "/ˈkɒmɪk bʊk/", "ex": "He likes comic books.", "exzh": "他喜欢漫画书。", "clip": "g6word-comic-book.mp3", "g6": true}, {"en": "word book", "zh": "单词书", "emoji": "📗", "ph": "/wɜːd bʊk/", "ex": "Read the word book every day.", "exzh": "每天读单词书。", "clip": "g6word-word-book.mp3", "g6": true}, {"en": "postcard", "zh": "明信片", "emoji": "✉️", "ph": "/ˈpəʊstkɑːd/", "ex": "I am going to send a postcard.", "exzh": "我要寄一张明信片。", "clip": "g6word-postcard.mp3", "g6": true}, {"en": "lesson", "zh": "课", "emoji": "🎹", "ph": "/ˈlesn/", "ex": "I have a piano lesson on Sunday.", "exzh": "我周日有钢琴课。", "clip": "g6word-lesson.mp3", "g6": true}, {"en": "space", "zh": "太空", "emoji": "🚀", "ph": "/speɪs/", "ex": "I want to travel in space.", "exzh": "我想去太空旅行。", "clip": "g6word-space.mp3", "g6": true}, {"en": "film", "zh": "电影", "emoji": "🎞️", "ph": "/fɪlm/", "ex": "Let's see a film this weekend.", "exzh": "这周末我们去看电影吧。", "clip": "g6word-film.mp3", "g6": true}, {"en": "half price", "zh": "半价", "emoji": "🏷️", "ph": "/hɑːf praɪs/", "ex": "The books are half price today.", "exzh": "今天这些书半价。", "clip": "g6word-half-price.mp3", "g6": true}]}, {"id": "g6-feelings", "en": "Feelings", "zh": "六年级单词 · 感觉和健康", "grad": "linear-gradient(160deg,#ffb703,#fb8500)", "shadow": "#d96f00", "trio": ["😊", "😠", "🤒"], "pts": 15, "words": [{"en": "angry", "zh": "生气的", "emoji": "😠", "ph": "/ˈæŋɡri/", "ex": "Don't be angry.", "exzh": "不要生气。", "clip": "g6word-angry.mp3", "g6": true}, {"en": "afraid", "zh": "害怕的", "emoji": "😨", "ph": "/əˈfreɪd/", "ex": "The cat is afraid of the dog.", "exzh": "猫害怕狗。", "clip": "g6word-afraid.mp3", "g6": true}, {"en": "sad", "zh": "难过的", "emoji": "😢", "ph": "/sæd/", "ex": "She is sad today.", "exzh": "她今天很难过。", "clip": "g6word-sad.mp3", "g6": true}, {"en": "worried", "zh": "担心的", "emoji": "😟", "ph": "/ˈwʌrid/", "ex": "Mum is worried about me.", "exzh": "妈妈很担心我。", "clip": "g6word-worried.mp3", "g6": true}, {"en": "happy", "zh": "开心的", "emoji": "😊", "ph": "/ˈhæpi/", "ex": "We are happy at school.", "exzh": "我们在学校很开心。", "clip": "g6word-happy.mp3", "g6": true}, {"en": "ill", "zh": "生病的", "emoji": "🤒", "ph": "/ɪl/", "ex": "He is ill today.", "exzh": "他今天生病了。", "clip": "g6word-ill.mp3", "g6": true}, {"en": "wrong", "zh": "有毛病的；不对的", "emoji": "❓", "ph": "/rɒŋ/", "ex": "What's wrong with you?", "exzh": "你怎么了？", "clip": "g6word-wrong.mp3", "g6": true}, {"en": "exercise", "zh": "锻炼", "emoji": "🏃", "ph": "/ˈeksəsaɪz/", "ex": "You should do more exercise.", "exzh": "你应该多锻炼。", "clip": "g6word-exercise.mp3", "g6": true}, {"en": "sound", "zh": "听起来", "emoji": "🔊", "ph": "/saʊnd/", "ex": "That sounds great!", "exzh": "那听起来太棒了！", "clip": "g6word-sound.mp3", "g6": true}, {"en": "shall", "zh": "将要；要不要", "emoji": "🤔", "ph": "/ʃæl/", "ex": "Shall we go to the park?", "exzh": "我们去公园好吗？", "clip": "g6word-shall.mp3", "g6": true}, {"en": "healthy", "zh": "健康的", "emoji": "🥗", "ph": "/ˈhelθi/", "ex": "Eat vegetables and stay healthy.", "exzh": "吃蔬菜，保持健康。", "clip": "g6word-healthy.mp3", "g6": true}]}, {"id": "g6-past", "en": "Last Weekend", "zh": "六年级单词 · 过去和变化", "grad": "linear-gradient(160deg,#b388ff,#7b2cbf)", "shadow": "#5a189a", "trio": ["🚴", "🏸", "💭"], "pts": 15, "words": [{"en": "ago", "zh": "以前", "emoji": "⏳", "ph": "/əˈɡəʊ/", "ex": "Two years ago, I was short.", "exzh": "两年前我很矮。", "clip": "g6word-ago.mp3", "g6": true}, {"en": "cycling", "zh": "骑自行车", "emoji": "🚴", "ph": "/ˈsaɪklɪŋ/", "ex": "I went cycling yesterday.", "exzh": "我昨天去骑自行车了。", "clip": "g6word-cycling.mp3", "g6": true}, {"en": "ice-skate", "zh": "滑冰", "emoji": "⛸️", "ph": "/ˈaɪs skeɪt/", "ex": "I could ice-skate last winter.", "exzh": "去年冬天我会滑冰。", "clip": "g6word-ice-skate.mp3", "g6": true}, {"en": "badminton", "zh": "羽毛球", "emoji": "🏸", "ph": "/ˈbædmɪntən/", "ex": "We played badminton last weekend.", "exzh": "我们上周末打了羽毛球。", "clip": "g6word-badminton.mp3", "g6": true}, {"en": "shadow", "zh": "影子", "emoji": "👥", "ph": "/ˈʃædəʊ/", "ex": "My shadow is longer in the afternoon.", "exzh": "下午我的影子更长。", "clip": "g6word-shadow.mp3", "g6": true}, {"en": "faster", "zh": "更快的", "emoji": "💨", "ph": "/ˈfɑːstə(r)/", "ex": "He runs faster than me.", "exzh": "他跑得比我快。", "clip": "g6word-faster.mp3", "g6": true}, {"en": "dream", "zh": "梦；梦想", "emoji": "💭", "ph": "/driːm/", "ex": "I had an interesting dream.", "exzh": "我做了一个有趣的梦。", "clip": "g6word-dream.mp3", "g6": true}, {"en": "gym", "zh": "体育馆", "emoji": "🏟️", "ph": "/dʒɪm/", "ex": "There was no gym in my school before.", "exzh": "以前我们学校没有体育馆。", "clip": "g6word-gym.mp3", "g6": true}, {"en": "mice", "zh": "老鼠（复数）", "emoji": "🐭", "ph": "/maɪs/", "ex": "The mice are afraid of the cat.", "exzh": "老鼠害怕猫。", "clip": "g6word-mice.mp3", "g6": true}, {"en": "ant", "zh": "蚂蚁", "emoji": "🐜", "ph": "/ænt/", "ex": "The ant is small but strong.", "exzh": "蚂蚁虽小但很强壮。", "clip": "g6word-ant.mp3", "g6": true}, {"en": "grass", "zh": "草", "emoji": "🌿", "ph": "/ɡrɑːs/", "ex": "Don't walk on the grass.", "exzh": "不要踩草地。", "clip": "g6word-grass.mp3", "g6": true}, {"en": "chase", "zh": "追赶", "emoji": "🐱", "ph": "/tʃeɪs/", "ex": "The cat chases the mice.", "exzh": "猫追赶老鼠。", "clip": "g6word-chase.mp3", "g6": true}]}, {"id": "g6-compare", "en": "Taller & Stronger", "zh": "六年级单词 · 比较级", "grad": "linear-gradient(160deg,#ff9f68,#f3722c)", "shadow": "#c2521b", "trio": ["📏", "🐘", "💪"], "pts": 15, "words": [{"en": "taller", "zh": "更高的", "emoji": "📏", "ph": "/ˈtɔːlə(r)/", "ex": "I'm taller than my brother.", "exzh": "我比我弟弟高。", "clip": "g6word-taller.mp3", "g6": true}, {"en": "shorter", "zh": "更矮的；更短的", "emoji": "✂️", "ph": "/ˈʃɔːtə(r)/", "ex": "My hair is shorter than hers.", "exzh": "我的头发比她的短。", "clip": "g6word-shorter.mp3", "g6": true}, {"en": "longer", "zh": "更长的", "emoji": "🐍", "ph": "/ˈlɒŋɡə(r)/", "ex": "The snake is longer than the fish.", "exzh": "蛇比鱼长。", "clip": "g6word-longer.mp3", "g6": true}, {"en": "older", "zh": "年纪更大的", "emoji": "👴", "ph": "/ˈəʊldə(r)/", "ex": "Grandpa is older than Dad.", "exzh": "爷爷比爸爸年纪大。", "clip": "g6word-older.mp3", "g6": true}, {"en": "younger", "zh": "年纪更小的", "emoji": "🧒", "ph": "/ˈjʌŋɡə(r)/", "ex": "My sister is younger than me.", "exzh": "我妹妹比我小。", "clip": "g6word-younger.mp3", "g6": true}, {"en": "bigger", "zh": "更大的", "emoji": "🐘", "ph": "/ˈbɪɡə(r)/", "ex": "The elephant is bigger than the horse.", "exzh": "大象比马大。", "clip": "g6word-bigger.mp3", "g6": true}, {"en": "smaller", "zh": "更小的", "emoji": "🐜", "ph": "/ˈsmɔːlə(r)/", "ex": "An ant is smaller than a cat.", "exzh": "蚂蚁比猫小。", "clip": "g6word-smaller.mp3", "g6": true}, {"en": "heavier", "zh": "更重的", "emoji": "⚖️", "ph": "/ˈheviə(r)/", "ex": "I'm heavier than last year.", "exzh": "我比去年重了。", "clip": "g6word-heavier.mp3", "g6": true}, {"en": "thinner", "zh": "更瘦的", "emoji": "🌾", "ph": "/ˈθɪnə(r)/", "ex": "She is thinner than before.", "exzh": "她比以前瘦了。", "clip": "g6word-thinner.mp3", "g6": true}, {"en": "stronger", "zh": "更强壮的", "emoji": "💪", "ph": "/ˈstrɒŋɡə(r)/", "ex": "He is stronger than me.", "exzh": "他比我强壮。", "clip": "g6word-stronger.mp3", "g6": true}]}];
 var G6_PHRASE_THEME = {"id": "g6-phrases", "en": "Phrases", "zh": "六年级常用短语", "pts": 20, "grad": "linear-gradient(160deg,#80ed99,#38b000)", "shadow": "#2b8a00", "trio": ["💬", "⭐", "🎯"], "words": [{"en": "go to the cinema", "zh": "去看电影", "emoji": "🎬", "ex": "Let's go to the cinema tonight.", "exzh": "今晚我们去看电影吧。", "clip": "g6phrase-go-to-the-cinema.mp3", "g6": true}, {"en": "take a trip", "zh": "去旅行", "emoji": "🧳", "ex": "We will take a trip next week.", "exzh": "我们下周要去旅行。", "clip": "g6phrase-take-a-trip.mp3", "g6": true}, {"en": "next weekend", "zh": "下周末", "emoji": "📅", "ex": "What will you do next weekend?", "exzh": "你下周末要做什么？", "clip": "g6phrase-next-weekend.mp3", "g6": true}, {"en": "turn left", "zh": "向左转", "emoji": "⬅️", "ex": "Turn left at the crossing.", "exzh": "在十字路口向左转。", "clip": "g6phrase-turn-left.mp3", "g6": true}, {"en": "turn right", "zh": "向右转", "emoji": "➡️", "ex": "Turn right at the hospital.", "exzh": "在医院处向右转。", "clip": "g6phrase-turn-right.mp3", "g6": true}, {"en": "go straight", "zh": "直行", "emoji": "⬆️", "ex": "Go straight and you can see it.", "exzh": "直行你就能看到它。", "clip": "g6phrase-go-straight.mp3", "g6": true}, {"en": "by bus", "zh": "乘公共汽车", "emoji": "🚌", "ex": "I go to school by bus.", "exzh": "我乘公共汽车去学校。", "clip": "g6phrase-by-bus.mp3", "g6": true}, {"en": "by subway", "zh": "乘地铁", "emoji": "🚇", "ex": "She goes to work by subway.", "exzh": "她乘地铁去上班。", "clip": "g6phrase-by-subway.mp3", "g6": true}, {"en": "on foot", "zh": "步行", "emoji": "🚶", "ex": "I come to school on foot.", "exzh": "我步行来学校。", "clip": "g6phrase-on-foot.mp3", "g6": true}, {"en": "be going to", "zh": "打算；将要", "emoji": "🔮", "ex": "I am going to see a film.", "exzh": "我打算去看电影。", "clip": "g6phrase-be-going-to.mp3", "g6": true}, {"en": "have a cold", "zh": "感冒", "emoji": "🤧", "ex": "He has a cold today.", "exzh": "他今天感冒了。", "clip": "g6phrase-have-a-cold.mp3", "g6": true}, {"en": "see a doctor", "zh": "看医生", "emoji": "🩺", "ex": "You should see a doctor.", "exzh": "你应该去看医生。", "clip": "g6phrase-see-a-doctor.mp3", "g6": true}, {"en": "do homework", "zh": "做作业", "emoji": "📝", "ex": "I do homework after dinner.", "exzh": "晚饭后我做作业。", "clip": "g6phrase-do-homework.mp3", "g6": true}, {"en": "read a book", "zh": "读书", "emoji": "📖", "ex": "She reads a book every evening.", "exzh": "她每天晚上读书。", "clip": "g6phrase-read-a-book.mp3", "g6": true}, {"en": "play football", "zh": "踢足球", "emoji": "⚽", "ex": "We play football on Sunday.", "exzh": "我们周日踢足球。", "clip": "g6phrase-play-football.mp3", "g6": true}, {"en": "last weekend", "zh": "上周末", "emoji": "🗓️", "ex": "What did you do last weekend?", "exzh": "你上周末做了什么？", "clip": "g6phrase-last-weekend.mp3", "g6": true}, {"en": "yesterday", "zh": "昨天", "emoji": "🌤️", "ex": "I visited my friend yesterday.", "exzh": "我昨天去看望了朋友。", "clip": "g6phrase-yesterday.mp3", "g6": true}, {"en": "the day before yesterday", "zh": "前天", "emoji": "⏪", "ex": "It rained the day before yesterday.", "exzh": "前天下雨了。", "clip": "g6phrase-the-day-before-yesterday.mp3", "g6": true}, {"en": "this weekend", "zh": "这周末", "emoji": "🎉", "ex": "We will see a film this weekend.", "exzh": "这周末我们要去看电影。", "clip": "g6phrase-this-weekend.mp3", "g6": true}, {"en": "go shopping", "zh": "去购物", "emoji": "🛍️", "ex": "Mum is going shopping tomorrow.", "exzh": "妈妈明天去购物。", "clip": "g6phrase-go-shopping.mp3", "g6": true}, {"en": "watch TV", "zh": "看电视", "emoji": "📺", "ex": "Don't watch TV too much.", "exzh": "不要看太多电视。", "clip": "g6phrase-watch-tv.mp3", "g6": true}, {"en": "wash clothes", "zh": "洗衣服", "emoji": "👕", "ex": "I washed clothes yesterday.", "exzh": "我昨天洗了衣服。", "clip": "g6phrase-wash-clothes.mp3", "g6": true}, {"en": "clean the room", "zh": "打扫房间", "emoji": "🧹", "ex": "Let's clean the room together.", "exzh": "我们一起打扫房间吧。", "clip": "g6phrase-clean-the-room.mp3", "g6": true}, {"en": "ride a bike", "zh": "骑自行车", "emoji": "🚲", "ex": "I rode a bike last Sunday.", "exzh": "我上周日骑了自行车。", "clip": "g6phrase-ride-a-bike.mp3", "g6": true}, {"en": "go fishing", "zh": "去钓鱼", "emoji": "🎣", "ex": "Dad went fishing yesterday.", "exzh": "爸爸昨天去钓鱼了。", "clip": "g6phrase-go-fishing.mp3", "g6": true}, {"en": "take pictures", "zh": "拍照", "emoji": "📸", "ex": "We took many pictures.", "exzh": "我们拍了很多照片。", "clip": "g6phrase-take-pictures.mp3", "g6": true}, {"en": "buy a dictionary", "zh": "买词典", "emoji": "📕", "ex": "I am going to buy a dictionary.", "exzh": "我打算买一本词典。", "clip": "g6phrase-buy-a-dictionary.mp3", "g6": true}, {"en": "send a postcard", "zh": "寄明信片", "emoji": "✉️", "ex": "She will send a postcard to me.", "exzh": "她会寄一张明信片给我。", "clip": "g6phrase-send-a-postcard.mp3", "g6": true}, {"en": "do exercise", "zh": "做运动", "emoji": "🏃", "ex": "We do exercise every morning.", "exzh": "我们每天早上做运动。", "clip": "g6phrase-do-exercise.mp3", "g6": true}, {"en": "drink water", "zh": "喝水", "emoji": "💧", "ex": "Drink more water, please.", "exzh": "请多喝水。", "clip": "g6phrase-drink-water.mp3", "g6": true}, {"en": "get up", "zh": "起床", "emoji": "🌅", "ex": "I get up at seven.", "exzh": "我七点起床。", "clip": "g6phrase-get-up.mp3", "g6": true}, {"en": "go to bed", "zh": "上床睡觉", "emoji": "🛏️", "ex": "I go to bed at nine.", "exzh": "我九点上床睡觉。", "clip": "g6phrase-go-to-bed.mp3", "g6": true}]};
 var YOUNG_PHRASE_THEME = {"id": "young-phrases", "en": "Daily Phrases", "zh": "日常短语", "pts": 20, "grad": "linear-gradient(160deg,#80ed99,#38b000)", "shadow": "#2b8a00", "trio": ["💬", "🌅", "🙏"], "words": [{"en": "Hello!", "zh": "你好！", "emoji": "👋", "clip": "phrase-hello.mp3"}, {"en": "Good morning!", "zh": "早上好！", "emoji": "🌅", "clip": "phrase-good-morning.mp3"}, {"en": "How are you?", "zh": "你好吗？", "emoji": "😊", "clip": "phrase-how-are-you.mp3"}, {"en": "I'm fine, thank you.", "zh": "我很好，谢谢。", "emoji": "💖", "clip": "phrase-im-fine-thank-you.mp3"}, {"en": "Thank you!", "zh": "谢谢你！", "emoji": "🙏", "clip": "phrase-thank-you.mp3"}, {"en": "Nice to meet you!", "zh": "很高兴认识你！", "emoji": "🤝", "clip": "phrase-nice-to-meet-you.mp3"}, {"en": "What's your name?", "zh": "你叫什么名字？", "emoji": "🏷️", "clip": "phrase-whats-your-name.mp3"}, {"en": "My name is Yuanfang.", "zh": "我叫原方。", "emoji": "🧒", "clip": "phrase-my-name-yf.mp3"}, {"en": "Please.", "zh": "请。", "emoji": "🌸", "clip": "phrase-please.mp3"}, {"en": "Sorry.", "zh": "对不起。", "emoji": "🥺", "clip": "phrase-sorry.mp3"}, {"en": "Goodbye!", "zh": "再见！", "emoji": "🌈", "clip": "phrase-goodbye.mp3"}, {"en": "See you!", "zh": "回头见！", "emoji": "👀", "clip": "phrase-see-you.mp3"}, {"en": "Let's play!", "zh": "我们一起玩吧！", "emoji": "🎈", "clip": "phrase-lets-play.mp3"}, {"en": "I like it.", "zh": "我喜欢它。", "emoji": "❤️", "clip": "phrase-i-like-it.mp3"}, {"en": "Sit down.", "zh": "坐下。", "emoji": "🪑", "clip": "phrase-sit-down.mp3"}, {"en": "Stand up.", "zh": "站起来。", "emoji": "🧍", "clip": "phrase-stand-up.mp3"}, {"en": "Come here.", "zh": "到这里来。", "emoji": "👉", "clip": "phrase-come-here.mp3"}, {"en": "Well done!", "zh": "做得好！", "emoji": "🏆", "clip": "phrase-well-done.mp3"}]};
@@ -1470,114 +1476,115 @@ var WORD_PRAISE_TEMPLATES = [
   "Perfect, Yuanfang! {W}! I'm so proud of you!"
 ];
 var LEVELS = [
-  { need:0,    emoji:"🌱", title:"小小探险家" },
-  { need:100,  emoji:"🔍", title:"单词小猎手" },
-  { need:250,  emoji:"🛡️", title:"英语小勇士" },
-  { need:450,  emoji:"🎧", title:"听力小明星" },
-  { need:700,  emoji:"🎤", title:"口语小达人" },
-  { need:1000, emoji:"🏆", title:"英语小冠军" },
-  { need:1500, emoji:"👑", title:"超级英语王" }
+  { need:0,   emoji:"🌱", title:"小小探险家" },
+  { need:50,  emoji:"🔍", title:"单词小猎手" },
+  { need:120, emoji:"🛡️", title:"英语小勇士" },
+  { need:220, emoji:"🎧", title:"听力小明星" },
+  { need:350, emoji:"🎤", title:"口语小达人" },
+  { need:550, emoji:"🏆", title:"英语小冠军" },
+  { need:800, emoji:"👑", title:"超级英语王" }
 ];
 var SHOP_OUTFITS = [
   { id:"none",   emoji:"🦉", name:"不戴帽子", cost:0 },
-  { id:"bow",    emoji:"🎀", name:"粉色蝴蝶结", cost:60 },
-  { id:"hat",    emoji:"🎩", name:"魔术师帽", cost:100 },
-  { id:"shades", emoji:"🕶️", name:"酷酷墨镜", cost:150 },
-  { id:"crown",  emoji:"👑", name:"国王皇冠", cost:250 },
-  { id:"unicorn",emoji:"🦄", name:"独角兽", cost:350 }
+  { id:"bow",    emoji:"🎀", name:"粉色蝴蝶结", cost:25 },
+  { id:"hat",    emoji:"🎩", name:"魔术师帽", cost:40 },
+  { id:"shades", emoji:"🕶️", name:"酷酷墨镜", cost:60 },
+  { id:"crown",  emoji:"👑", name:"国王皇冠", cost:100 },
+  { id:"unicorn",emoji:"🦄", name:"独角兽", cost:140 }
 ];
-/* pet puppy 豆豆: adopt at 150 lifetime points, care for it with shop items */
-var PET_ADOPT_NEED = 150;
+/* pet puppy 豆豆: adopt at 40 lifetime points, care for it with shop items */
+var PET_ADOPT_NEED = 40;
 var PET_ITEMS = [
-  { id:"food",  emoji:"🍖", name:"宠物粮",   cost:20, kind:"use",  hunger:35, happy:10,
+  { id:"food",  emoji:"🍖", name:"宠物粮",   cost:5, kind:"use",  hunger:35, happy:10,
     clip:"puppy-thanks-1", text:"Thank you, Yuanfang! Yummy yummy!", bubble:"<span class='en'>Thank you, Yuanfang! Yummy!</span> 好好吃！" },
-  { id:"bone",  emoji:"🦴", name:"骨头",     cost:15, kind:"use",  hunger:20, happy:15,
+  { id:"bone",  emoji:"🦴", name:"骨头",     cost:4, kind:"use",  hunger:20, happy:15,
     clip:"puppy-thanks-2", text:"Mmm! So yummy! Thank you, Yuanfang!", bubble:"<span class='en'>Mmm! So yummy!</span> 骨头真香！" },
-  { id:"water", emoji:"💧", name:"清水",     cost:10, kind:"use",  thirst:45,
+  { id:"water", emoji:"💧", name:"清水",     cost:2, kind:"use",  thirst:45,
     clip:"puppy-drink", text:"Thank you, Yuanfang! Glug glug glug!", bubble:"<span class='en'>Glug glug!</span> 不渴啦，谢谢原方！" },
-  { id:"milk",  emoji:"🥛", name:"牛奶",     cost:15, kind:"use",  hunger:15, thirst:20, happy:10,
+  { id:"milk",  emoji:"🥛", name:"牛奶",     cost:4, kind:"use",  hunger:15, thirst:20, happy:10,
     clip:"puppy-milk", text:"Mmm, milk! Thank you, Yuanfang!", bubble:"<span class='en'>Mmm, milk!</span> 牛奶好好喝！" },
-  { id:"soap",  emoji:"🧼", name:"洗澡用品", cost:20, kind:"use",  happy:25,
+  { id:"soap",  emoji:"🧼", name:"洗澡用品", cost:5, kind:"use",  happy:25,
     clip:"puppy-bath", text:"Splash splash! Thank you, Yuanfang! I'm so clean!", bubble:"<span class='en'>Splash splash!</span> 洗得香香的！" },
-  { id:"ball",  emoji:"⚽", name:"小球",     cost:30, kind:"toy",
+  { id:"ball",  emoji:"⚽", name:"小球",     cost:12, kind:"toy",
     bubble:"有小球啦，可以和豆豆玩啦！" },
-  { id:"plush", emoji:"🧸", name:"毛绒玩具", cost:50, kind:"toy",
+  { id:"plush", emoji:"🧸", name:"毛绒玩具", cost:20, kind:"toy",
     bubble:"毛绒玩具陪豆豆一起玩！" },
-  { id:"bed",   emoji:"🛏️", name:"宠物窝",   cost:80, kind:"toy",
+  { id:"bed",   emoji:"🛏️", name:"宠物窝",   cost:30, kind:"toy",
     bubble:"豆豆有自己的小窝啦！" },
   /* houses: small -> big upgrade, shown large in the scene */
-  { id:"house-small", emoji:"🏠", name:"小房子", cost:300, kind:"house", tier:1,
+  { id:"house-small", emoji:"🏠", name:"小房子", cost:800, kind:"house", tier:1,
     bubble:"🏠 豆豆有小房子啦！下雨也不怕啦！" },
-  { id:"house-big",   emoji:"🏡", name:"大房子", cost:800, kind:"house", tier:2,
+  { id:"house-big",   emoji:"🏡", name:"大房子", cost:2000, kind:"house", tier:2,
     bubble:"🏡 大房子好漂亮！豆豆是小富翁啦！" },
   /* house & yard decorations: bought ones appear in the big scene */
-  { id:"curtain", emoji:"🪟", name:"窗帘",     cost:80,  kind:"decor", bubble:"🪟 窗帘挂上啦，房子更温馨啦！" },
-  { id:"rug",     emoji:"🧶", name:"彩虹地毯", cost:90,  kind:"decor", bubble:"🧶 彩虹地毯软软的，豆豆最爱趴在上面！" },
-  { id:"lamp",    emoji:"💡", name:"小台灯",   cost:100, kind:"decor", bubble:"💡 台灯亮啦，晚上也不黑啦！" },
-  { id:"mailbox", emoji:"📬", name:"小邮箱",   cost:70,  kind:"decor", bubble:"📬 小邮箱装好啦，可以收信啦！" },
-  { id:"yard",    emoji:"🌳", name:"院子大树", cost:120, kind:"decor", bubble:"🌳 院子里有大树，夏天好凉快！" },
-  { id:"garden",  emoji:"🌷", name:"小花园",   cost:140, kind:"decor", bubble:"🌷 花园开花啦，好香呀！" },
-  { id:"lights",  emoji:"✨", name:"彩灯串",   cost:160, kind:"decor", bubble:"✨ 彩灯一闪一闪，像星星一样！" },
-  { id:"swing",   emoji:"🎠", name:"小秋千",   cost:180, kind:"decor", bubble:"🎠 秋千荡呀荡，豆豆开心极啦！" },
-  { id:"pool",    emoji:"🏊", name:"小泳池",   cost:220, kind:"decor", bubble:"🏊 小泳池里玩水，凉快凉快！" },
+  { id:"curtain", emoji:"🪟", name:"窗帘",     cost:30,  kind:"decor", bubble:"🪟 窗帘挂上啦，房子更温馨啦！" },
+  { id:"rug",     emoji:"🧶", name:"彩虹地毯", cost:35,  kind:"decor", bubble:"🧶 彩虹地毯软软的，豆豆最爱趴在上面！" },
+  { id:"lamp",    emoji:"💡", name:"小台灯",   cost:40, kind:"decor", bubble:"💡 台灯亮啦，晚上也不黑啦！" },
+  { id:"mailbox", emoji:"📬", name:"小邮箱",   cost:25,  kind:"decor", bubble:"📬 小邮箱装好啦，可以收信啦！" },
+  { id:"yard",    emoji:"🌳", name:"院子大树", cost:45, kind:"decor", bubble:"🌳 院子里有大树，夏天好凉快！" },
+  { id:"garden",  emoji:"🌷", name:"小花园",   cost:55, kind:"decor", bubble:"🌷 花园开花啦，好香呀！" },
+  { id:"lights",  emoji:"✨", name:"彩灯串",   cost:60, kind:"decor", bubble:"✨ 彩灯一闪一闪，像星星一样！" },
+  { id:"swing",   emoji:"🎠", name:"小秋千",   cost:70, kind:"decor", bubble:"🎠 秋千荡呀荡，豆豆开心极啦！" },
+  { id:"pool",    emoji:"🏊", name:"小泳池",   cost:90, kind:"decor", bubble:"🏊 小泳池里玩水，凉快凉快！" },
   /* clothes: worn in the scene, tap owned clothes to change */
-  { id:"bowtie",     emoji:"🎀", name:"蝴蝶结", cost:80,  kind:"clothes", bubble:"🎀 蝴蝶结戴上啦，好可爱！" },
-  { id:"scarf",      emoji:"🧣", name:"小围巾", cost:100, kind:"clothes", bubble:"🧣 围巾暖暖的，不怕冷啦！" },
-  { id:"pet-hat",    emoji:"🎩", name:"小礼帽", cost:120, kind:"clothes", bubble:"🎩 小礼帽戴上，像小绅士！" },
-  { id:"sweater",    emoji:"👕", name:"小毛衣", cost:160, kind:"clothes", bubble:"👕 毛衣穿上啦，软软的！" },
-  { id:"dress",      emoji:"👗", name:"小裙子", cost:200, kind:"clothes", bubble:"👗 小裙子转个圈，好漂亮！" },
-  { id:"sunglasses", emoji:"🕶️", name:"酷墨镜", cost:180, kind:"clothes", bubble:"🕶️ 墨镜戴上，酷酷的！" },
-  { id:"cape",       emoji:"🦸", name:"小披风", cost:240, kind:"clothes", bubble:"🦸 披风飞起来，豆豆是小英雄！" },
-  { id:"pet-crown",  emoji:"👑", name:"小皇冠", cost:300, kind:"clothes", bubble:"👑 皇冠戴上，豆豆是国王啦！" },
+  { id:"bowtie",     emoji:"🎀", name:"蝴蝶结", cost:30,  kind:"clothes", bubble:"🎀 蝴蝶结戴上啦，好可爱！" },
+  { id:"scarf",      emoji:"🧣", name:"小围巾", cost:40, kind:"clothes", bubble:"🧣 围巾暖暖的，不怕冷啦！" },
+  { id:"pet-hat",    emoji:"🎩", name:"小礼帽", cost:45, kind:"clothes", bubble:"🎩 小礼帽戴上，像小绅士！" },
+  { id:"sweater",    emoji:"👕", name:"小毛衣", cost:60, kind:"clothes", bubble:"👕 毛衣穿上啦，软软的！" },
+  { id:"dress",      emoji:"👗", name:"小裙子", cost:80, kind:"clothes", bubble:"👗 小裙子转个圈，好漂亮！" },
+  { id:"sunglasses", emoji:"🕶️", name:"酷墨镜", cost:70, kind:"clothes", bubble:"🕶️ 墨镜戴上，酷酷的！" },
+  { id:"cape",       emoji:"🦸", name:"小披风", cost:90, kind:"clothes", bubble:"🦸 披风飞起来，豆豆是小英雄！" },
+  { id:"pet-crown",  emoji:"👑", name:"小皇冠", cost:120, kind:"clothes", bubble:"👑 皇冠戴上，豆豆是国王啦！" },
   /* more toys */
-  { id:"tennis",     emoji:"🎾", name:"网球",   cost:40,  kind:"toy", bubble:"🎾 网球滚呀滚，快追呀！" },
-  { id:"rope",       emoji:"🪢", name:"拔河绳", cost:50,  kind:"toy", bubble:"🪢 拔河绳拉呀拉，加油！" },
-  { id:"frisbee",    emoji:"🥏", name:"飞盘",   cost:60,  kind:"toy", bubble:"🥏 飞盘飞出去啦，接住！" },
-  { id:"skateboard", emoji:"🛹", name:"滑板",   cost:150, kind:"toy", bubble:"🛹 滑板滑起来，太酷啦！" },
+  { id:"tennis",     emoji:"🎾", name:"网球",   cost:15,  kind:"toy", bubble:"🎾 网球滚呀滚，快追呀！" },
+  { id:"rope",       emoji:"🪢", name:"拔河绳", cost:20,  kind:"toy", bubble:"🪢 拔河绳拉呀拉，加油！" },
+  { id:"frisbee",    emoji:"🥏", name:"飞盘",   cost:25,  kind:"toy", bubble:"🥏 飞盘飞出去啦，接住！" },
+  { id:"skateboard", emoji:"🛹", name:"滑板",   cost:60, kind:"toy", bubble:"🛹 滑板滑起来，太酷啦！" },
   /* outings: pay each trip, animated scene */
-  { id:"outing-park",      emoji:"🌳", name:"去公园",   cost:30, kind:"outing", scene:"park",
+  { id:"outing-park",      emoji:"🌳", name:"去公园",   cost:10, kind:"outing", scene:"park",
     cap:"公园里跑呀跑！", en:"Yay! The park is so fun!" },
-  { id:"outing-picnic",    emoji:"🧺", name:"去野餐",   cost:40, kind:"outing", scene:"picnic",
+  { id:"outing-picnic",    emoji:"🧺", name:"去野餐",   cost:15, kind:"outing", scene:"picnic",
     cap:"树下野餐，好好吃！", en:"Yummy! A picnic under the tree!" },
-  { id:"outing-beach",     emoji:"🏖️", name:"去海边",   cost:50, kind:"outing", scene:"beach",
+  { id:"outing-beach",     emoji:"🏖️", name:"去海边",   cost:20, kind:"outing", scene:"beach",
     cap:"海边玩水啦！", en:"Wow! The beach! I love the sea!" },
-  { id:"outing-zoo",       emoji:"🦁", name:"去动物园", cost:60, kind:"outing", scene:"zoo",
+  { id:"outing-zoo",       emoji:"🦁", name:"去动物园", cost:25, kind:"outing", scene:"zoo",
     cap:"动物园里好多动物！", en:"Look! So many animals at the zoo!" },
-  { id:"outing-amusement", emoji:"🎡", name:"去游乐场", cost:80, kind:"outing", scene:"amusement",
+  { id:"outing-amusement", emoji:"🎡", name:"去游乐场", cost:30, kind:"outing", scene:"amusement",
     cap:"游乐场太好玩啦！", en:"Whee! The amusement park is amazing!" }
 ];
 /* adoptable breeds: rarer = more points. Basic puppy unlocks free at
-   150 lifetime points (as before); other breeds cost spendable points.
-   Own many, tap to switch who keeps you company. */
+   40 lifetime points; other breeds cost spendable points. Every breed
+   looks clearly different in the big scene (colour, ears, body, size),
+   and buying / switching one swaps the big pet immediately. */
 var BREEDS = [
-  { id:"basic",   kind:"dog", breed:"小土狗", name:"",       emoji:"🐶", cost:0,    rare:"⭐",
-    body:"#f4a259", head:"#f7b267", ear:"#8a4b21", belly:"#ffe8d6", spot:"#c97b3d" },
-  { id:"teddy",   kind:"dog", breed:"泰迪",   name:"巧克力", emoji:"🐩", cost:300,  rare:"⭐⭐",
-    body:"#a9714b", head:"#b9835a", ear:"#7c4a2d", belly:"#e8c39e", spot:"#8a5a3b" },
-  { id:"corgi",   kind:"dog", breed:"柯基",   name:"短腿",   emoji:"🐕", cost:400,  rare:"⭐⭐",
-    body:"#e8913a", head:"#f2a65a", ear:"#c96a1e", belly:"#fff3e0", spot:"#ffffff", pointy:true },
-  { id:"golden",  kind:"dog", breed:"金毛",   name:"大黄",   emoji:"🦮", cost:500,  rare:"⭐⭐⭐",
-    body:"#e8b34b", head:"#f2c96b", ear:"#c98f2e", belly:"#fff0c9", spot:"#d9a441" },
-  { id:"shiba",   kind:"dog", breed:"柴犬",   name:"柴柴",   emoji:"🐕‍🦺", cost:600,  rare:"⭐⭐⭐",
-    body:"#d97b36", head:"#e8913a", ear:"#a8551f", belly:"#fff3e0", spot:"#ffffff", pointy:true },
-  { id:"border",  kind:"dog", breed:"边牧",   name:"聪聪",   emoji:"🐶", cost:800,  rare:"⭐⭐⭐⭐",
-    body:"#3a3a4a", head:"#4a4a5e", ear:"#22222e", belly:"#ffffff", spot:"#ffffff" },
-  { id:"husky",   kind:"dog", breed:"哈士奇", name:"二哈",   emoji:"🐺", cost:900,  rare:"⭐⭐⭐⭐",
-    body:"#8a93a6", head:"#aab3c5", ear:"#5a6274", belly:"#ffffff", spot:"#4a5164", pointy:true },
-  { id:"alaska",  kind:"dog", breed:"阿拉斯加", name:"雪球", emoji:"🐺", cost:1000, rare:"⭐⭐⭐⭐⭐",
-    body:"#6b7280", head:"#9ca3af", ear:"#4b5563", belly:"#f9fafb", spot:"#374151", pointy:true, big:true },
-  { id:"orange-cat", kind:"cat", breed:"橘猫", name:"橘子",   emoji:"🐱", cost:350,  rare:"⭐⭐",
-    body:"#f2a65a", head:"#f7b267", ear:"#d97b36", belly:"#fff3e0", spot:"#e8913a" },
-  { id:"cow-cat",    kind:"cat", breed:"奶牛猫", name:"奶牛", emoji:"🐄", cost:450,  rare:"⭐⭐⭐",
-    body:"#ffffff", head:"#ffffff", ear:"#333333", belly:"#ffffff", spot:"#333333" },
-  { id:"british",    kind:"cat", breed:"英短", name:"蓝胖",   emoji:"🐱", cost:600,  rare:"⭐⭐⭐",
-    body:"#8a93a6", head:"#9aa3b5", ear:"#6b7280", belly:"#e5e7eb", spot:"#6b7280" },
-  { id:"siamese",    kind:"cat", breed:"暹罗猫", name:"煤球", emoji:"🐱", cost:700,  rare:"⭐⭐⭐⭐",
-    body:"#e8dcc8", head:"#d9c8a9", ear:"#4a3728", belly:"#f5efe0", spot:"#4a3728" },
-  { id:"persian",    kind:"cat", breed:"波斯猫", name:"公主", emoji:"🐱", cost:800,  rare:"⭐⭐⭐⭐",
-    body:"#f5efe6", head:"#faf5ec", ear:"#e0d4c0", belly:"#ffffff", spot:"#e8dcc8", fluffy:true },
-  { id:"ragdoll",    kind:"cat", breed:"布偶猫", name:"棉花糖", emoji:"🐱", cost:1500, rare:"⭐⭐⭐⭐⭐",
-    body:"#f0e6da", head:"#f7efe3", ear:"#8a6d5a", belly:"#ffffff", spot:"#a98a72", fluffy:true }
+  { id:"basic",   kind:"dog", breed:"小土狗", name:"",       emoji:"🐶", cost:0,   rare:"⭐", scale:0.94,
+    body:"#f4a259", head:"#f7b267", ear:"#8a4b21", belly:"#ffe8d6", spot:"#c97b3d", collar:"#ff5d8f" },
+  { id:"teddy",   kind:"dog", breed:"泰迪",   name:"巧克力", emoji:"🐩", cost:80,  rare:"⭐⭐", scale:0.74,
+    body:"#7c4a2d", head:"#8a5a3b", ear:"#5d3620", belly:"#c99b76", spot:"#6b3f24", collar:"#ffd93d" },
+  { id:"corgi",   kind:"dog", breed:"柯基",   name:"短腿",   emoji:"🐕", cost:100, rare:"⭐⭐", scale:0.98,
+    body:"#e8913a", head:"#f2a65a", ear:"#c96a1e", belly:"#ffffff", spot:"#ffffff", collar:"#06d6a0" },
+  { id:"golden",  kind:"dog", breed:"金毛",   name:"大黄",   emoji:"🦮", cost:130, rare:"⭐⭐⭐", scale:1.08,
+    body:"#f2c96b", head:"#f7d98a", ear:"#d9a441", belly:"#fff6dd", spot:"#e8b34b", collar:"#4361ee" },
+  { id:"shiba",   kind:"dog", breed:"柴犬",   name:"柴柴",   emoji:"🐕", cost:150, rare:"⭐⭐⭐", scale:0.9,
+    body:"#d95f26", head:"#e06a2e", ear:"#a83e14", belly:"#fff3e0", spot:"#ffffff", collar:"#e63946" },
+  { id:"border",  kind:"dog", breed:"边牧",   name:"聪聪",   emoji:"🐶", cost:200, rare:"⭐⭐⭐⭐", scale:1.0,
+    body:"#2b2b38", head:"#2b2b38", ear:"#17171f", belly:"#ffffff", spot:"#ffffff", collar:"#4cc9f0" },
+  { id:"husky",   kind:"dog", breed:"哈士奇", name:"二哈",   emoji:"🐺", cost:230, rare:"⭐⭐⭐⭐", scale:1.05,
+    body:"#7d879c", head:"#ffffff", ear:"#4a5164", belly:"#ffffff", spot:"#4a5164", collar:"#7b2cbf" },
+  { id:"alaska",  kind:"dog", breed:"阿拉斯加", name:"雪球", emoji:"🐺", cost:280, rare:"⭐⭐⭐⭐⭐", scale:1.24,
+    body:"#5b6472", head:"#ffffff", ear:"#3d434f", belly:"#ffffff", spot:"#3d434f", collar:"#fb8500" },
+  { id:"orange-cat", kind:"cat", breed:"橘猫", name:"橘子",   emoji:"🐱", cost:90,  rare:"⭐⭐", scale:0.9,
+    body:"#f2994a", head:"#f7a95c", ear:"#d97b36", belly:"#fff3e0", spot:"#d96f1e", collar:"#ff5d8f" },
+  { id:"cow-cat",    kind:"cat", breed:"奶牛猫", name:"奶牛", emoji:"🐄", cost:120, rare:"⭐⭐⭐", scale:0.9,
+    body:"#ffffff", head:"#ffffff", ear:"#222222", belly:"#ffffff", spot:"#222222", collar:"#e63946" },
+  { id:"british",    kind:"cat", breed:"英短", name:"蓝胖",   emoji:"🐱", cost:150, rare:"⭐⭐⭐", scale:0.98,
+    body:"#7d8aa5", head:"#8a99b5", ear:"#5d6b85", belly:"#dbe2ef", spot:"#5d6b85", collar:"#ffd93d" },
+  { id:"siamese",    kind:"cat", breed:"暹罗猫", name:"煤球", emoji:"🐱", cost:180, rare:"⭐⭐⭐⭐", scale:0.88,
+    body:"#e8dcc8", head:"#efe3cd", ear:"#3d2b1f", belly:"#f5efe0", spot:"#3d2b1f", collar:"#06d6a0" },
+  { id:"persian",    kind:"cat", breed:"波斯猫", name:"公主", emoji:"🐱", cost:210, rare:"⭐⭐⭐⭐", scale:1.0,
+    body:"#f7f1e3", head:"#fdf8ee", ear:"#e0d4c0", belly:"#ffffff", spot:"#e8dcc8", collar:"#ff8fab" },
+  { id:"ragdoll",    kind:"cat", breed:"布偶猫", name:"棉花糖", emoji:"🐱", cost:360, rare:"⭐⭐⭐⭐⭐", scale:1.06,
+    body:"#f3ead9", head:"#faf3e6", ear:"#6e5546", belly:"#ffffff", spot:"#8a6d5a", collar:"#4cc9f0" }
 ];
 function breedOf(id){
   return BREEDS.filter(function(b){ return b.id === id; })[0] || BREEDS[0];
@@ -1596,10 +1603,10 @@ var PUPPY_HELLOS = [
 ];
 var SHOP_BGS = [
   { id:"rainbow", emoji:"🌈", name:"彩虹天空", cost:0 },
-  { id:"candy",   emoji:"🍭", name:"糖果粉", cost:80 },
-  { id:"ocean",   emoji:"🐳", name:"海洋蓝", cost:120 },
-  { id:"forest",  emoji:"🌳", name:"森林绿", cost:120 },
-  { id:"galaxy",  emoji:"✨", name:"星空紫", cost:200 }
+  { id:"candy",   emoji:"🍭", name:"糖果粉", cost:30 },
+  { id:"ocean",   emoji:"🐳", name:"海洋蓝", cost:45 },
+  { id:"forest",  emoji:"🌳", name:"森林绿", cost:45 },
+  { id:"galaxy",  emoji:"✨", name:"星空紫", cost:80 }
 ];
 
 /* ================= state (saved on this device, refresh keeps it) ================= */
@@ -1610,7 +1617,7 @@ var todayCorrect = 0, chestsOpenedToday = 0, savedDay = "";
 var songRewardDay = "";
 var ownedOutfits = ["none"], ownedBgs = ["rainbow"];
 var equippedOutfit = "none", equippedBg = "rainbow";
-var stickers = [], stickerIdx = 0, nextMilestone = 100;
+var stickers = [], stickerIdx = 0, nextMilestone = 50;
 var learned = {};           // "themeId:en" -> true
 var themeDone = {};         // themeId -> true (sticker already given)
 var recRewarded = {};       // "themeId:en" -> true (follow-read points given once)
@@ -1999,7 +2006,7 @@ function applySnapshot(s){
   }
   if(pointsDay !== todayKey()){ pointsDay = todayKey(); todayPoints = 0; }
   stickerIdx = stickers.length;
-  nextMilestone = (Math.floor(totalEarned / 100) + 1) * 100;
+  nextMilestone = (Math.floor(totalEarned / 50) + 1) * 50;
 }
 function saveGame(){
   playerStore[currentPlayer] = snapshot();
@@ -2128,10 +2135,10 @@ function addPoints(n, fromEl, label){
     var lvAfter = levelInfo().cur;
     if(lvAfter.need > lvBefore.need) celebrateLevelUp(lvAfter);
     while(totalEarned >= nextMilestone){
-      nextMilestone += 100;
+      nextMilestone += 50;
       (function(m){ setTimeout(function(){
         giveSticker("原方集满 " + m + " 分啦！");
-      }, 1500); })(nextMilestone - 100);
+      }, 1500); })(nextMilestone - 50);
     }
   } else {
     $("starCount").textContent = points;
@@ -2140,17 +2147,19 @@ function addPoints(n, fromEl, label){
   saveGame();
   updateRewardUI();
 }
-/* every correct answer: streak grows, points multiply, daily goal fills */
+/* every correct answer earns slowly: simple words +1, harder work
+   (phrases / sentences / spelling / listening / reading, which pass
+   basePts >= 15) +2 on the first try, +1 after a retry. Streaks earn
+   praise, not multiplied points, so houses take real saving-up. */
 function awardCorrect(fromEl, firstTry, basePts){
   if(savedDay !== todayKey()){
     savedDay = todayKey(); todayCorrect = 0; chestsOpenedToday = 0;
   }
   streak++; totalCorrect++; todayCorrect++;
   if(streak > bestStreak) bestStreak = streak;
-  var mult = streak >= 8 ? 4 : streak >= 5 ? 3 : streak >= 3 ? 2 : 1;
-  var base = basePts || 8;   // simple word +8; phrases/sentences pass more
-  var pts = Math.round(base * (firstTry ? 1 : 0.6)) * mult;
-  addPoints(pts, fromEl, "+" + pts + (mult > 1 ? " 🔥x" + mult : ""));
+  var mult = 1;
+  var pts = ((basePts || 0) >= 15 && firstTry) ? 2 : 1;
+  addPoints(pts, fromEl, "+" + pts);
   if(chestReady()) setTimeout(function(){
     toast("🎁 原方，宝箱可以开啦！去「积分比赛」里点宝箱！");
   }, 2600);
@@ -2178,7 +2187,7 @@ function updateRewardUI(){
   $("streakPill").classList.toggle("streak-hot", streak >= 3);
   var rpStreak = $("rpStreak");
   rpStreak.textContent = streak >= 2
-    ? "🔥 连对 " + streak + " 题" + (streak >= 3 ? "，积分加倍！" : "！")
+    ? "🔥 连对 " + streak + " 题，太厉害啦！"
     : "🔥 连对 0 题";
   rpStreak.classList.toggle("hot", streak >= 3);
   $("rpToday").textContent = "🎯 今日答对 " + todayCorrect + " 题";
@@ -2322,7 +2331,7 @@ function openChest(){
     setTimeout(function(){ giveSticker("原方打开了宝箱！"); }, 700);
     saveGame(); updateRewardUI();
   } else {
-    var bonus = 40 + Math.floor(Math.random() * 6) * 10;   // 40..90
+    var bonus = 3 + Math.floor(Math.random() * 3);   // 3..5
     rewardText = "得到 " + bonus + " 积分！";
     showPraiseBanner("🎁 宝箱打开啦！", rewardText);
     playVoice("chest-yf.mp3", { fallback:"Wow, Yuanfang! You opened the treasure chest!" });
@@ -2400,40 +2409,113 @@ function buyOrEquip(kind, id){
 }
 
 /* ================= pet puppy 豆豆 ================= */
+/* Every breed is drawn to look clearly different in the big scene:
+   teddy = tiny dark-chocolate curls, corgi = long body + stub legs +
+   huge pointy ears, golden = big pale-gold with long floppy ears,
+   shiba = red with a curled tail, border = black-and-white blaze,
+   husky/alaska = grey mask + blue eyes (alaska much bigger + fluffy). */
 function dogSVG(b){
-  var earL = b.pointy
-    ? '<g class="dog-ear"><path d="M34 62 L26 8 L66 40 Z" fill="' + b.ear + '"/></g>'
-    : '<g class="dog-ear"><ellipse cx="42" cy="88" rx="21" ry="46" fill="' + b.ear + '" transform="rotate(14 42 88)"/></g>';
-  var earR = b.pointy
-    ? '<g class="dog-ear"><path d="M150 62 L158 8 L118 40 Z" fill="' + b.ear + '"/></g>'
-    : '<g class="dog-ear"><ellipse cx="142" cy="88" rx="21" ry="46" fill="' + b.ear + '" transform="rotate(-14 142 88)"/></g>';
+  var id = b.id;
+  var pointy = id === "corgi" || id === "shiba" || id === "border"
+    || id === "husky" || id === "alaska";
+  var earL, earR;
+  if(id === "teddy"){
+    earL = '<g class="dog-ear"><circle cx="40" cy="66" r="24" fill="' + b.ear + '"/><circle cx="34" cy="50" r="15" fill="' + b.body + '"/></g>';
+    earR = '<g class="dog-ear"><circle cx="144" cy="66" r="24" fill="' + b.ear + '"/><circle cx="150" cy="50" r="15" fill="' + b.body + '"/></g>';
+  } else if(pointy){
+    var tall = id === "corgi" ? -14 : 6;   // corgi ears stand extra tall
+    earL = '<g class="dog-ear"><path d="M36 64 L24 ' + tall + ' L70 38 Z" fill="' + b.ear + '"/><path d="M42 52 L36 ' + (tall + 18) + ' L60 40 Z" fill="#ffb3c9"/></g>';
+    earR = '<g class="dog-ear"><path d="M148 64 L160 ' + tall + ' L114 38 Z" fill="' + b.ear + '"/><path d="M142 52 L148 ' + (tall + 18) + ' L124 40 Z" fill="#ffb3c9"/></g>';
+  } else {
+    var earRy = id === "golden" ? 58 : 46;   // golden ears hang longer
+    earL = '<g class="dog-ear"><ellipse cx="40" cy="92" rx="21" ry="' + earRy + '" fill="' + b.ear + '" transform="rotate(14 40 92)"/></g>';
+    earR = '<g class="dog-ear"><ellipse cx="144" cy="92" rx="21" ry="' + earRy + '" fill="' + b.ear + '" transform="rotate(-14 144 92)"/></g>';
+  }
+  var tail;
+  if(id === "corgi"){
+    tail = '<g class="dog-tail"><circle cx="238" cy="140" r="17" fill="#ffffff"/></g>';
+  } else if(id === "teddy"){
+    tail = '<g class="dog-tail"><circle cx="234" cy="132" r="19" fill="' + b.ear + '"/></g>';
+  } else if(id === "shiba" || id === "husky" || id === "alaska"){
+    tail = '<g class="dog-tail"><path d="M226 150 Q282 146 280 96 Q278 62 246 64 Q224 66 228 90 Q231 108 250 104 Q236 122 218 128 Z" fill="' + b.spot + '"/></g>';
+  } else if(id === "golden"){
+    tail = '<g class="dog-tail"><path d="M230 150 Q292 140 290 84 Q258 88 232 118 Q246 132 230 150Z" fill="' + b.ear + '"/></g>';
+  } else if(id === "border"){
+    tail = '<g class="dog-tail"><path d="M232 148 Q284 130 280 80 Q254 90 228 122 Z" fill="' + b.body + '"/><circle cx="276" cy="88" r="13" fill="#ffffff"/></g>';
+  } else {
+    tail = '<g class="dog-tail"><path d="M232 148 Q282 128 278 82 Q252 92 228 122 Z" fill="' + b.spot + '"/></g>';
+  }
+  var bodyRx = id === "corgi" ? 100 : 84;
+  var legH = id === "corgi" ? 20 : 38;
+  var legY = 206 - legH;
+  var fluff = "";
+  if(id === "teddy" || id === "alaska"){
+    fluff = '<circle cx="84" cy="128" r="30" fill="' + b.body + '"/><circle cx="218" cy="128" r="32" fill="' + b.body + '"/>'
+      + '<circle cx="150" cy="106" r="30" fill="' + b.body + '"/>';
+  }
+  var saddle = (id === "husky" || id === "alaska" || id === "border")
+    ? '<ellipse cx="168" cy="126" rx="62" ry="34" fill="' + b.spot + '" opacity=".9"/>' : "";
+  var chest = (id === "border" || id === "corgi")
+    ? '<ellipse cx="104" cy="158" rx="34" ry="42" fill="#ffffff"/>' : "";
+  var curls = id === "teddy"
+    ? '<circle cx="58" cy="46" r="17" fill="' + b.body + '"/><circle cx="92" cy="34" r="19" fill="' + b.body + '"/><circle cx="126" cy="46" r="17" fill="' + b.body + '"/>' : "";
+  var mask = "";
+  if(id === "husky" || id === "alaska"){
+    mask = '<path d="M34 84 Q36 30 92 28 Q148 30 150 84 Q128 58 108 66 Q92 50 76 66 Q56 58 34 84Z" fill="' + b.spot + '"/>'
+      + '<circle cx="68" cy="62" r="7" fill="#ffffff"/><circle cx="116" cy="62" r="7" fill="#ffffff"/>';
+  } else if(id === "border"){
+    mask = '<path d="M80 30 L104 30 L100 104 Q92 112 84 104 Z" fill="#ffffff"/>';
+  } else if(id === "shiba" || id === "corgi"){
+    mask = '<ellipse cx="92" cy="112" rx="42" ry="32" fill="#ffffff"/>';
+  }
+  var eye = (id === "husky" || id === "alaska") ? "#1d9bf0" : "#33304d";
   return '<svg viewBox="0 0 300 235" width="100%" role="img" aria-label="' + b.breed + '">'
   + '<g class="dog-all">'
-  + '<g class="dog-tail"><path d="M232 148 Q282 128 278 82 Q252 92 228 122 Z" fill="' + b.spot + '"/></g>'
-  + '<ellipse cx="98" cy="206" rx="21" ry="13" fill="' + b.body + '"/><ellipse cx="196" cy="206" rx="21" ry="13" fill="' + b.body + '"/>'
-  + '<rect x="82" y="168" width="30" height="38" rx="14" fill="' + b.body + '"/><rect x="182" y="168" width="30" height="38" rx="14" fill="' + b.body + '"/>'
-  + '<ellipse cx="152" cy="152" rx="84" ry="56" fill="' + b.body + '"/>'
-  + '<ellipse cx="152" cy="168" rx="52" ry="36" fill="' + b.belly + '"/>'
-  + '<circle cx="196" cy="128" r="20" fill="' + b.spot + '" opacity=".65"/>'
+  + tail
+  + '<ellipse cx="98" cy="208" rx="21" ry="12" fill="' + b.body + '"/><ellipse cx="196" cy="208" rx="21" ry="12" fill="' + b.body + '"/>'
+  + '<rect x="82" y="' + legY + '" width="30" height="' + legH + '" rx="13" fill="' + b.body + '"/><rect x="182" y="' + legY + '" width="30" height="' + legH + '" rx="13" fill="' + b.body + '"/>'
+  + '<ellipse cx="152" cy="152" rx="' + bodyRx + '" ry="56" fill="' + b.body + '"/>'
+  + saddle + fluff
+  + '<ellipse cx="152" cy="170" rx="52" ry="35" fill="' + b.belly + '"/>'
+  + chest
+  + (saddle || chest ? '' : '<circle cx="198" cy="128" r="20" fill="' + b.spot + '" opacity=".65"/>')
   + '<g class="dog-head">' + earL + earR
   + '<circle cx="92" cy="88" r="60" fill="' + b.head + '"/>'
-  + '<ellipse cx="118" cy="66" rx="26" ry="24" fill="' + b.spot + '" opacity=".55"/>'
+  + curls + mask
   + '<ellipse cx="92" cy="116" rx="34" ry="26" fill="' + b.belly + '"/>'
-  + '<g class="dog-eye"><circle cx="68" cy="80" r="9" fill="#33304d"/><circle cx="71" cy="76" r="3.2" fill="#fff"/></g>'
-  + '<g class="dog-eye"><circle cx="116" cy="80" r="9" fill="#33304d"/><circle cx="119" cy="76" r="3.2" fill="#fff"/></g>'
+  + '<g class="dog-eye"><circle cx="68" cy="80" r="9.5" fill="' + eye + '"/><circle cx="71" cy="76" r="3.2" fill="#fff"/></g>'
+  + '<g class="dog-eye"><circle cx="116" cy="80" r="9.5" fill="' + eye + '"/><circle cx="119" cy="76" r="3.2" fill="#fff"/></g>'
   + '<ellipse cx="92" cy="106" rx="13" ry="10" fill="#33304d"/>'
   + '<path d="M92 116 Q92 128 78 130 M92 116 Q92 128 106 130" stroke="' + b.ear + '" stroke-width="4" fill="none" stroke-linecap="round"/>'
   + '<path class="dog-tongue" d="M82 130 Q92 152 102 130 Q92 137 82 130Z" fill="#ff8fab"/>'
   + '<circle cx="48" cy="106" r="10" fill="#ffb3c9" opacity=".9"/><circle cx="136" cy="106" r="10" fill="#ffb3c9" opacity=".9"/>'
   + '</g>'
-  + '<path d="M52 138 Q92 158 132 138 L128 154 Q92 172 56 154 Z" fill="#ff5d8f"/>'
+  + '<path d="M52 138 Q92 158 132 138 L128 154 Q92 172 56 154 Z" fill="' + b.collar + '"/>'
   + '<circle cx="92" cy="162" r="10" fill="#ffd93d" stroke="#d96f00" stroke-width="3"/>'
   + '</g></svg>';
 }
 function catSVG(b){
-  var fluff = b.fluffy
-    ? '<circle cx="60" cy="120" r="34" fill="' + b.body + '"/><circle cx="210" cy="120" r="38" fill="' + b.body + '"/>'
-      + '<circle cx="92" cy="40" r="30" fill="' + b.head + '"/>' : '';
+  var id = b.id;
+  var fluffy = id === "persian" || id === "ragdoll";
+  var fluff = fluffy
+    ? '<circle cx="58" cy="122" r="36" fill="' + b.body + '"/><circle cx="212" cy="122" r="40" fill="' + b.body + '"/>'
+      + '<circle cx="92" cy="38" r="32" fill="' + b.head + '"/><circle cx="48" cy="80" r="26" fill="' + b.head + '"/><circle cx="136" cy="80" r="26" fill="' + b.head + '"/>' : '';
+  var patches = "";
+  if(id === "cow-cat"){
+    patches = '<circle cx="196" cy="126" r="30" fill="' + b.spot + '"/><circle cx="112" cy="168" r="22" fill="' + b.spot + '"/>'
+      + '<ellipse cx="58" cy="66" rx="30" ry="34" fill="' + b.spot + '"/>';
+  } else if(id === "orange-cat" || id === "british"){
+    patches = '<path d="M150 104 Q158 128 150 152 M182 108 Q190 130 182 154 M214 118 Q220 138 212 158" stroke="' + b.spot + '" stroke-width="9" fill="none" stroke-linecap="round" opacity=".8"/>'
+      + '<path d="M66 36 Q70 50 66 62 M92 30 Q96 46 92 60 M118 36 Q122 50 118 62" stroke="' + b.spot + '" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>';
+  } else if(id === "siamese"){
+    patches = '<ellipse cx="92" cy="94" rx="40" ry="42" fill="' + b.spot + '"/>'
+      + '<rect x="84" y="182" width="28" height="26" rx="12" fill="' + b.spot + '"/><rect x="180" y="182" width="28" height="26" rx="12" fill="' + b.spot + '"/>';
+  } else if(id === "ragdoll"){
+    patches = '<ellipse cx="52" cy="72" rx="26" ry="36" fill="' + b.spot + '" opacity=".85"/><ellipse cx="132" cy="72" rx="26" ry="36" fill="' + b.spot + '" opacity=".85"/>';
+  }
+  var eye = id === "siamese" || id === "ragdoll" ? "#1d9bf0"
+    : id === "british" ? "#f59e0b" : "#2b8a00";
+  var muzzle = id === "siamese" ? "#5a4232" : b.belly;
   return '<svg viewBox="0 0 300 235" width="100%" role="img" aria-label="' + b.breed + '">'
   + '<g class="dog-all">'
   + '<g class="dog-tail"><path d="M228 160 Q286 150 282 84 Q262 78 254 108 Q248 140 218 140 Z" fill="' + b.spot + '"/></g>'
@@ -2441,22 +2523,21 @@ function catSVG(b){
   + '<rect x="84" y="170" width="28" height="36" rx="13" fill="' + b.body + '"/><rect x="180" y="170" width="28" height="36" rx="13" fill="' + b.body + '"/>'
   + '<ellipse cx="150" cy="154" rx="82" ry="54" fill="' + b.body + '"/>'
   + '<ellipse cx="150" cy="170" rx="50" ry="34" fill="' + b.belly + '"/>'
-  + '<circle cx="198" cy="130" r="19" fill="' + b.spot + '" opacity=".8"/>'
   + fluff
   + '<g class="dog-head">'
   + '<g class="dog-ear"><path d="M42 58 L34 6 L78 34 Z" fill="' + b.ear + '"/><path d="M48 48 L44 20 L66 36 Z" fill="#ffb3c9"/></g>'
   + '<g class="dog-ear"><path d="M142 58 L150 6 L106 34 Z" fill="' + b.ear + '"/><path d="M136 48 L140 20 L118 36 Z" fill="#ffb3c9"/></g>'
   + '<circle cx="92" cy="88" r="58" fill="' + b.head + '"/>'
-  + '<ellipse cx="120" cy="62" rx="24" ry="22" fill="' + b.spot + '" opacity=".75"/>'
-  + '<ellipse cx="92" cy="114" rx="32" ry="24" fill="' + b.belly + '"/>'
-  + '<g class="dog-eye"><ellipse cx="68" cy="82" rx="8" ry="11" fill="#2b8a00"/><circle cx="71" cy="78" r="3" fill="#fff"/></g>'
-  + '<g class="dog-eye"><ellipse cx="116" cy="82" rx="8" ry="11" fill="#2b8a00"/><circle cx="119" cy="78" r="3" fill="#fff"/></g>'
+  + patches
+  + '<ellipse cx="92" cy="114" rx="32" ry="24" fill="' + muzzle + '"/>'
+  + '<g class="dog-eye"><ellipse cx="68" cy="82" rx="8.5" ry="11.5" fill="' + eye + '"/><circle cx="71" cy="78" r="3" fill="#fff"/></g>'
+  + '<g class="dog-eye"><ellipse cx="116" cy="82" rx="8.5" ry="11.5" fill="' + eye + '"/><circle cx="119" cy="78" r="3" fill="#fff"/></g>'
   + '<path d="M86 104 L98 104 L92 112 Z" fill="#ff8fab"/>'
   + '<path d="M92 112 Q92 122 80 124 M92 112 Q92 122 104 124" stroke="#8a5a6b" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
   + '<path d="M28 100 L58 106 M30 118 L58 114 M156 100 L126 106 M154 118 L126 114" stroke="#b8a9c8" stroke-width="3" stroke-linecap="round"/>'
   + '<circle cx="48" cy="106" r="10" fill="#ffb3c9" opacity=".9"/><circle cx="136" cy="106" r="10" fill="#ffb3c9" opacity=".9"/>'
   + '</g>'
-  + '<path d="M54 136 Q92 154 130 136 L126 152 Q92 168 58 152 Z" fill="#4cc9f0"/>'
+  + '<path d="M54 136 Q92 154 130 136 L126 152 Q92 168 58 152 Z" fill="' + b.collar + '"/>'
   + '<circle cx="92" cy="160" r="10" fill="#ffd93d" stroke="#d96f00" stroke-width="3"/>'
   + '</g></svg>';
 }
@@ -2470,8 +2551,13 @@ function renderPetVisual(){
   if(btn && petVisualKey !== key){
     petVisualKey = key;
     btn.innerHTML = petSVG(b);
-    btn.style.width = b.big ? "min(80vw, 400px)" : "";
+    var scale = b.scale || 1;
+    btn.style.width = "min(" + Math.round(62 * scale) + "vw, "
+      + Math.round(270 * scale) + "px)";
+    btn.setAttribute("aria-label", "点一点" + b.breed + "「" + petDisplayName() + "」");
   }
+  var tag = $("petNameTag");
+  if(tag) tag.textContent = b.emoji + " " + b.breed + "「" + petDisplayName() + "」陪伴中";
 }
 function petClamp(v){ return Math.max(10, Math.min(100, Math.round(v))); }
 /* time passes: hunger/thirst/happy drift down slowly, never below 10 —
@@ -2549,7 +2635,7 @@ function petItemState(item){
     equipped: pet.outfit === item.id };
   if(item.kind === "house") return { owned: pet.house >= item.tier,
     equipped: pet.house === item.tier,
-    cost: item.tier === 2 && pet.house === 1 ? 500 : item.cost };
+    cost: item.tier === 2 && pet.house === 1 ? 1200 : item.cost };
   return { owned:false };
 }
 function renderBreedCentre(){
@@ -2565,7 +2651,8 @@ function renderBreedCentre(){
     var cls = "shop-item" + (active ? " equipped" : owned ? " owned"
       : (b.cost > points && b.id !== "basic" ? " cant" : ""));
     return '<button type="button" class="' + cls + '" data-breed="' + b.id + '">'
-      + '<span class="s-emoji">' + b.emoji + '</span>'
+      + '<span class="breed-preview" aria-hidden="true" style="width:'
+      + Math.round(104 * (b.scale || 1)) + 'px">' + petSVG(b) + '</span>'
       + '<span class="s-name">' + b.breed + "「" + name + "」</span>"
       + '<span class="s-count">' + b.rare + (b.kind === "cat" ? " 小猫" : " 小狗") + '</span>'
       + '<span class="s-cost">' + cost + '</span></button>';
@@ -2590,6 +2677,7 @@ function adoptOrSwitchBreed(id, btn){
     petVoice(b.kind === "cat" ? "puppy-hello-1" : "puppy-hello-3",
       "Hello, " + P().en + "! Let's play together!");
     saveGame(); updatePetUI(); renderPlayerUI();
+    $("petStage").scrollIntoView({ behavior:"smooth", block:"center" });
     return;
   }
   if(b.id === "basic"){ adoptPet(); return; }
@@ -2616,10 +2704,11 @@ function adoptOrSwitchBreed(id, btn){
     : "<span class='en'>Woof woof! I'm your puppy now!</span> " + name + "到家啦！");
   petVoice("puppy-adopt", "Hooray! " + P().en + ", I'm your pet now! I love you!");
   saveGame(); updateRewardUI(); updatePetUI(); renderPlayerUI();
+  $("petStage").scrollIntoView({ behavior:"smooth", block:"center" });
 }
 var PET_GROUPS = [
   ["use",     "🍖 吃的用的（猫粮狗粮通用宠物粮）"],
-  ["house",   "🏠 房子（小房子升级大房子）"],
+  ["house",   "🏠 房子（小房子 ⭐800 分，大房子 ⭐2000 分，慢慢攒才买得到）"],
   ["decor",   "🪟 房子和院子装饰（买了摆进大场景，点已买的可收起/摆出）"],
   ["clothes", "👕 宠物衣服（买了穿上，点已买的换装）"],
   ["toy",     "🧸 玩具"],
@@ -3122,23 +3211,23 @@ function renderPlayerUI(){
   $("rpName").innerHTML = P().zh + " <span>" + P().en + "</span>";
   $("rewardPanel").setAttribute("aria-label", P().zh + "的积分和等级");
   if(typeof petDisplayName === "function"){
-    $("petTitle").textContent = petEmoji() + " " + P().zh + "的宠物「" + petDisplayName() + "」";
-    $("petDogBtn").setAttribute("aria-label", "点一点宠物" + petDisplayName());
+    $("petTitle").textContent = petEmoji() + " " + P().zh + "的" + activeBreed().breed + "「" + petDisplayName() + "」";
+    $("petDogBtn").setAttribute("aria-label", "点一点" + activeBreed().breed + "「" + petDisplayName() + "」");
     $("petPanel").setAttribute("aria-label", P().zh + "的宠物");
     $("fenceSign").textContent = "🔒 " + petDisplayName() + "在等" + P().zh + "领养";
   }
   $("stickerTitle").innerHTML = "🏅 " + P().zh + '的贴纸墙 <span class="wave-line"></span>';
   $("gameReadyTitle").textContent = P().zh + "，准备好了吗？";
-  $("modePicSub").innerHTML = yy ? "点单词、短语听英语<br/>再选它的中文意思（⭐+15~20）"
-                                 : "点水果、动物听英语<br/>再选它的中文意思（⭐+8）";
-  $("modeListenSub").innerHTML = yy ? "只听英语<br/>选出对的图片（⭐+15~20）"
-                                    : "只听英语<br/>选出对的图片（⭐+8）";
+  $("modePicSub").innerHTML = yy ? "点单词、短语听英语<br/>再选它的中文意思（⭐+2）"
+                                 : "点水果、动物听英语<br/>再选它的中文意思（⭐+1）";
+  $("modeListenSub").innerHTML = yy ? "只听英语<br/>选出对的图片（⭐+2）"
+                                    : "只听英语<br/>选出对的图片（⭐+1）";
   $("readReadyTitle").textContent = P().zh + "，准备好了吗？";
-  $("readSub").textContent = yy ? "六年级句子跟读：先听示范，再大声跟读，读对最多 ⭐+30 分"
-                                : "先听示范，再大声跟读一遍，读对最多 ⭐+20 分";
+  $("readSub").textContent = yy ? "六年级句子跟读：先听示范，再大声跟读，读对 ⭐+2 分"
+                                : "先听示范，再大声跟读一遍，读对 ⭐+2 分";
   $("spellReadyTitle").textContent = P().zh + "，准备好了吗？";
-  $("spellSub").textContent = yy ? "听音 / 看中文 / 字母填空，选对拼写 ⭐+20 分"
-                                 : "听发音，选出正确的英文拼写 ⭐+15 分";
+  $("spellSub").textContent = yy ? "听音 / 看中文 / 字母填空，选对拼写 ⭐+2 分"
+                                 : "听发音，选出正确的英文拼写 ⭐+2 分";
   $("roleBSub").textContent = "我是" + P().zh;
   $("charBFace").textContent = P().avatar;
   $("charBName").textContent = P().zh + " B";
@@ -3307,7 +3396,7 @@ function raceTileZh(){
 function petTile(){
   return { id:"pet", en:"My Pet", trio:["🐶","🐱","🍖"],
     zh: pet.adopted ? ("我的宠物「" + petDisplayName() + "」· 🍖x" + (pet.inv.food|0))
-                    : ("领养宠物 · 累计150分领养" + P().dog),
+                    : ("领养宠物 · 累计40分领养" + P().dog),
     grad:"linear-gradient(160deg,#ffb703,#fb8500)", shadow:"#d96f00" };
 }
 function moduleTiles(){
@@ -3316,28 +3405,28 @@ function moduleTiles(){
     var totalWords = G6_THEMES.reduce(function(n,t){ return n + t.words.length; }, 0);
     return [
       { id:"g6words", en:"Words", trio:["📚","🏛️","🚇"],
-        zh:"六年级单词 · " + learnedWords + "/" + totalWords + " · 答对⭐+15",
+        zh:"六年级单词 · " + learnedWords + "/" + totalWords + " · 答对⭐+2",
         grad:"linear-gradient(160deg,#4cc9f0,#4361ee)", shadow:"#2f47b8" },
       { id:"g6phrases", en:"Phrases", trio:["💬","🎬","🧳"],
-        zh:"常用短语 · " + themeLearnedCount(G6_PHRASE_THEME) + "/" + G6_PHRASE_THEME.words.length + " · 答对⭐+20",
+        zh:"常用短语 · " + themeLearnedCount(G6_PHRASE_THEME) + "/" + G6_PHRASE_THEME.words.length + " · 答对⭐+2",
         grad:"linear-gradient(160deg,#80ed99,#38b000)", shadow:"#2b8a00" },
       { id:"g6sent", en:"Sentences", trio:["✏️","❓","⭐"],
-        zh:"重点句型 · 选词填空 ⭐+25",
+        zh:"重点句型 · 选词填空 ⭐+2",
         grad:"linear-gradient(160deg,#ff8fab,#ff5d8f)", shadow:"#d63d6e" },
       { id:"listen", en:"Listening", trio:["👂","🎧","⭐"],
-        zh:"听力挑战 · 听句子选答句 ⭐+20",
+        zh:"听力挑战 · 听句子选答句 ⭐+2",
         grad:"linear-gradient(160deg,#ffb703,#fb8500)", shadow:"#d96f00" },
       { id:"read", en:"Read Aloud", trio:["🎤","📖","⭐"],
-        zh:"跟读挑战 · 读对最多⭐+30",
+        zh:"跟读挑战 · 读对⭐+2",
         grad:"linear-gradient(160deg,#b388ff,#7b2cbf)", shadow:"#5a189a" },
       { id:"spell", en:"Spelling", trio:["🔤","✏️","🎲"],
-        zh:"拼写挑战 · 听音/看中文/填空 ⭐+20",
+        zh:"拼写挑战 · 听音/看中文/填空 ⭐+2",
         grad:"linear-gradient(160deg,#ff9f68,#f3722c)", shadow:"#c2521b" },
       { id:"talk", en:"Dialogue", trio:["🎓","💬","🎤"],
-        zh:"口语对话 · 换角色+自由回答⭐+20",
+        zh:"口语对话 · 换角色+自由回答⭐+2",
         grad:"linear-gradient(160deg,#4cc9f0,#06d6a0)", shadow:"#04967a" },
       { id:"game", en:"Game", trio:["🎮","🏆","⭐"],
-        zh:"闯关游戏 · 单词短语混合 ⭐+15~20",
+        zh:"闯关游戏 · 单词短语混合 ⭐+1~2",
         grad:"linear-gradient(160deg,#ff6b9d,#c9184a)", shadow:"#a4133c" },
       petTile(),
       { id:"race", en:"Race", trio:["🏁","👑","🐢"], zh:raceTileZh(),
@@ -3349,19 +3438,19 @@ function moduleTiles(){
   }
   return [
     { id:"phrases", en:"Phrases", trio:["💬","🌅","🙏"],
-      zh:"日常短语 · 点读+跟读 ⭐+20",
+      zh:"日常短语 · 点读+跟读 ⭐+2",
       grad:"linear-gradient(160deg,#80ed99,#38b000)", shadow:"#2b8a00" },
     { id:"abc", en:"ABC", zh:"字母歌 · 唱一唱", trio:["🔤","🅰️","🎵"],
       grad:"linear-gradient(160deg,#4cc9f0,#4361ee)", shadow:"#2f47b8" },
-    { id:"game", en:"Game", zh:"闯关游戏 · 听音选图 ⭐+8", trio:["🎮","🏆","⭐"],
+    { id:"game", en:"Game", zh:"闯关游戏 · 听音选图 ⭐+1", trio:["🎮","🏆","⭐"],
       grad:"linear-gradient(160deg,#ff8fab,#ff5d8f)", shadow:"#d63d6e" },
     { id:"read", en:"Read Aloud", trio:["🎤","📖","⭐"],
-      zh:"跟读挑战 · 大声读句子 ⭐+15~20",
+      zh:"跟读挑战 · 大声读句子 ⭐+2",
       grad:"linear-gradient(160deg,#b388ff,#7b2cbf)", shadow:"#5a189a" },
     { id:"spell", en:"Spelling", trio:["🔤","✏️","🎲"],
-      zh:"拼写挑战 · 选对拼写 ⭐+15",
+      zh:"拼写挑战 · 选对拼写 ⭐+2",
       grad:"linear-gradient(160deg,#ff9f68,#f3722c)", shadow:"#c2521b" },
-    { id:"talk", en:"Talk", zh:"早上对话 · 自由回答⭐+20", trio:["🌅","💬","🎤"],
+    { id:"talk", en:"Talk", zh:"早上对话 · 自由回答⭐+2", trio:["🌅","💬","🎤"],
       grad:"linear-gradient(160deg,#80ed99,#38b000)", shadow:"#2b8a00" },
     petTile(),
     { id:"race", en:"Race", trio:["🏁","👑","🐢"], zh:raceTileZh(),
@@ -3393,7 +3482,7 @@ function renderThemes(){
     themeTiles = MODULE_ORDER.map(function(id){ return themeById(id); }).filter(Boolean).map(function(t){
       return tileHTML({ id:t.id, en:t.en, trio:t.trio, grad:t.grad, shadow:t.shadow,
         done: themeLearnedCount(t) === t.words.length,
-        zh: t.zh + " · " + themeLearnedCount(t) + "/" + t.words.length + " · ⭐+8" }, "data-theme");
+        zh: t.zh + " · " + themeLearnedCount(t) + "/" + t.words.length + " · ⭐+1" }, "data-theme");
     }).join("");
   }
   $("themeGrid").innerHTML = themeTiles
@@ -3521,7 +3610,7 @@ function speakWord(rate){
 function renderQuiz(w){
   quizLock = false; quizFirstTry = true;
   $("quizQ").innerHTML = '👂 <span class="q-en">' + nameText(w.en) + '</span> 是什么意思？选一选 👇 '
-    + '<span class="pts-badge">⭐ 答对 +' + (curTheme.pts || 8) + ' 分</span>';
+    + '<span class="pts-badge">⭐ 答对 +' + (curTheme.pts ? 2 : 1) + ' 分</span>';
   $("quizFeedback").textContent = "";
   var distract = shuffle(curTheme.words.filter(function(x){ return x.en !== w.en; })).slice(0,3);
   var options = shuffle([w].concat(distract));
@@ -3602,7 +3691,7 @@ function markLearned(w, theme){
   if(themeLearnedCount(theme) === theme.words.length && !themeDone[theme.id]){
     themeDone[theme.id] = true;
     setTimeout(function(){
-      addPoints(30, $("pointsPill"), "+30 🏅");
+      addPoints(5, $("pointsPill"), "+5 🏅");
       giveSticker("原方把「" + theme.zh + "」全部学完啦，得到主题徽章！");
     }, 1600);
   }
@@ -3645,7 +3734,7 @@ $("recBtn").addEventListener("click", function(){
   if(!curTheme) return;
   var w = curTheme.words[curIdx];
   var target = nameText(w.en);
-  var base = curTheme.pts || 8;
+  var base = curTheme.pts ? 2 : 1;
   var rkey = curTheme.id + ":" + w.en;
   stopVoice();
   $("recBtn").classList.add("recording");
@@ -3671,7 +3760,7 @@ $("recBtn").addEventListener("click", function(){
         if(res.url){ if(recURL) URL.revokeObjectURL(recURL); recURL = res.url;
           $("playRecBtn").hidden = false; }
         var pct = Math.round(res.ratio * 100);
-        var pts = res.ratio >= 0.4 ? awardRead(Math.round(base * res.ratio)) : 0;
+        var pts = res.ratio >= 0.4 ? awardRead(res.ratio >= 0.85 ? base : 1) : 0;
         sfxDing(); confetti(26);
         var praiseText = playNamedPraise(function(){
           if(recURL) setTimeout(playRecording, 350);
@@ -3700,7 +3789,7 @@ $("recBtn").addEventListener("click", function(){
       });
       var pct = Math.round(best.acc * 100);
       if(best.acc >= 0.5){
-        var pts = awardRead(Math.round(base * best.acc));
+        var pts = awardRead(best.acc >= 0.85 ? base : 1);
         sfxDing(); confetti(30);
         var praiseText = playNamedPraise();
         $("recStatus").innerHTML = "🎉 " + praiseText + "<br/>你读的是：" + best.transcript
@@ -3769,12 +3858,12 @@ function showAbc(i, speakIt){
                   ? function(){ playNamedPraise(); } : undefined });
     if(isNew){
       abcHeard[a[0]] = true;
-      addPoints(2, $("abcEmoji"), "+2");
+      addPoints(1, $("abcEmoji"), "+1");
       var tile = document.querySelector('[data-abc="'+i+'"]');
       if(tile) tile.classList.add("heard");
       if(Object.keys(abcHeard).length === 26){
         setTimeout(function(){
-          addPoints(30, $("pointsPill"), "+30 🔤");
+          addPoints(5, $("pointsPill"), "+5 🔤");
           giveSticker("原方把 26 个字母全认识啦！");
         }, 900);
       }
@@ -3838,10 +3927,10 @@ songAudio.addEventListener("ended", function(){
   updateBgm();
   confetti(80); sfxFanfare();
   var firstToday = songRewardDay !== todayKey();
-  if(firstToday){ songRewardDay = todayKey(); addPoints(10, $("songBtn"), "+10 🎵"); }
+  if(firstToday){ songRewardDay = todayKey(); addPoints(2, $("songBtn"), "+2 🎵"); }
   var praiseText = playNamedPraise();
-  showPraiseBanner("🎵 " + praiseText, firstToday ? "唱完字母歌 ⭐ +10 分" : "唱得真好听！");
-  toast("🎉 原方唱完字母歌啦！" + (firstToday ? " ⭐+10分" : ""));
+  showPraiseBanner("🎵 " + praiseText, firstToday ? "唱完字母歌 ⭐ +2 分" : "唱得真好听！");
+  toast("🎉 原方唱完字母歌啦！" + (firstToday ? " ⭐+2分" : ""));
   saveGame();
 });
 
@@ -3870,7 +3959,7 @@ function allWords(){
   });
   return pool;
 }
-function gamePts(target){ return target.theme.pts || 8; }
+function gamePts(target){ return target.theme.pts ? 2 : 1; }
 function startGame(){
   ensureAudio();
   var pool = shuffle(allWords());
@@ -3985,7 +4074,7 @@ function endGame(){
   $("endStars").innerHTML = Array.from({length: Math.max(score,1)}).map(function(_,i){
     return '<span style="animation-delay:'+(i*0.14)+'s">⭐</span>';
   }).join("");
-  var bonus = score >= 9 ? 30 : score >= 6 ? 20 : 10;
+  var bonus = score >= 9 ? 5 : score >= 6 ? 3 : 2;
   $("endDesc").innerHTML = P().zh + "答对了 " + score + " / " + total + " 关，闯关奖励 ⭐+" + bonus + " 分！"
     + "<br/>🔥 最高连对 " + bestStreak + " 题 · 今日已答对 " + todayCorrect + " 题"
     + (chestReady() ? "<br/>🎁 宝箱可以开啦，去「积分比赛」里点宝箱！" : "");
@@ -4084,7 +4173,7 @@ function renderTalk(){
       return '<button type="button" class="talk-line from-a" data-free-q="' + i + '">'
         + '<span class="who">' + talkScene.aFace + " " + talkScene.aShort + ' 问 🔊</span>'
         + '<span class="en" style="display:block">' + nameText(q.q) + '</span>'
-        + '<span class="zh" style="display:block">' + nameText(q.zh) + ' · 自己回答，答对 ⭐+20</span></button>';
+        + '<span class="zh" style="display:block">' + nameText(q.zh) + ' · 自己回答，答对 ⭐+2</span></button>';
     }).join("");
     document.querySelectorAll("[data-free-q]").forEach(function(b){
       b.addEventListener("click", function(){
@@ -4172,7 +4261,7 @@ function resetTalk(msg){
   $("talkStatus").textContent = msg || (talkMode === "watch"
     ? "点大按钮，一句一句听 👇"
     : talkMode === "free"
-      ? "老师/同学问一句，你自己回答一句，不用背台词，答对合理就得分 ⭐+20"
+      ? "老师/同学问一句，你自己回答一句，不用背台词，答对合理就得分 ⭐+2"
       : "你是 " + talkMode + "，轮到你时点 🎤 大声说！");
 }
 function talkAdvance(){
@@ -4204,7 +4293,7 @@ function talkFinish(){
   highlightTalk();
   confetti(90); sfxFanfare();
   var key = talkScene.id + ":" + talkMode;
-  var talkPts = talkMode === "watch" ? 5 : 15;
+  var talkPts = talkMode === "watch" ? 1 : 2;
   var firstTime = !talkRewarded[key];
   if(firstTime){
     talkRewarded[key] = true;
@@ -4468,7 +4557,7 @@ function endRoundPanel(prefix, score, total, what){
     Array.from({ length: Math.max(score, 1) }).map(function(_, i){
       return '<span style="animation-delay:' + (i * 0.14) + 's">⭐</span>';
     }).join("");
-  var bonus = score >= total * 0.9 ? 30 : score >= total * 0.6 ? 20 : 10;
+  var bonus = score >= total * 0.9 ? 5 : score >= total * 0.6 ? 3 : 2;
   $(prefix + "EndDesc").innerHTML = P().zh + what + " " + score + " / " + total
     + "，奖励 ⭐+" + bonus + " 分！"
     + "<br/>🔥 最高连对 " + bestStreak + " 题 · 今日已答对 " + todayCorrect + " 题"
@@ -4525,7 +4614,7 @@ function showReadSentence(){
   $("readEmoji").textContent = item.emoji;
   $("readSentence").textContent = item.en;
   $("readZh").textContent = item.zh;
-  $("readPtsBadge").textContent = "⭐ 读对最多 +" + item.pts + " 分";
+  $("readPtsBadge").textContent = "⭐ 读对 +2 分";
   $("readStatus").textContent = "听示范…👂 然后跟读一遍";
   var listened = false;
   function goListen(){
@@ -4583,8 +4672,8 @@ function listenRead(manual){
           $("readStatus").textContent = "声音太小啦，再大声读一遍 💪";
           readTimer = setTimeout(function(){ listenRead(false); }, 1200);
         } else {
-          addPoints(5, mic, "+5 🎤");
-          $("readStatus").innerHTML = "💪 勇敢开口 ⭐+5分！下一句来啦…";
+          addPoints(1, mic, "+1 🎤");
+          $("readStatus").innerHTML = "💪 勇敢开口 ⭐+1分！下一句来啦…";
           advance(2000);
         }
       },
@@ -4636,8 +4725,8 @@ function listenRead(manual){
                       { src:item.clip, fallback:item.en }],
           function(){ if(token === readToken) listenRead(false); });
       } else {
-        addPoints(5, mic, "+5 🎤");
-        $("readStatus").innerHTML = "💪 勇敢开口 ⭐+5分！正确读法：" + item.en + "<br/>下一句来啦…";
+        addPoints(1, mic, "+1 🎤");
+        $("readStatus").innerHTML = "💪 勇敢开口 ⭐+1分！正确读法：" + item.en + "<br/>下一句来啦…";
         playVoice(item.clip, { fallback:item.en });
         advance(3200);
       }
@@ -4744,7 +4833,7 @@ function nextSpellQuestion(){
   var token = ++spellToken;
   spellLock = false; spellFirst = true;
   var target = spellQueue[spellIdx], w = target.word;
-  var pts = isYuanyuan() ? 20 : 15;
+  var pts = 2;
   $("spellRoundLabel").textContent = "第 " + (spellIdx + 1) + " / " + spellQueue.length + " 题";
   $("spellProgressFill").style.width = (spellIdx / spellQueue.length * 100) + "%";
   $("spellStars").textContent = spellScore;
@@ -4869,7 +4958,7 @@ function nextSentQuestion(){
       ? "✏️ " + q.q.replace("___", '<span style="color:#ff5d8f">＿＿＿</span>')
         + "<br/><small>" + q.zh + "</small>"
       : "🇨🇳 " + q.zh + "<br/><small>选正确的英语句子</small>")
-    + ' <span class="pts-badge">⭐ 答对 +25 分</span>';
+    + ' <span class="pts-badge">⭐ 答对 +2 分</span>';
   var options = shuffle(q.opts);   // option order always shuffled
   $("sentOptions").innerHTML = options.map(function(o, i){
     return '<button type="button" class="zh-option sent-option" data-opt="'
@@ -4988,7 +5077,7 @@ function nextListenQuestion(){
   $("listenStars").textContent = listenScore;
   $("listenFeedback").textContent = "";
   $("listenPrompt").innerHTML = q.prompt
-    + ' <span class="pts-badge">⭐ 答对 +20 分</span>';
+    + ' <span class="pts-badge">⭐ 答对 +2 分</span>';
   $("listenOptions").className = "zh-options" + (q.kind === "qa" ? " sent-options" : "");
   $("listenOptions").innerHTML = q.options.map(function(o, i){
     var value = typeof o === "object" ? o.value : o;
@@ -5083,7 +5172,7 @@ function askFreeQuestion(){
   var q = entry.q;
   $("talkStatus").innerHTML = talkScene.aFace + " " + talkScene.aShort + " 问："
     + nameText(q.q) + "<br/><small>" + nameText(q.zh) + " · 第 " + (freePos + 1)
-    + " / " + freeQueue.length + " 轮 · 答对 ⭐+20</small>";
+    + " / " + freeQueue.length + " 轮 · 答对 ⭐+2</small>";
   $("talkRecLabel").textContent = "我来回答";
   showTalkButtons({ rec:true, hear:true, next:true });
   playVoice(q.clip, { fallback:nameText(q.q), onended:function(){
@@ -5146,8 +5235,8 @@ function freeAnswerListen(manual){
             + nameText(q.hint) + "</small>";
           freeTimer = setTimeout(function(){ freeAnswerListen(false); }, 1400);
         } else {
-          addPoints(5, recBtn, "+5 🎤");
-          $("talkStatus").innerHTML = "💪 勇敢开口 ⭐+5分！<br/><small>可以这样答："
+          addPoints(1, recBtn, "+1 🎤");
+          $("talkStatus").innerHTML = "💪 勇敢开口 ⭐+1分！<br/><small>可以这样答："
             + nameText(q.hint) + "</small>";
           freeNext(2600);
         }
@@ -5198,8 +5287,8 @@ function freeAnswerListen(manual){
           + "<br/><small>可以这样答：" + nameText(q.hint) + "，再试一次 🎤</small>";
         freeTimer = setTimeout(function(){ freeAnswerListen(false); }, 2200);
       } else {
-        addPoints(5, recBtn, "+5 🎤");
-        $("talkStatus").innerHTML = "💪 勇敢开口 ⭐+5分！<br/><small>可以这样答："
+        addPoints(1, recBtn, "+1 🎤");
+        $("talkStatus").innerHTML = "💪 勇敢开口 ⭐+1分！<br/><small>可以这样答："
           + nameText(q.hint) + "</small>";
         freeNext(2800);
       }
@@ -5225,7 +5314,7 @@ function endFreeTalk(){
   talkRunning = false;
   confetti(100); sfxFanfare();
   var total = freeQueue.length || 8;
-  var bonus = freeScore >= total * 0.75 ? 20 : 10;
+  var bonus = freeScore >= total * 0.75 ? 3 : 2;
   addPoints(bonus, $("talkStatus"), "+" + bonus + " 💬");
   var praise = playNamedPraise();
   showPraiseBanner("💬 " + praise, "自由对话完成 ⭐ +" + bonus + " 分");
@@ -5316,7 +5405,7 @@ function applyCloud(myDoc, otherDocs){
     pet.adopted = !!cloudMine.adopted;
     if(pet.adopted && !pet.breeds.length) pet.breeds = ["basic"];
     pet.inv.food = Math.max(0, cloudMine.food|0);
-    nextMilestone = (Math.floor(totalEarned / 100) + 1) * 100;
+    nextMilestone = (Math.floor(totalEarned / 50) + 1) * 50;
     recovered = true;
   }
   otherPlayerIds().forEach(function(otherId){
