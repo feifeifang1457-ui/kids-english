@@ -1512,9 +1512,9 @@ var PET_ITEMS = [
   { id:"bed",   emoji:"🛏️", name:"宠物窝",   cost:30, kind:"toy",
     bubble:"豆豆有自己的小窝啦！" },
   /* houses: small -> big upgrade, shown large in the scene */
-  { id:"house-small", emoji:"🏠", name:"小房子", cost:800, kind:"house", tier:1,
+  { id:"house-small", emoji:"🏠", name:"小房子", cost:300, kind:"house", tier:1,
     bubble:"🏠 豆豆有小房子啦！下雨也不怕啦！" },
-  { id:"house-big",   emoji:"🏡", name:"大房子", cost:2000, kind:"house", tier:2,
+  { id:"house-big",   emoji:"🏡", name:"大房子", cost:800, kind:"house", tier:2,
     bubble:"🏡 大房子好漂亮！豆豆是小富翁啦！" },
   /* house & yard decorations: bought ones appear in the big scene */
   { id:"curtain", emoji:"🪟", name:"窗帘",     cost:30,  kind:"decor", bubble:"🪟 窗帘挂上啦，房子更温馨啦！" },
@@ -2635,7 +2635,7 @@ function petItemState(item){
     equipped: pet.outfit === item.id };
   if(item.kind === "house") return { owned: pet.house >= item.tier,
     equipped: pet.house === item.tier,
-    cost: item.tier === 2 && pet.house === 1 ? 1200 : item.cost };
+    cost: item.tier === 2 && pet.house === 1 ? 500 : item.cost };
   return { owned:false };
 }
 function renderBreedCentre(){
@@ -2708,7 +2708,7 @@ function adoptOrSwitchBreed(id, btn){
 }
 var PET_GROUPS = [
   ["use",     "🍖 吃的用的（猫粮狗粮通用宠物粮）"],
-  ["house",   "🏠 房子（小房子 ⭐800 分，大房子 ⭐2000 分，慢慢攒才买得到）"],
+  ["house",   "🏠 房子（小房子 ⭐300 分，大房子 ⭐800 分，有小房子再升级大房子补 ⭐500 分）"],
   ["decor",   "🪟 房子和院子装饰（买了摆进大场景，点已买的可收起/摆出）"],
   ["clothes", "👕 宠物衣服（买了穿上，点已买的换装）"],
   ["toy",     "🧸 玩具"],
