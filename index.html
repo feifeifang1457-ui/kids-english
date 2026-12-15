@@ -716,6 +716,34 @@
   .outing-scene .o-cap { font-size: clamp(24px,6.4vw,36px); font-weight: 900; color: #3b2d5c;
     background: rgba(255,255,255,.92); border-radius: 999px; padding: 8px 24px; box-shadow: 0 6px 0 rgba(91,74,138,.25); }
   .outing-scene .o-cap small { display: block; font-size: .62em; color: #d96f00; }
+
+  /* ---------- pet health: sick / hurt / medicine ---------- */
+  .ps-fill.health { background: repeating-linear-gradient(45deg,#06d6a0 0 14px,#118ab2 14px 28px); }
+  .pet-health-badge { position:absolute; right:10px; top:10px; z-index:7; background:#fff0f3; color:#c9184a;
+    border:3px solid #ff8fab; border-radius:999px; padding:5px 14px; font-size:17px; font-weight:900;
+    box-shadow:0 4px 0 rgba(91,74,138,.25); animation:recPulse .8s ease-in-out infinite; pointer-events:none; }
+  .pet-cough { position:absolute; left:24%; bottom:150px; z-index:7; font-size:34px; opacity:0; pointer-events:none; }
+  .pet-stage.sick .pet-cough { opacity:1; animation:coughPuff 1.5s ease-in-out infinite; }
+  @keyframes coughPuff { 0%{transform:translate(0,0) scale(.6);opacity:0;} 35%{opacity:1;}
+    100%{transform:translate(-46px,-30px) scale(1.35);opacity:0;} }
+  .pet-stage.sick .dog-all, .pet-stage.hurt .dog-all { animation:dogDroop 2s ease-in-out infinite; }
+  .pet-stage.sick .dog-head { transform:rotate(-6deg) translateY(9px); }
+  .pet-stage.hurt .dog-head { transform:rotate(6deg) translateY(6px); }
+  .pet-stage.sick .dog-tail, .pet-stage.hurt .dog-tail { animation-duration:1.5s; }
+  .pet-stage.sick .dog-eye, .pet-stage.hurt .dog-eye { animation-duration:2.6s; }
+  .pet-act.need-medicine { background:linear-gradient(160deg,#ffd6e8,#ff8fab); color:#7a1030;
+    box-shadow:0 6px 0 #d63d6e, 0 0 22px rgba(255,93,143,.75); animation:glowPulse .8s ease-in-out infinite; }
+  .pet-stage { height:320px; }
+  #breedBox { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+  .breed-preview { width:126px; filter:drop-shadow(0 6px 5px rgba(59,45,92,.22)); }
+  .outing-scene .o-row { display:flex; align-items:flex-end; justify-content:center; gap:2px; width:100%; }
+  .outing-scene .o-pet { width:min(50vw,235px); line-height:0; animation:dogJump .55s ease-in-out infinite; }
+  .outing-scene .o-pet.rival { transform:scaleX(-1); animation:fightShake .32s ease-in-out infinite alternate; }
+  .outing-scene.fighting .o-pet:not(.rival) { animation:fightShake .32s ease-in-out infinite alternate-reverse; }
+  .outing-scene .o-dust { font-size:clamp(38px,11vw,64px); z-index:2; animation:dogShake .25s ease-in-out infinite alternate; }
+  @keyframes fightShake { from{transform:translateX(-9px) rotate(-4deg);} to{transform:translateX(9px) rotate(4deg) translateY(-8px);} }
+  .outing-scene .o-pet.rival { animation-name:fightShakeR; }
+  @keyframes fightShakeR { from{transform:scaleX(-1) translateX(-9px) rotate(-4deg);} to{transform:scaleX(-1) translateX(9px) rotate(4deg) translateY(-8px);} }
 </style>
 </head>
 <body>
@@ -836,6 +864,8 @@
       <div class="pet-bubble" id="petBubble">豆豆在等原方哦！</div>
       <div class="pet-stage" id="petStage">
         <span class="pet-name-tag" id="petNameTag">🐶 小土狗「豆豆」陪伴中</span>
+        <span class="pet-health-badge" id="petHealthBadge" hidden>🤒 生病啦</span>
+        <span class="pet-cough" aria-hidden="true">💨</span>
         <span class="pet-sun" aria-hidden="true">☀️</span>
         <span class="pet-cloud" aria-hidden="true">☁️</span>
         <span class="pet-birds" aria-hidden="true">🐦🦋</span>
@@ -858,7 +888,11 @@
         <span class="pet-clothes" id="petClothes" aria-hidden="true" hidden></span>
         <div class="outing-scene" id="outingScene" hidden>
           <div class="o-emoji" id="outingEmoji">🌳</div>
-          <div class="o-dog" aria-hidden="true">🐶</div>
+          <div class="o-row" aria-hidden="true">
+            <div class="o-pet" id="outingPet"></div>
+            <div class="o-dust" id="outingDust" hidden>💨💥⭐</div>
+            <div class="o-pet rival" id="outingRival" hidden></div>
+          </div>
           <div class="o-cap" id="outingCap">出去玩啦！</div>
         </div>
         <span class="pet-ball" aria-hidden="true">⚽</span>
@@ -872,6 +906,7 @@
       <div class="pet-stats" id="petStats">
         <div class="pet-stat" id="psHunger"><span class="ps-label">🍖 饱食度</span><div class="ps-track"><div class="ps-fill hunger" id="psHungerFill"></div></div><span id="psHungerNum">0</span></div>
         <div class="pet-stat" id="psThirst"><span class="ps-label">💧 口渴度</span><div class="ps-track"><div class="ps-fill thirst" id="psThirstFill"></div></div><span id="psThirstNum">0</span></div>
+        <div class="pet-stat" id="psHealth"><span class="ps-label">❤️ 健康度</span><div class="ps-track"><div class="ps-fill health" id="psHealthFill"></div></div><span id="psHealthNum">100</span></div>
         <div class="pet-stat" id="psHappy"><span class="ps-label">😊 开心度</span><div class="ps-track"><div class="ps-fill happy" id="psHappyFill"></div></div><span id="psHappyNum">0</span></div>
       </div>
       <button class="pet-adopt" id="petAdoptBtn" type="button">🔒 领养豆豆<small id="petAdoptHint"></small></button>
@@ -883,6 +918,7 @@
         <button class="pet-act" id="petMilkBtn" type="button"><span class="ico">🥛</span>喂牛奶<small id="petMilkCount"></small></button>
         <button class="pet-act" id="petPlayBtn" type="button"><span class="ico">⚽</span>玩玩具<small id="petPlayHint"></small></button>
         <button class="pet-act" id="petBathBtn" type="button"><span class="ico">🧼</span>洗澡<small id="petSoapCount"></small></button>
+        <button class="pet-act" id="petMedicineBtn" type="button"><span class="ico">💊</span>喂药<small id="petMedicineCount"></small></button>
         <button class="pet-act" id="petPatBtn" type="button"><span class="ico">🤲</span>摸摸它<small>免费 · 豆豆最喜欢</small></button>
         <button class="pet-act" id="petSleepBtn" type="button"><span class="ico">🌙</span><span id="petSleepLabel">睡觉</span><small>睡一觉更开心</small></button>
       </div>
@@ -1551,6 +1587,8 @@ var PET_ITEMS = [
     clip:"puppy-milk", text:"Mmm, milk! Thank you, Yuanfang!", bubble:"<span class='en'>Mmm, milk!</span> 牛奶好好喝！" },
   { id:"soap",  emoji:"🧼", name:"洗澡用品", cost:5, kind:"use",  happy:25,
     clip:"puppy-bath", text:"Splash splash! Thank you, Yuanfang! I'm so clean!", bubble:"<span class='en'>Splash splash!</span> 洗得香香的！" },
+  { id:"medicine", emoji:"💊", name:"宠物药（一颗）", cost:50, kind:"medicine",
+    bubble:"💊 药买好啦！生病受伤时喂一颗就好啦！" },
   { id:"ball",  emoji:"⚽", name:"小球",     cost:12, kind:"toy",
     bubble:"有小球啦，可以和豆豆玩啦！" },
   { id:"plush", emoji:"🧸", name:"毛绒玩具", cost:20, kind:"toy",
@@ -1669,7 +1707,7 @@ var themeDone = {};         // themeId -> true (sticker already given)
 var recRewarded = {};       // "themeId:en" -> true (follow-read points given once)
 var pet = { adopted:false, hunger:75, thirst:75, happy:80,
             lastUpdate:0, lastFed:0, lastDrink:0,
-            inv:{ food:0, bone:0, water:0, milk:0, soap:0 }, toys:[],
+            inv:{ food:0, bone:0, water:0, milk:0, soap:0, medicine:0 }, toys:[],
             house:0, decor:[], decorOff:[], clothes:[], outfit:"",
             breeds:[], activeBreed:"basic" };
 var petSleeping = false, petBusy = false, puppyHelloIdx = 0;
@@ -2076,7 +2114,8 @@ function freshSnapshot(){
     stickers:[], stickerIdx:0, learned:{}, themeDone:{}, recRewarded:{},
     abcHeard:{}, talkRewarded:{}, ownedOutfits:["none"], ownedBgs:["rainbow"],
     equippedOutfit:"none", equippedBg:"rainbow",
-    pet:{ adopted:false, hunger:75, thirst:75, happy:80, lastUpdate:0,
+    pet:{ adopted:false, hunger:75, thirst:75, happy:80, health:100, condition:"",
+          conditionSince:0, lastHealthEvent:0, lastSickCheckDay:"", lastUpdate:0,
           lastFed:0, lastDrink:0,
           inv:{ food:0, bone:0, water:0, milk:0, soap:0 }, toys:[],
           house:0, decor:[], decorOff:[], clothes:[], outfit:"",
@@ -2106,10 +2145,15 @@ function applySnapshot(s){
     pet.hunger = Math.max(10, Math.min(100, s.pet.hunger|0 || 75));
     pet.thirst = Math.max(10, Math.min(100, s.pet.thirst|0 || 75));
     pet.happy = Math.max(10, Math.min(100, s.pet.happy|0 || 80));
+    pet.health = Math.max(20, Math.min(100, s.pet.health == null ? 100 : s.pet.health|0));
+    pet.condition = (s.pet.condition === "sick" || s.pet.condition === "hurt") ? s.pet.condition : "";
+    pet.conditionSince = s.pet.conditionSince || 0;
+    pet.lastHealthEvent = s.pet.lastHealthEvent || 0;
+    pet.lastSickCheckDay = s.pet.lastSickCheckDay || "";
     pet.lastUpdate = s.pet.lastUpdate || 0;
     pet.lastFed = s.pet.lastFed || 0;
     pet.lastDrink = s.pet.lastDrink || 0;
-    if(s.pet.inv) ["food","bone","water","milk","soap"].forEach(function(k){
+    if(s.pet.inv) ["food","bone","water","milk","soap","medicine"].forEach(function(k){
       pet.inv[k] = Math.max(0, s.pet.inv[k]|0);
     });
     if(Array.isArray(s.pet.toys)) pet.toys = s.pet.toys.slice();
@@ -2605,156 +2649,334 @@ function buyOrEquip(kind, id){
   saveGame(); updateRewardUI(); renderShop();
 }
 
-/* ================= pet puppy 豆豆 ================= */
-/* Every breed is drawn to look clearly different in the big scene:
-   teddy = tiny dark-chocolate curls, corgi = long body + stub legs +
-   huge pointy ears, golden = big pale-gold with long floppy ears,
-   shiba = red with a curled tail, border = black-and-white blaze,
-   husky/alaska = grey mask + blue eyes (alaska much bigger + fluffy). */
-function dogSVG(b){
-  var id = b.id;
-  var pointy = id === "corgi" || id === "shiba" || id === "border"
-    || id === "husky" || id === "alaska";
+/* ================= pet puppy 豆豆 =================
+   Anime-style pets, drawn like cartoon animals (not abstract blobs):
+   layered fur, cheek ruffs, big shiny eyes with iris + highlights,
+   inner ears, muzzle / nose / tongue, paws with toes, curled or
+   feathered tails, breed markings. Sick = thermometer + sweat +
+   droopy lids; hurt = bandage on the head + tear. */
+var petSvgUid = 0;
+function petDefs(b, uid, eye){
+  return '<defs>'
+  + '<linearGradient id="' + uid + 'body" x1="0" y1="0" x2="0" y2="1">'
+  +   '<stop offset="0" stop-color="' + b.head + '"/><stop offset=".55" stop-color="' + b.body + '"/>'
+  +   '<stop offset="1" stop-color="' + b.ear + '"/></linearGradient>'
+  + '<linearGradient id="' + uid + 'belly" x1="0" y1="0" x2="0" y2="1">'
+  +   '<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="' + b.belly + '"/></linearGradient>'
+  + '<radialGradient id="' + uid + 'eye" cx=".38" cy=".32" r=".85">'
+  +   '<stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".28" stop-color="' + eye + '"/>'
+  +   '<stop offset="1" stop-color="#1d1830"/></radialGradient>'
+  + '<radialGradient id="' + uid + 'nose" cx=".35" cy=".3" r=".9">'
+  +   '<stop offset="0" stop-color="#8d7d94"/><stop offset=".45" stop-color="#40344d"/><stop offset="1" stop-color="#171221"/></radialGradient>'
+  + '<clipPath id="' + uid + 'clip"><path d="M88 158 C86 116 122 94 176 95 C230 96 262 120 260 158 '
+  +   'C258 196 226 216 176 216 L130 216 C104 216 90 194 88 158Z"/></clipPath>'
+  + '</defs>';
+}
+function petEye(cx, cy, iris, uid, cat, cond){
+  var lid = cond ? '<path d="M' + (cx-14) + ' ' + (cy-9) + ' Q' + cx + ' ' + (cy+3) + ' ' + (cx+14) + ' ' + (cy-9)
+    + ' L' + (cx+14) + ' ' + (cy-20) + ' L' + (cx-14) + ' ' + (cy-20) + 'Z" fill="rgba(90,60,50,.28)"/>' : '';
+  var brow = cond
+    ? '<path d="M' + (cx-13) + ' ' + (cy-21) + ' Q' + cx + ' ' + (cy-15) + ' ' + (cx+13) + ' ' + (cy-23)
+      + '" stroke="rgba(70,45,35,.65)" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    : '<path d="M' + (cx-12) + ' ' + (cy-20) + ' Q' + cx + ' ' + (cy-25) + ' ' + (cx+12) + ' ' + (cy-20)
+      + '" stroke="rgba(70,45,35,.4)" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  return brow + '<g class="dog-eye">'
+  + '<ellipse cx="' + cx + '" cy="' + cy + '" rx="13.5" ry="' + (cat ? 15 : 14.5) + '" fill="#fff"/>'
+  + '<ellipse cx="' + cx + '" cy="' + (cy+1) + '" rx="' + (cat ? 9.5 : 10.5) + '" ry="12.5" fill="url(#' + uid + 'eye)"/>'
+  + (cat
+      ? '<ellipse cx="' + cx + '" cy="' + (cy+1) + '" rx="3" ry="9.5" fill="#171221"/>'
+      : '<circle cx="' + cx + '" cy="' + (cy+1) + '" r="5.6" fill="#171221"/>')
+  + '<circle cx="' + (cx-4) + '" cy="' + (cy-5) + '" r="3.6" fill="#fff"/>'
+  + '<circle cx="' + (cx+4.5) + '" cy="' + (cy+5) + '" r="2" fill="#fff" opacity=".9"/>'
+  + '<path d="M' + (cx-13) + ' ' + (cy-7) + ' Q' + cx + ' ' + (cy-17) + ' ' + (cx+13) + ' ' + (cy-7)
+  + '" stroke="#2b2135" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
+  + '<path d="M' + (cx + (cx < 92 ? -13 : 13)) + ' ' + (cy-8) + ' l' + (cx < 92 ? -6 : 6)
+  + ' -5" stroke="#2b2135" stroke-width="3.5" stroke-linecap="round"/>'
+  + lid + '</g>';
+}
+function petBandage(x, y, rot, scale){
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + (scale || 1) + ')">'
+  + '<rect x="-34" y="-14" width="68" height="28" rx="14" fill="#f7dcb2" stroke="#d9a45b" stroke-width="3"/>'
+  + '<rect x="-15" y="-10" width="30" height="20" rx="7" fill="#fff3da" stroke="#e3b878" stroke-width="2.5"/>'
+  + '<circle cx="-25" cy="-5" r="2.4" fill="#d9a45b"/><circle cx="-25" cy="5" r="2.4" fill="#d9a45b"/>'
+  + '<circle cx="25" cy="-5" r="2.4" fill="#d9a45b"/><circle cx="25" cy="5" r="2.4" fill="#d9a45b"/>'
+  + '<path d="M-4 0 h8 M0 -4 v8" stroke="#e63946" stroke-width="3" stroke-linecap="round"/></g>';
+}
+function petSickFx(){
+  return '<g aria-hidden="true">'
+  + '<path d="M28 52 q-9 15 0 21 q9 -6 0 -21Z" fill="#7ed6ff" stroke="#4cc9f0" stroke-width="2"/>'
+  + '<path d="M158 40 q-8 13 0 19 q8 -6 0 -19Z" fill="#7ed6ff" stroke="#4cc9f0" stroke-width="2"/>'
+  + '<g transform="translate(126 126) rotate(24)">'
+  + '<rect x="0" y="-6" width="58" height="12" rx="6" fill="#ffffff" stroke="#b8a9c8" stroke-width="2.5"/>'
+  + '<rect x="6" y="-2.5" width="34" height="5" rx="2.5" fill="#e63946"/>'
+  + '<circle cx="2" cy="0" r="9" fill="#e63946" stroke="#fff" stroke-width="2.5"/>'
+  + '<path d="M34 -6 v5 M43 -6 v5 M52 -6 v5" stroke="#8a7db8" stroke-width="2"/></g>'
+  + '<circle cx="24" cy="122" r="9" fill="#e9e4f5" opacity=".85"/><circle cx="12" cy="112" r="6" fill="#e9e4f5" opacity=".7"/>'
+  + '</g>';
+}
+function petHurtFx(){
+  return '<g aria-hidden="true">' + petBandage(126, 42, -20, 1.05)
+  + '<path d="M52 96 q-7 12 0 17 q7 -5 0 -17Z" fill="#7ed6ff" stroke="#4cc9f0" stroke-width="2"/>'
+  + '<path d="M150 70 l7 -7 M157 70 l-7 -7" stroke="#e63946" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>'
+  + '</g>';
+}
+function furStrokes(color, pts){
+  return pts.map(function(q){
+    return '<path d="M' + q[0] + ' ' + q[1] + ' q10 8 6 20" stroke="' + color
+      + '" stroke-width="4" fill="none" stroke-linecap="round" opacity=".32"/>';
+  }).join('');
+}
+function dogSVG(b, cond){
+  var id = b.id, uid = 'p' + (++petSvgUid) + '-';
+  var pointy = id === 'corgi' || id === 'shiba' || id === 'border' || id === 'husky' || id === 'alaska';
   var earL, earR;
-  if(id === "teddy"){
-    earL = '<g class="dog-ear"><circle cx="40" cy="66" r="24" fill="' + b.ear + '"/><circle cx="34" cy="50" r="15" fill="' + b.body + '"/></g>';
-    earR = '<g class="dog-ear"><circle cx="144" cy="66" r="24" fill="' + b.ear + '"/><circle cx="150" cy="50" r="15" fill="' + b.body + '"/></g>';
+  if(id === 'teddy'){
+    var curlEar = function(cx){
+      var s = '';
+      [[0,0,27],[-16,-16,18],[14,-18,18],[-20,12,17],[18,10,17],[0,22,18]].forEach(function(c){
+        s += '<circle cx="' + (cx+c[0]) + '" cy="' + (74+c[1]) + '" r="' + c[2] + '" fill="' + b.ear + '"/>';
+      });
+      return '<g class="dog-ear">' + s + '<circle cx="' + cx + '" cy="76" r="13" fill="' + b.belly + '" opacity=".55"/></g>';
+    };
+    earL = curlEar(38); earR = curlEar(148);
   } else if(pointy){
-    var tall = id === "corgi" ? -14 : 6;   // corgi ears stand extra tall
-    earL = '<g class="dog-ear"><path d="M36 64 L24 ' + tall + ' L70 38 Z" fill="' + b.ear + '"/><path d="M42 52 L36 ' + (tall + 18) + ' L60 40 Z" fill="#ffb3c9"/></g>';
-    earR = '<g class="dog-ear"><path d="M148 64 L160 ' + tall + ' L114 38 Z" fill="' + b.ear + '"/><path d="M142 52 L148 ' + (tall + 18) + ' L124 40 Z" fill="#ffb3c9"/></g>';
+    var tall = id === 'corgi' ? -22 : -4, wide = id === 'corgi' ? 30 : 24;
+    earL = '<g class="dog-ear"><path d="M40 66 Q' + (40-wide) + ' 30 ' + (34-wide/2) + ' ' + tall
+      + ' Q58 6 76 40 Q66 62 40 66Z" fill="' + b.ear + '"/>'
+      + '<path d="M44 54 Q34 32 ' + (38-wide/3) + ' ' + (tall+22) + ' Q54 24 64 42 Q58 54 44 54Z" fill="#ffb3c9"/>'
+      + '<path d="M40 48 q-4 10 2 16 M50 40 q-2 10 3 15" stroke="#fff" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/></g>';
+    earR = '<g class="dog-ear"><path d="M146 66 Q' + (146+wide) + ' 30 ' + (152+wide/2) + ' ' + tall
+      + ' Q128 6 110 40 Q120 62 146 66Z" fill="' + b.ear + '"/>'
+      + '<path d="M142 54 Q152 32 ' + (148+wide/3) + ' ' + (tall+22) + ' Q132 24 122 42 Q128 54 142 54Z" fill="#ffb3c9"/>'
+      + '<path d="M146 48 q4 10 -2 16 M136 40 q2 10 -3 15" stroke="#fff" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/></g>';
   } else {
-    var earRy = id === "golden" ? 58 : 46;   // golden ears hang longer
-    earL = '<g class="dog-ear"><ellipse cx="40" cy="92" rx="21" ry="' + earRy + '" fill="' + b.ear + '" transform="rotate(14 40 92)"/></g>';
-    earR = '<g class="dog-ear"><ellipse cx="144" cy="92" rx="21" ry="' + earRy + '" fill="' + b.ear + '" transform="rotate(-14 144 92)"/></g>';
+    var len = id === 'golden' ? 74 : 56;
+    var flop = function(cx, dir){
+      return '<g class="dog-ear"><path d="M' + cx + ' 40 Q' + (cx + dir*30) + ' 44 ' + (cx + dir*28) + ' ' + (40+len)
+      + ' Q' + (cx + dir*26) + ' ' + (52+len) + ' ' + (cx + dir*4) + ' ' + (48+len)
+      + ' Q' + (cx - dir*14) + ' ' + (44+len) + ' ' + (cx - dir*12) + ' 78 Q' + (cx - dir*10) + ' 44 ' + cx + ' 40Z" fill="' + b.ear + '"/>'
+      + '<path d="M' + (cx + dir*8) + ' 58 q' + (dir*8) + ' 26 ' + (dir*2) + ' ' + (len-16)
+      + ' M' + (cx - dir*2) + ' 62 q' + (dir*4) + ' 24 ' + (-dir*2) + ' ' + (len-24)
+      + '" stroke="rgba(255,255,255,.4)" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
+    };
+    earL = flop(48, -1); earR = flop(138, 1);
   }
   var tail;
-  if(id === "corgi"){
-    tail = '<g class="dog-tail"><circle cx="238" cy="140" r="17" fill="#ffffff"/></g>';
-  } else if(id === "teddy"){
-    tail = '<g class="dog-tail"><circle cx="234" cy="132" r="19" fill="' + b.ear + '"/></g>';
-  } else if(id === "shiba" || id === "husky" || id === "alaska"){
-    tail = '<g class="dog-tail"><path d="M226 150 Q282 146 280 96 Q278 62 246 64 Q224 66 228 90 Q231 108 250 104 Q236 122 218 128 Z" fill="' + b.spot + '"/></g>';
-  } else if(id === "golden"){
-    tail = '<g class="dog-tail"><path d="M230 150 Q292 140 290 84 Q258 88 232 118 Q246 132 230 150Z" fill="' + b.ear + '"/></g>';
-  } else if(id === "border"){
-    tail = '<g class="dog-tail"><path d="M232 148 Q284 130 280 80 Q254 90 228 122 Z" fill="' + b.body + '"/><circle cx="276" cy="88" r="13" fill="#ffffff"/></g>';
+  if(id === 'corgi'){
+    tail = '<g class="dog-tail"><circle cx="258" cy="150" r="21" fill="#fff"/>'
+      + '<circle cx="248" cy="140" r="14" fill="#fff"/><path d="M246 158 q12 8 24 0" stroke="#f2c9a0" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
+  } else if(id === 'teddy'){
+    tail = '<g class="dog-tail"><circle cx="256" cy="138" r="22" fill="' + b.ear + '"/><circle cx="244" cy="126" r="15" fill="' + b.body + '"/><circle cx="266" cy="124" r="13" fill="' + b.body + '"/></g>';
+  } else if(id === 'shiba' || id === 'husky' || id === 'alaska'){
+    tail = '<g class="dog-tail"><path d="M244 166 Q302 158 300 104 Q298 62 260 58 Q228 56 230 88 Q232 112 256 108 Q242 130 228 140 Q238 162 244 166Z" fill="' + (id === 'shiba' ? b.body : b.spot) + '"/>'
+      + '<path d="M252 150 Q288 140 286 104 Q284 76 258 74 Q240 74 244 92 Q247 104 260 100" fill="none" stroke="' + b.belly + '" stroke-width="13" stroke-linecap="round" opacity=".95"/>'
+      + furStrokes(b.ear, [[272,84],[284,108],[268,132]]) + '</g>';
+  } else if(id === 'golden'){
+    tail = '<g class="dog-tail"><path d="M246 168 Q306 154 304 88 Q304 66 286 72 Q262 82 248 116 Q262 128 246 142 Q258 152 246 168Z" fill="' + b.ear + '"/>'
+      + '<path d="M262 146 Q292 128 290 92 M254 126 Q278 112 282 84" stroke="' + b.belly + '" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/></g>';
   } else {
-    tail = '<g class="dog-tail"><path d="M232 148 Q282 128 278 82 Q252 92 228 122 Z" fill="' + b.spot + '"/></g>';
+    tail = '<g class="dog-tail"><path d="M246 166 Q300 146 296 84 Q294 64 276 72 Q252 84 240 120 Q256 134 240 148 Q252 156 246 166Z" fill="' + b.spot + '"/>'
+      + (id === 'border' ? '<path d="M278 76 Q296 70 295 92 Q288 108 272 104 Q266 86 278 76Z" fill="#fff"/>' : '')
+      + furStrokes(b.ear, [[272,96],[264,122]]) + '</g>';
   }
-  var bodyRx = id === "corgi" ? 100 : 84;
-  var legH = id === "corgi" ? 20 : 38;
-  var legY = 206 - legH;
-  var fluff = "";
-  if(id === "teddy" || id === "alaska"){
-    fluff = '<circle cx="84" cy="128" r="30" fill="' + b.body + '"/><circle cx="218" cy="128" r="32" fill="' + b.body + '"/>'
-      + '<circle cx="150" cy="106" r="30" fill="' + b.body + '"/>';
+  var legTop = id === 'corgi' ? 196 : 178;
+  var paw = function(cx){
+    return '<ellipse cx="' + cx + '" cy="224" rx="24" ry="13" fill="' + b.belly + '"/>'
+      + '<path d="M' + (cx-9) + ' 216 v9 M' + cx + ' 214 v10 M' + (cx+9) + ' 216 v9" stroke="rgba(90,60,45,.45)" stroke-width="3" stroke-linecap="round"/>';
+  };
+  var markings = '';
+  if(id === 'husky' || id === 'alaska' || id === 'border')
+    markings += '<path d="M96 128 Q150 88 226 96 Q262 104 262 140 Q210 118 160 126 Q116 132 96 128Z" fill="' + b.spot + '"/>';
+  if(id === 'basic')
+    markings += '<ellipse cx="216" cy="130" rx="34" ry="24" fill="' + b.spot + '" opacity=".75" transform="rotate(-14 216 130)"/>';
+  if(id === 'golden' || id === 'shiba')
+    markings += furStrokes(b.ear, [[150,112],[186,108],[220,118],[164,140],[204,140]]);
+  if(id === 'teddy'){
+    [[120,120],[160,106],[204,112],[238,134],[140,150],[196,152],[228,170]].forEach(function(c){
+      markings += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="17" fill="' + b.body + '" opacity=".85"/>';
+    });
   }
-  var saddle = (id === "husky" || id === "alaska" || id === "border")
-    ? '<ellipse cx="168" cy="126" rx="62" ry="34" fill="' + b.spot + '" opacity=".9"/>' : "";
-  var chest = (id === "border" || id === "corgi")
-    ? '<ellipse cx="104" cy="158" rx="34" ry="42" fill="#ffffff"/>' : "";
-  var curls = id === "teddy"
-    ? '<circle cx="58" cy="46" r="17" fill="' + b.body + '"/><circle cx="92" cy="34" r="19" fill="' + b.body + '"/><circle cx="126" cy="46" r="17" fill="' + b.body + '"/>' : "";
-  var mask = "";
-  if(id === "husky" || id === "alaska"){
-    mask = '<path d="M34 84 Q36 30 92 28 Q148 30 150 84 Q128 58 108 66 Q92 50 76 66 Q56 58 34 84Z" fill="' + b.spot + '"/>'
-      + '<circle cx="68" cy="62" r="7" fill="#ffffff"/><circle cx="116" cy="62" r="7" fill="#ffffff"/>';
-  } else if(id === "border"){
-    mask = '<path d="M80 30 L104 30 L100 104 Q92 112 84 104 Z" fill="#ffffff"/>';
-  } else if(id === "shiba" || id === "corgi"){
-    mask = '<ellipse cx="92" cy="112" rx="42" ry="32" fill="#ffffff"/>';
+  var chestRuff = '';
+  [[104,150,24],[96,176,22],[112,196,22],[132,160,20]].forEach(function(c){
+    chestRuff += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="url(#' + uid + 'belly)"/>';
+  });
+  var mask = '';
+  if(id === 'husky' || id === 'alaska'){
+    mask = '<path d="M32 86 Q34 28 92 24 Q150 28 152 86 Q134 54 112 60 Q100 44 92 58 Q84 44 72 60 Q50 54 32 86Z" fill="' + b.spot + '"/>'
+      + '<ellipse cx="66" cy="58" rx="10" ry="6" fill="#fff" transform="rotate(-18 66 58)"/>'
+      + '<ellipse cx="118" cy="58" rx="10" ry="6" fill="#fff" transform="rotate(18 118 58)"/>';
+  } else if(id === 'border'){
+    mask = '<path d="M78 26 L106 26 L101 108 Q92 118 83 108Z" fill="#fff"/>';
+  } else if(id === 'shiba' || id === 'corgi'){
+    mask = '<ellipse cx="92" cy="112" rx="46" ry="36" fill="#fff" opacity=".95"/>';
   }
-  var eye = (id === "husky" || id === "alaska") ? "#1d9bf0" : "#33304d";
-  return '<svg viewBox="0 0 300 235" width="100%" role="img" aria-label="' + b.breed + '">'
-  + '<g class="dog-all">'
-  + tail
-  + '<ellipse cx="98" cy="208" rx="21" ry="12" fill="' + b.body + '"/><ellipse cx="196" cy="208" rx="21" ry="12" fill="' + b.body + '"/>'
-  + '<rect x="82" y="' + legY + '" width="30" height="' + legH + '" rx="13" fill="' + b.body + '"/><rect x="182" y="' + legY + '" width="30" height="' + legH + '" rx="13" fill="' + b.body + '"/>'
-  + '<ellipse cx="152" cy="152" rx="' + bodyRx + '" ry="56" fill="' + b.body + '"/>'
-  + saddle + fluff
-  + '<ellipse cx="152" cy="170" rx="52" ry="35" fill="' + b.belly + '"/>'
-  + chest
-  + (saddle || chest ? '' : '<circle cx="198" cy="128" r="20" fill="' + b.spot + '" opacity=".65"/>')
+  var curls = '';
+  if(id === 'teddy'){
+    [[52,44,20],[78,30,22],[106,30,22],[132,44,20],[40,70,17],[144,70,17]].forEach(function(c){
+      curls += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="' + b.body + '"/>';
+    });
+  }
+  var tuft = id === 'teddy' ? '' :
+    '<path d="M74 30 Q82 8 94 24 Q100 4 110 26 Q98 34 92 30 Q82 36 74 30Z" fill="' + b.head + '"/>';
+  var eye = (id === 'husky' || id === 'alaska') ? '#35b6ff' : '#6b4423';
+  var mouth = cond
+    ? '<path d="M92 124 Q84 130 76 126 M92 124 Q100 130 108 126" stroke="#6b4232" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    : '<path d="M92 122 Q92 134 78 136 M92 122 Q92 134 106 136" stroke="#6b4232" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      + '<path d="M81 134 Q84 156 92 157 Q101 156 103 134 Q92 141 81 134Z" fill="#ff8fab"/>'
+      + '<path d="M92 141 v13" stroke="#e56b8c" stroke-width="3" stroke-linecap="round"/>';
+  return '<svg viewBox="0 -30 320 278" width="100%" role="img" aria-label="' + b.breed + '">'
+  + petDefs(b, uid, eye)
+  + '<ellipse cx="168" cy="232" rx="104" ry="13" fill="rgba(59,45,92,.18)"/>'
+  + '<g class="dog-all">' + tail
+  + '<path d="M214 168 Q252 168 254 198 Q255 222 228 224 L206 224 Q196 196 214 168Z" fill="' + b.body + '"/>'
+  + paw(232)
+  + '<path d="M88 158 C86 116 122 94 176 95 C230 96 262 120 260 158 C258 196 226 216 176 216 L130 216 C104 216 90 194 88 158Z" fill="url(#' + uid + 'body)"/>'
+  + '<g clip-path="url(#' + uid + 'clip)">' + markings
+  + '<ellipse cx="176" cy="196" rx="66" ry="34" fill="url(#' + uid + 'belly)" opacity=".95"/>'
+  + furStrokes(b.ear, [[126,116],[238,150],[150,196]]) + '</g>'
+  + chestRuff
+  + '<path d="M112 ' + legTop + ' h30 v34 q0 12 -12 12 h-6 q-12 0 -12 -12Z" fill="url(#' + uid + 'body)"/>'
+  + '<path d="M118 ' + (legTop+8) + ' v26 M134 ' + (legTop+8) + ' v26" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linecap="round"/>'
+  + paw(127)
+  + (cond === 'hurt' ? petBandage(127, 204, -12, .62) : '')
   + '<g class="dog-head">' + earL + earR
-  + '<circle cx="92" cy="88" r="60" fill="' + b.head + '"/>'
-  + curls + mask
-  + '<ellipse cx="92" cy="116" rx="34" ry="26" fill="' + b.belly + '"/>'
-  + '<g class="dog-eye"><circle cx="68" cy="80" r="9.5" fill="' + eye + '"/><circle cx="71" cy="76" r="3.2" fill="#fff"/></g>'
-  + '<g class="dog-eye"><circle cx="116" cy="80" r="9.5" fill="' + eye + '"/><circle cx="119" cy="76" r="3.2" fill="#fff"/></g>'
-  + '<ellipse cx="92" cy="106" rx="13" ry="10" fill="#33304d"/>'
-  + '<path d="M92 116 Q92 128 78 130 M92 116 Q92 128 106 130" stroke="' + b.ear + '" stroke-width="4" fill="none" stroke-linecap="round"/>'
-  + '<path class="dog-tongue" d="M82 130 Q92 152 102 130 Q92 137 82 130Z" fill="#ff8fab"/>'
-  + '<circle cx="48" cy="106" r="10" fill="#ffb3c9" opacity=".9"/><circle cx="136" cy="106" r="10" fill="#ffb3c9" opacity=".9"/>'
+  + '<path d="M32 88 C30 46 58 24 92 24 C126 24 154 46 152 88 C151 114 140 134 122 146 L108 134 L94 150 L80 134 L64 146 C45 134 34 114 32 88Z" fill="url(#' + uid + 'body)"/>'
+  + curls + tuft + mask
+  + '<ellipse cx="92" cy="118" rx="38" ry="29" fill="url(#' + uid + 'belly)"/>'
+  + '<circle cx="66" cy="112" r="2.2" fill="rgba(90,60,45,.5)"/><circle cx="74" cy="118" r="2.2" fill="rgba(90,60,45,.5)"/>'
+  + '<circle cx="118" cy="112" r="2.2" fill="rgba(90,60,45,.5)"/><circle cx="110" cy="118" r="2.2" fill="rgba(90,60,45,.5)"/>'
+  + petEye(66, 84, eye, uid, false, cond) + petEye(118, 84, eye, uid, false, cond)
+  + '<path d="M78 106 Q92 98 106 106 Q104 120 92 122 Q80 120 78 106Z" fill="url(#' + uid + 'nose)"/>'
+  + '<ellipse cx="86" cy="107" rx="6" ry="3.4" fill="#fff" opacity=".75" transform="rotate(-18 86 107)"/>'
+  + mouth
+  + '<ellipse cx="46" cy="112" rx="12" ry="8" fill="#ffb3c9" opacity="' + (cond === 'sick' ? '.95' : '.65') + '"/>'
+  + '<ellipse cx="138" cy="112" rx="12" ry="8" fill="#ffb3c9" opacity="' + (cond === 'sick' ? '.95' : '.65') + '"/>'
+  + (cond === 'sick' ? petSickFx() : cond === 'hurt' ? petHurtFx() : '')
   + '</g>'
-  + '<path d="M52 138 Q92 158 132 138 L128 154 Q92 172 56 154 Z" fill="' + b.collar + '"/>'
-  + '<circle cx="92" cy="162" r="10" fill="#ffd93d" stroke="#d96f00" stroke-width="3"/>'
+  + '<path d="M50 140 Q92 164 134 140 L130 158 Q92 180 54 158Z" fill="' + b.collar + '"/>'
+  + '<path d="M58 148 Q92 168 126 148" stroke="rgba(255,255,255,.55)" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  + '<circle cx="92" cy="168" r="11" fill="#ffd93d" stroke="#d96f00" stroke-width="3"/>'
+  + '<circle cx="88" cy="164" r="3.4" fill="#fff7ae"/><path d="M85 172 h14" stroke="#d96f00" stroke-width="2.5" stroke-linecap="round"/>'
   + '</g></svg>';
 }
-function catSVG(b){
-  var id = b.id;
-  var fluffy = id === "persian" || id === "ragdoll";
-  var fluff = fluffy
-    ? '<circle cx="58" cy="122" r="36" fill="' + b.body + '"/><circle cx="212" cy="122" r="40" fill="' + b.body + '"/>'
-      + '<circle cx="92" cy="38" r="32" fill="' + b.head + '"/><circle cx="48" cy="80" r="26" fill="' + b.head + '"/><circle cx="136" cy="80" r="26" fill="' + b.head + '"/>' : '';
-  var patches = "";
-  if(id === "cow-cat"){
-    patches = '<circle cx="196" cy="126" r="30" fill="' + b.spot + '"/><circle cx="112" cy="168" r="22" fill="' + b.spot + '"/>'
-      + '<ellipse cx="58" cy="66" rx="30" ry="34" fill="' + b.spot + '"/>';
-  } else if(id === "orange-cat" || id === "british"){
-    patches = '<path d="M150 104 Q158 128 150 152 M182 108 Q190 130 182 154 M214 118 Q220 138 212 158" stroke="' + b.spot + '" stroke-width="9" fill="none" stroke-linecap="round" opacity=".8"/>'
-      + '<path d="M66 36 Q70 50 66 62 M92 30 Q96 46 92 60 M118 36 Q122 50 118 62" stroke="' + b.spot + '" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>';
-  } else if(id === "siamese"){
-    patches = '<ellipse cx="92" cy="94" rx="40" ry="42" fill="' + b.spot + '"/>'
-      + '<rect x="84" y="182" width="28" height="26" rx="12" fill="' + b.spot + '"/><rect x="180" y="182" width="28" height="26" rx="12" fill="' + b.spot + '"/>';
-  } else if(id === "ragdoll"){
-    patches = '<ellipse cx="52" cy="72" rx="26" ry="36" fill="' + b.spot + '" opacity=".85"/><ellipse cx="132" cy="72" rx="26" ry="36" fill="' + b.spot + '" opacity=".85"/>';
+function catSVG(b, cond){
+  var id = b.id, uid = 'p' + (++petSvgUid) + '-';
+  var fluffy = id === 'persian' || id === 'ragdoll';
+  var eye = (id === 'siamese' || id === 'ragdoll') ? '#35b6ff'
+    : id === 'british' ? '#f59e0b' : id === 'persian' ? '#4cc9f0' : '#58b368';
+  var ear = function(cx, dir){
+    var fill = (id === 'ragdoll' || id === 'siamese' || id === 'cow-cat') ? b.spot : b.ear;
+    return '<g class="dog-ear"><path d="M' + (cx - dir*24) + ' 62 Q' + (cx + dir*2) + ' 18 ' + (cx + dir*16) + ' 2'
+    + ' Q' + (cx + dir*34) + ' 30 ' + (cx + dir*26) + ' 66 Q' + cx + ' 52 ' + (cx - dir*24) + ' 62Z" fill="' + fill + '"/>'
+    + '<path d="M' + (cx - dir*8) + ' 52 Q' + (cx + dir*8) + ' 28 ' + (cx + dir*15) + ' 18'
+    + ' Q' + (cx + dir*22) + ' 38 ' + (cx + dir*16) + ' 54 Q' + cx + ' 46 ' + (cx - dir*8) + ' 52Z" fill="#ffb3c9"/>'
+    + '<path d="M' + (cx + dir*14) + ' 4 l' + (dir*7) + ' -2 M' + (cx + dir*10) + ' 12 l' + (dir*8) + ' -4" stroke="' + fill + '" stroke-width="3.5" stroke-linecap="round"/></g>';
+  };
+  var tailStripes = '';
+  if(id === 'orange-cat' || id === 'british' || id === 'ragdoll'){
+    tailStripes = '<path d="M272 128 q14 4 22 -4 M282 102 q13 2 19 -7 M284 76 q11 0 16 -9" stroke="' + b.spot
+      + '" stroke-width="8" fill="none" stroke-linecap="round" opacity=".75"/>';
   }
-  var eye = id === "siamese" || id === "ragdoll" ? "#1d9bf0"
-    : id === "british" ? "#f59e0b" : "#2b8a00";
-  var muzzle = id === "siamese" ? "#5a4232" : b.belly;
-  return '<svg viewBox="0 0 300 235" width="100%" role="img" aria-label="' + b.breed + '">'
-  + '<g class="dog-all">'
-  + '<g class="dog-tail"><path d="M228 160 Q286 150 282 84 Q262 78 254 108 Q248 140 218 140 Z" fill="' + b.spot + '"/></g>'
-  + '<ellipse cx="100" cy="208" rx="22" ry="12" fill="' + b.body + '"/><ellipse cx="194" cy="208" rx="22" ry="12" fill="' + b.body + '"/>'
-  + '<rect x="84" y="170" width="28" height="36" rx="13" fill="' + b.body + '"/><rect x="180" y="170" width="28" height="36" rx="13" fill="' + b.body + '"/>'
-  + '<ellipse cx="150" cy="154" rx="82" ry="54" fill="' + b.body + '"/>'
-  + '<ellipse cx="150" cy="170" rx="50" ry="34" fill="' + b.belly + '"/>'
-  + fluff
-  + '<g class="dog-head">'
-  + '<g class="dog-ear"><path d="M42 58 L34 6 L78 34 Z" fill="' + b.ear + '"/><path d="M48 48 L44 20 L66 36 Z" fill="#ffb3c9"/></g>'
-  + '<g class="dog-ear"><path d="M142 58 L150 6 L106 34 Z" fill="' + b.ear + '"/><path d="M136 48 L140 20 L118 36 Z" fill="#ffb3c9"/></g>'
-  + '<circle cx="92" cy="88" r="58" fill="' + b.head + '"/>'
-  + patches
-  + '<ellipse cx="92" cy="114" rx="32" ry="24" fill="' + muzzle + '"/>'
-  + '<g class="dog-eye"><ellipse cx="68" cy="82" rx="8.5" ry="11.5" fill="' + eye + '"/><circle cx="71" cy="78" r="3" fill="#fff"/></g>'
-  + '<g class="dog-eye"><ellipse cx="116" cy="82" rx="8.5" ry="11.5" fill="' + eye + '"/><circle cx="119" cy="78" r="3" fill="#fff"/></g>'
-  + '<path d="M86 104 L98 104 L92 112 Z" fill="#ff8fab"/>'
-  + '<path d="M92 112 Q92 122 80 124 M92 112 Q92 122 104 124" stroke="#8a5a6b" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
-  + '<path d="M28 100 L58 106 M30 118 L58 114 M156 100 L126 106 M154 118 L126 114" stroke="#b8a9c8" stroke-width="3" stroke-linecap="round"/>'
-  + '<circle cx="48" cy="106" r="10" fill="#ffb3c9" opacity=".9"/><circle cx="136" cy="106" r="10" fill="#ffb3c9" opacity=".9"/>'
+  var tail = '<g class="dog-tail"><path d="M242 176 Q304 168 302 104 Q301 66 276 54" fill="none" stroke="'
+    + (id === 'siamese' || id === 'ragdoll' ? b.spot : b.body) + '" stroke-width="' + (fluffy ? 34 : 24) + '" stroke-linecap="round"/>'
+    + '<path d="M248 164 Q292 154 290 106" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="7" stroke-linecap="round"/>'
+    + tailStripes + '</g>';
+  var markings = '';
+  if(id === 'cow-cat'){
+    markings = '<ellipse cx="216" cy="128" rx="40" ry="30" fill="' + b.spot + '" transform="rotate(-16 216 128)"/>'
+      + '<ellipse cx="128" cy="188" rx="30" ry="20" fill="' + b.spot + '"/>';
+  } else if(id === 'orange-cat' || id === 'british'){
+    markings = '<path d="M150 102 q10 24 2 48 M186 100 q10 26 2 52 M222 110 q9 22 2 44" stroke="' + b.spot
+      + '" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>';
+  } else if(id === 'ragdoll'){
+    markings = '<ellipse cx="222" cy="124" rx="36" ry="26" fill="' + b.spot + '" opacity=".55" transform="rotate(-14 222 124)"/>';
+  }
+  var ruff = '';
+  var ruffPts = fluffy ? [[100,138,30],[88,168,28],[108,194,27],[132,150,25],[76,120,24]]
+                       : [[104,150,23],[96,178,21],[116,196,20]];
+  ruffPts.forEach(function(c){
+    ruff += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="url(#' + uid + 'belly)"/>';
+  });
+  var face = '';
+  if(id === 'siamese') face = '<ellipse cx="92" cy="96" rx="42" ry="44" fill="' + b.spot + '"/>';
+  if(id === 'ragdoll') face = '<ellipse cx="54" cy="78" rx="27" ry="40" fill="' + b.spot + '" opacity=".9"/>'
+    + '<ellipse cx="130" cy="78" rx="27" ry="40" fill="' + b.spot + '" opacity=".9"/>'
+    + '<path d="M78 30 L106 30 L98 74 Q92 80 86 74Z" fill="#fff"/>';
+  if(id === 'cow-cat') face = '<ellipse cx="52" cy="72" rx="30" ry="38" fill="' + b.spot + '"/>';
+  if(id === 'orange-cat' || id === 'british')
+    face = '<path d="M64 34 q5 14 1 26 M92 28 q5 15 1 28 M120 34 q-5 14 -1 26" stroke="' + b.spot
+      + '" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>';
+  var paw = function(cx, dark){
+    return '<ellipse cx="' + cx + '" cy="224" rx="24" ry="13" fill="' + (dark ? b.spot : b.belly) + '"/>'
+      + '<path d="M' + (cx-9) + ' 216 v9 M' + cx + ' 214 v10 M' + (cx+9) + ' 216 v9" stroke="rgba(90,60,45,.45)" stroke-width="3" stroke-linecap="round"/>'
+      + '<ellipse cx="' + cx + '" cy="226" rx="7" ry="4.5" fill="#ffb3c9" opacity=".8"/>';
+  };
+  var muzzleFill = id === 'siamese' ? '#6b4a38' : 'url(#' + uid + 'belly)';
+  var mouth = cond
+    ? '<path d="M92 120 Q84 126 76 122 M92 120 Q100 126 108 122" stroke="#8a5a6b" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+    : '<path d="M92 118 Q92 128 80 130 M92 118 Q92 128 104 130" stroke="#8a5a6b" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  return '<svg viewBox="0 -30 320 278" width="100%" role="img" aria-label="' + b.breed + '">'
+  + petDefs(b, uid, eye)
+  + '<ellipse cx="168" cy="232" rx="104" ry="13" fill="rgba(59,45,92,.18)"/>'
+  + '<g class="dog-all">' + tail
+  + '<path d="M214 168 Q252 168 254 198 Q255 222 228 224 L206 224 Q196 196 214 168Z" fill="' + b.body + '"/>'
+  + paw(232, id === 'siamese')
+  + '<path d="M88 158 C86 116 122 94 176 95 C230 96 262 120 260 158 C258 196 226 216 176 216 L130 216 C104 216 90 194 88 158Z" fill="url(#' + uid + 'body)"/>'
+  + '<g clip-path="url(#' + uid + 'clip)">' + markings
+  + '<ellipse cx="176" cy="196" rx="66" ry="34" fill="url(#' + uid + 'belly)" opacity=".95"/>'
+  + furStrokes(b.ear, [[126,116],[238,150],[150,196]]) + '</g>'
+  + ruff
+  + '<path d="M112 178 h30 v34 q0 12 -12 12 h-6 q-12 0 -12 -12Z" fill="' + (id === 'siamese' ? b.spot : 'url(#' + uid + 'body)') + '"/>'
+  + paw(127, id === 'siamese')
+  + (cond === 'hurt' ? petBandage(127, 204, -12, .62) : '')
+  + '<g class="dog-head">' + ear(56, -1) + ear(128, 1)
+  + '<path d="M30 90 C28 48 56 24 92 24 C128 24 156 48 154 90 C153 118 140 138 120 148 L106 136 L92 152 L78 136 L62 148 C43 136 32 118 30 90Z" fill="url(#' + uid + 'body)"/>'
+  + (fluffy ? '<circle cx="40" cy="104" r="22" fill="' + b.head + '"/><circle cx="144" cy="104" r="22" fill="' + b.head + '"/><circle cx="92" cy="34" r="24" fill="' + b.head + '"/>' : '')
+  + face
+  + '<ellipse cx="92" cy="116" rx="36" ry="27" fill="' + muzzleFill + '"/>'
+  + petEye(65, 84, eye, uid, true, cond) + petEye(119, 84, eye, uid, true, cond)
+  + '<path d="M83 104 Q92 99 101 104 Q99 113 92 115 Q85 113 83 104Z" fill="#ff8fab"/>'
+  + '<ellipse cx="88" cy="104" rx="4" ry="2.2" fill="#fff" opacity=".8"/>'
+  + mouth
+  + '<path d="M22 102 L56 108 M24 120 L56 116 M30 88 L58 98 M162 102 L128 108 M160 120 L128 116 M154 88 L126 98" stroke="rgba(140,125,165,.75)" stroke-width="3" stroke-linecap="round"/>'
+  + '<ellipse cx="44" cy="112" rx="12" ry="8" fill="#ffb3c9" opacity="' + (cond === 'sick' ? '.95' : '.6') + '"/>'
+  + '<ellipse cx="140" cy="112" rx="12" ry="8" fill="#ffb3c9" opacity="' + (cond === 'sick' ? '.95' : '.6') + '"/>'
+  + (cond === 'sick' ? petSickFx() : cond === 'hurt' ? petHurtFx() : '')
   + '</g>'
-  + '<path d="M54 136 Q92 154 130 136 L126 152 Q92 168 58 152 Z" fill="' + b.collar + '"/>'
-  + '<circle cx="92" cy="160" r="10" fill="#ffd93d" stroke="#d96f00" stroke-width="3"/>'
+  + '<path d="M50 140 Q92 164 134 140 L130 158 Q92 180 54 158Z" fill="' + b.collar + '"/>'
+  + '<path d="M58 148 Q92 168 126 148" stroke="rgba(255,255,255,.55)" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  + '<circle cx="92" cy="168" r="11" fill="#ffd93d" stroke="#d96f00" stroke-width="3"/>'
+  + '<circle cx="88" cy="164" r="3.4" fill="#fff7ae"/><path d="M85 172 h14" stroke="#d96f00" stroke-width="2.5" stroke-linecap="round"/>'
   + '</g></svg>';
 }
-function petSVG(b){ return b.kind === "cat" ? catSVG(b) : dogSVG(b); }
+function petSVG(b, cond){ return b.kind === "cat" ? catSVG(b, cond) : dogSVG(b, cond); }
 var DOG_SVG = dogSVG(BREEDS[0]);
 var petVisualKey = "";
 function renderPetVisual(){
   var b = activeBreed();
-  var key = currentPlayer + ":" + b.id;
+  var cond = pet.adopted ? (pet.condition || "") : "";
+  var key = currentPlayer + ":" + b.id + ":" + cond;
   var btn = $("petDogBtn");
   if(btn && petVisualKey !== key){
     petVisualKey = key;
-    btn.innerHTML = petSVG(b);
+    btn.innerHTML = petSVG(b, cond);
     var scale = b.scale || 1;
-    btn.style.width = "min(" + Math.round(62 * scale) + "vw, "
-      + Math.round(270 * scale) + "px)";
+    btn.style.width = "min(" + Math.round(76 * scale) + "vw, "
+      + Math.min(405, Math.round(345 * scale)) + "px)";
     btn.setAttribute("aria-label", "点一点" + b.breed + "「" + petDisplayName() + "」");
   }
   var tag = $("petNameTag");
   if(tag) tag.textContent = b.emoji + " " + b.breed + "「" + petDisplayName() + "」陪伴中";
+  var badge = $("petHealthBadge");
+  if(badge){
+    badge.hidden = !cond;
+    badge.textContent = cond === "sick" ? "🤒 生病啦" : "🩹 受伤啦";
+  }
+  var stage = $("petStage");
+  if(stage){
+    stage.classList.toggle("sick", cond === "sick");
+    stage.classList.toggle("hurt", cond === "hurt");
+  }
 }
 function petClamp(v){ return Math.max(10, Math.min(100, Math.round(v))); }
 /* time passes: hunger/thirst/happy drift down slowly, never below 10 —
@@ -2776,6 +2998,78 @@ function petIsHungry(now){
   return pet.adopted && (pet.hunger < 35 || (pet.lastFed && now - pet.lastFed > 24 * 3600000));
 }
 function petIsThirsty(){ return pet.adopted && pet.thirst < 35; }
+/* ---- health: occasionally sick; outings can end in a fight + bandage.
+   One 50-point pill cures either. Never frequent, never a big punishment. ---- */
+function petSpeakEn(text){ if(soundOn) speakTTS(text, 0.85); }
+function petConditionText(){
+  return pet.condition === "sick"
+    ? "Oh no, Yuanfang. I'm sick. Cough, cough. I need medicine, please."
+    : "Ouch, Yuanfang! I'm hurt. I need medicine, please.";
+}
+function setPetCondition(cond){
+  pet.condition = cond;
+  pet.conditionSince = Date.now();
+  pet.lastHealthEvent = Date.now();
+  pet.health = cond === "sick" ? 42 : 54;
+  pet.happy = petClamp(pet.happy - 8);
+  petSleeping = false;
+  pet.lastUpdate = Date.now();
+}
+function maybePetSick(){
+  if(!pet.adopted || pet.condition || petBusy) return;
+  if(pet.lastSickCheckDay === todayKey()) return;
+  pet.lastSickCheckDay = todayKey();
+  if(Date.now() - (pet.lastHealthEvent || 0) < 48 * 3600000) return;
+  var low = pet.hunger < 35 || pet.thirst < 35 || pet.happy < 35;
+  if(Math.random() < (low ? 0.22 : 0.05)){
+    setPetCondition("sick");
+    saveGame();
+    toast("🤒 " + petDisplayName() + "生病啦！没精神还咳嗽，快买一颗药（⭐50分）喂它吧", true);
+  }
+}
+function feedMedicine(){
+  ensureAudio();
+  if(!pet.adopted) return;
+  var item = petItem("medicine");
+  if(!pet.condition){
+    toast("❤️ " + petDisplayName() + "现在很健康，药先放在背包里，生病受伤时再喂哦", true);
+    petSay("<span class='en'>I'm healthy and happy, Yuanfang!</span> 我很健康，不用吃药啦！");
+    return;
+  }
+  if((pet.inv.medicine|0) <= 0){
+    sfxWrong();
+    toast("💊 背包里没有药啦！一颗药 ⭐50 分" + (points < 50
+      ? "，还差 " + (50 - points) + " 分，" + P().zh + "先答题赚积分给" + petDisplayName() + "买药吧！"
+      : "，在下面宠物商店买一颗吧！"), true);
+    petSay("💊 一颗药 ⭐50 分，" + (points < 50
+      ? "还差 " + (50 - points) + " 分，先答题赚积分吧！"
+      : "在下面商店买一颗喂我吧！")
+      + "<span class='en'>I need medicine, please, " + P().en + "!</span>");
+    petSpeakEn(petConditionText());
+    var shop = $("petShopBox");
+    if(shop) shop.scrollIntoView({ block:"center" });
+    return;
+  }
+  pet.inv.medicine--;
+  var was = pet.condition;
+  petAnimate("eating", 2200, "💊");
+  petSay("<span class='en'>Yuck... medicine... Thank you, " + P().en + "!</span> 乖乖吃药中…");
+  petSpeakEn("Thank you, Yuanfang! I feel much better now! I love you!");
+  setTimeout(function(){
+    pet.condition = "";
+    pet.health = 100;
+    pet.happy = petClamp(pet.happy + 18);
+    pet.lastHealthEvent = Date.now();
+    pet.lastUpdate = Date.now();
+    confetti(90); sfxFanfare(); petHearts(12);
+    petAnimate("happy-jump", 2000);
+    petSay("<span class='en'>Thank you, " + P().en + "! I feel much better now!</span> "
+      + (was === "sick" ? "病好啦，又活蹦乱跳啦！" : "伤好啦，绷带摘掉啦！"));
+    toast("💊 吃完药啦，" + petDisplayName() + "恢复健康啦！❤️", true);
+    saveGame(); updatePetUI();
+  }, 1100);
+  saveGame(); updatePetUI();
+}
 function petSay(html){ var b = $("petBubble"); if(b) b.innerHTML = nameText(html); }
 var CAT_CLIPS = {
   "puppy-adopt":"cat-adopt", "puppy-bath":"cat-bath", "puppy-drink":"cat-drink",
@@ -2824,6 +3118,8 @@ function petAnimate(cls, ms, foodEmoji){
 function petItem(id){ return PET_ITEMS.filter(function(x){ return x.id === id; })[0]; }
 var petShopKey = "";
 function petItemState(item){
+  if(item.kind === "medicine") return { owned:false,
+    label: pet.condition ? "🤒 现在正需要！买了马上喂" : "背包里有 " + (pet.inv.medicine|0) + " 颗" };
   if(item.kind === "use") return { owned:false, label:"背包里有 " + (pet.inv[item.id]|0) + " 个" };
   if(item.kind === "toy") return { owned: pet.toys.indexOf(item.id) >= 0 };
   if(item.kind === "decor") return { owned: pet.decor.indexOf(item.id) >= 0,
@@ -2849,7 +3145,7 @@ function renderBreedCentre(){
       : (b.cost > points && b.id !== "basic" ? " cant" : ""));
     return '<button type="button" class="' + cls + '" data-breed="' + b.id + '">'
       + '<span class="breed-preview" aria-hidden="true" style="width:'
-      + Math.round(104 * (b.scale || 1)) + 'px">' + petSVG(b) + '</span>'
+      + Math.min(138, Math.round(126 * (b.scale || 1))) + 'px">' + petSVG(b) + '</span>'
       + '<span class="s-name">' + b.breed + "「" + name + "」</span>"
       + '<span class="s-count">' + b.rare + (b.kind === "cat" ? " 小猫" : " 小狗") + '</span>'
       + '<span class="s-cost">' + cost + '</span></button>';
@@ -2904,6 +3200,7 @@ function adoptOrSwitchBreed(id, btn){
   $("petStage").scrollIntoView({ behavior:"smooth", block:"center" });
 }
 var PET_GROUPS = [
+  ["medicine", "💊 健康小药箱（一颗药 ⭐50 分，生病或受伤时喂一颗就好）"],
   ["use",     "🍖 吃的用的（猫粮狗粮通用宠物粮）"],
   ["house",   "🏠 房子（小房子 ⭐300 分，大房子 ⭐800 分，有小房子再升级大房子补 ⭐500 分）"],
   ["decor",   "🪟 房子和院子装饰（买了摆进大场景，点已买的可收起/摆出）"],
@@ -2915,7 +3212,8 @@ function renderPetShop(){
   renderBreedCentre();
   var box = $("petShopBox"); if(!box) return;
   var key = currentPlayer + "|" + points + "|" + pet.inv.food + "," + pet.inv.bone + ","
-    + pet.inv.water + "," + pet.inv.milk + "," + pet.inv.soap + "|" + pet.toys.join(",")
+    + pet.inv.water + "," + pet.inv.milk + "," + pet.inv.soap + "," + (pet.inv.medicine|0)
+    + "|" + (pet.condition || "") + "|" + pet.toys.join(",")
     + "|" + pet.house + "|" + pet.decor.join(",") + "|" + pet.decorOff.join(",")
     + "|" + pet.clothes.join(",") + "|" + pet.outfit
     + "|" + pet.breeds.join(",") + "|" + pet.activeBreed;
@@ -2949,7 +3247,14 @@ function renderPetShop(){
 }
 function goOuting(item){
   var scene = $("outingScene");
+  var fight = !pet.condition
+    && Date.now() - (pet.lastHealthEvent || 0) > 24 * 3600000
+    && Math.random() < 0.18;
   $("outingEmoji").textContent = item.emoji;
+  $("outingPet").innerHTML = petSVG(activeBreed(), "");
+  $("outingRival").hidden = true;
+  $("outingDust").hidden = true;
+  scene.classList.remove("fighting");
   $("outingCap").innerHTML = item.cap + "<small>" + item.en + "</small>";
   scene.hidden = false;
   scene.style.background = item.scene === "beach"
@@ -2957,6 +3262,36 @@ function goOuting(item){
     : item.scene === "zoo" ? "linear-gradient(180deg,#b7e4c7,#95d5b2 60%,#74c69d)"
     : item.scene === "amusement" ? "linear-gradient(180deg,#ffd6e8,#ffe3ec 55%,#fff3c4)"
     : "linear-gradient(180deg,#aee9ff,#d8f3ff 55%,#95d5b2 56%)";
+  petBusy = true;
+  if(fight){
+    playVoice("outing-" + item.scene + ".mp3", { fallback:item.en });
+    petSay("<span class='en'>" + item.en + "</span> " + item.cap);
+    setTimeout(function(){
+      var rival = breedOf(activeBreed().id === "husky" ? "border" : "husky");
+      $("outingRival").innerHTML = petSVG(rival, "");
+      $("outingRival").hidden = false;
+      $("outingDust").hidden = false;
+      scene.classList.add("fighting");
+      $("outingEmoji").textContent = "💥";
+      $("outingCap").innerHTML = "哎呀！和别的狗打起来啦！<small>Oh no! Stop fighting!</small>";
+      petSpeakEn("Oh no, Yuanfang! Stop fighting!");
+      sfxWrong();
+    }, 1700);
+    setTimeout(function(){
+      scene.hidden = true;
+      scene.classList.remove("fighting");
+      petBusy = false;
+      setPetCondition("hurt");
+      pet.hunger = petClamp(pet.hunger - 5);
+      pet.thirst = petClamp(pet.thirst - 5);
+      saveGame(); updatePetUI();
+      petSay("<span class='en'>Ouch, " + P().en + "! I'm hurt. I need medicine, please.</span> "
+        + "打架受伤啦，头上贴了绷带 🩹 快买一颗药（⭐50分）喂它吧！");
+      petSpeakEn(petConditionText());
+      toast("🩹 " + petDisplayName() + "受伤啦，头上贴了绷带！买一颗药 ⭐50 分治好它", true);
+    }, 3800);
+    return;
+  }
   pet.happy = petClamp(pet.happy + 30);
   pet.hunger = petClamp(pet.hunger - 5);
   pet.thirst = petClamp(pet.thirst - 5);
@@ -2964,7 +3299,7 @@ function goOuting(item){
   confetti(70); petHearts(9);
   playVoice("outing-" + item.scene + ".mp3", { fallback:item.en });
   petSay("<span class='en'>" + item.en + "</span> " + item.cap);
-  setTimeout(function(){ scene.hidden = true; updatePetUI(); }, 4600);
+  setTimeout(function(){ scene.hidden = true; petBusy = false; updatePetUI(); }, 4600);
 }
 function buyPetItem(id, btn){
   ensureAudio();
@@ -2995,10 +3330,20 @@ function buyPetItem(id, btn){
     toast("🔒 先领养一只宠物，才能带它出去玩哦！", true);
     return;
   }
+  if(item.kind === "outing" && pet.condition){
+    sfxWrong();
+    toast(pet.condition === "sick"
+      ? "🤒 " + petDisplayName() + "生病啦，先买药治好再出去玩吧（一颗 ⭐50 分）"
+      : "🩹 " + petDisplayName() + "受伤啦，先买药治好再出去玩吧（一颗 ⭐50 分）", true);
+    petSpeakEn(petConditionText());
+    return;
+  }
   if(points < cost){
     if(btn){ btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake"); }
     sfxWrong();
-    toast("⭐ 积分不够啦，还差 " + (cost - points) + " 分。" + P().zh + "先答题赚积分吧！", true);
+    toast(item.kind === "medicine"
+      ? "💊 一颗药 ⭐50 分，还差 " + (cost - points) + " 分。" + P().zh + "先答题赚积分给" + petDisplayName() + "买药吧！"
+      : "⭐ 积分不够啦，还差 " + (cost - points) + " 分。" + P().zh + "先答题赚积分吧！", true);
     petSay("⭐ 还差 " + (cost - points) + " 分就能买" + item.emoji + item.name
       + "啦！<span class='en'>You can do it, " + P().en + "!</span>");
     petVoice("puppy-no-points",
@@ -3006,6 +3351,20 @@ function buyPetItem(id, btn){
     return;
   }
   points -= cost;
+  if(item.kind === "medicine"){
+    pet.inv.medicine = (pet.inv.medicine|0) + 1;
+    saveGame(); updateRewardUI(); renderShop(); updatePetUI();
+    if(pet.condition){
+      toast("💊 买到药啦（⭐50分），马上喂给" + petDisplayName() + "！", true);
+      feedMedicine();
+    } else {
+      confetti(40); sfxDing();
+      toast("💊 买了一颗药放进背包，生病受伤时喂它（一颗 ⭐50 分）", true);
+      petSay(item.bubble);
+      saveGame(); updatePetUI();
+    }
+    return;
+  }
   if(item.kind === "use") pet.inv[id]++;
   else if(item.kind === "toy") pet.toys.push(id);
   else if(item.kind === "decor") pet.decor.push(id);
@@ -3026,6 +3385,7 @@ function buyPetItem(id, btn){
 }
 function updatePetUI(){
   var stage = $("petStage"); if(!stage) return;
+  maybePetSick();
   renderPetVisual();
   var hungry = petIsHungry(), thirsty = petIsThirsty();
   stage.classList.toggle("hungry", hungry && !petSleeping);
@@ -3055,10 +3415,10 @@ function updatePetUI(){
     .filter(function(id){ return id !== "bed" && id !== "plush"; })
     .map(function(id){ var it = petItem(id); return it ? it.emoji : ""; }).join("");
   /* stats */
-  [["Hunger", pet.hunger], ["Thirst", pet.thirst], ["Happy", pet.happy]].forEach(function(pair){
+  [["Hunger", pet.hunger], ["Thirst", pet.thirst], ["Health", pet.health == null ? 100 : pet.health], ["Happy", pet.happy]].forEach(function(pair){
     $("ps" + pair[0] + "Fill").style.width = pair[1] + "%";
     $("ps" + pair[0] + "Num").textContent = pair[1];
-    $("ps" + pair[0]).classList.toggle("low", pair[1] < 35);
+    $("ps" + pair[0]).classList.toggle("low", pair[1] < 35 || (pair[0] === "Health" && !!pet.condition));
   });
   $("petStats").style.opacity = pet.adopted ? "1" : ".45";
   /* adoption */
@@ -3085,11 +3445,19 @@ function updatePetUI(){
   $("petWaterCount").textContent = "背包 " + pet.inv.water + " 个";
   $("petMilkCount").textContent = "背包 " + pet.inv.milk + " 个";
   $("petSoapCount").textContent = "背包 " + pet.inv.soap + " 个";
+  $("petMedicineCount").textContent = pet.condition
+    ? ((pet.inv.medicine|0) > 0 ? "背包 " + pet.inv.medicine + " 颗 · 快喂我！" : "一颗 ⭐50分 · 快买药")
+    : "背包 " + (pet.inv.medicine|0) + " 颗 · 一颗⭐50分";
+  $("petMedicineBtn").classList.toggle("need-medicine", !!pet.condition);
   $("petPlayHint").textContent = pet.toys.length
     ? petDisplayName() + "最爱玩啦" : "先买一个玩具";
   $("petSleepLabel").textContent = petSleeping ? "叫醒它" : "睡觉";
   $("petInv").innerHTML = "🎒 " + P().zh + "的背包：🍖宠物粮x" + pet.inv.food + " · 🦴骨头x" + pet.inv.bone
     + " · 💧清水x" + pet.inv.water + " · 🥛牛奶x" + pet.inv.milk + " · 🧼洗澡用品x" + pet.inv.soap
+    + " · 💊药x" + (pet.inv.medicine|0)
+    + (pet.condition ? "<br/>" + (pet.condition === "sick"
+        ? "🤒 " + petDisplayName() + "生病啦：没精神、咳嗽，喂一颗药（⭐50分）就好"
+        : "🩹 " + petDisplayName() + "受伤啦：头上贴着绷带，喂一颗药（⭐50分）就好") : "")
     + "<br/>🐾 我的宠物：" + (pet.breeds.length
         ? pet.breeds.map(function(id){
             var b = breedOf(id);
@@ -3114,6 +3482,12 @@ function updatePetUI(){
         ? "🎉 原方攒够积分啦！点下面的大按钮领养豆豆吧！"
         : "豆豆在宠物屋等原方 🐶 累计得到 " + PET_ADOPT_NEED + " 分就能领养，还差 "
           + (PET_ADOPT_NEED - totalEarned) + " 分，加油！");
+    } else if(pet.condition === "sick"){
+      petSay("<span class='en'>Oh no, Yuanfang. I'm sick. Cough, cough. I need medicine, please.</span> "
+        + "生病啦 🤒 没精神还咳嗽，买一颗药（⭐50分）喂它吧！");
+    } else if(pet.condition === "hurt"){
+      petSay("<span class='en'>Ouch, Yuanfang! I'm hurt. I need medicine, please.</span> "
+        + "受伤啦 🩹 头上贴着绷带，买一颗药（⭐50分）喂它吧！");
     } else if(petSleeping){
       petSay("<span class='en'>Good night, Yuanfang!</span> 豆豆睡着啦 💤");
     } else if(hungry){
@@ -3140,7 +3514,7 @@ function adoptPet(){
   pet.adopted = true;
   if(pet.breeds.indexOf("basic") < 0) pet.breeds.push("basic");
   pet.activeBreed = "basic";
-  pet.hunger = 75; pet.thirst = 75; pet.happy = 90;
+  pet.hunger = 75; pet.thirst = 75; pet.happy = 90; pet.health = 100; pet.condition = "";
   pet.lastFed = Date.now(); pet.lastDrink = Date.now(); pet.lastUpdate = Date.now();
   confetti(130); sfxFanfare(); petHearts(10);
   petAnimate("happy-jump", 2600);
@@ -3178,6 +3552,11 @@ var petPlayFlip = false;
 function playWithPet(){
   ensureAudio();
   if(!pet.adopted) return;
+  if(pet.condition){
+    toast(pet.condition === "sick" ? "🤒 生病啦，先喂药治好再玩吧" : "🩹 受伤啦，先喂药治好再玩吧", true);
+    petSpeakEn(petConditionText());
+    return;
+  }
   if(petSleeping){ toast("💤 豆豆睡着啦，先点「叫醒它」吧"); return; }
   if(!pet.toys.length){
     toast("⚽ 先在宠物商店买一个玩具，再和豆豆玩！");
@@ -3213,6 +3592,12 @@ function patPet(){
   pet.happy = petClamp(pet.happy + 6);
   pet.lastUpdate = Date.now();
   petHearts(8);
+  if(pet.condition){
+    petSay("<span class='en'>Thank you, Yuanfang. I feel a little better.</span> 摸摸它，它舒服一点啦，再喂颗药就好啦 💊");
+    petSpeakEn("Thank you, Yuanfang. I feel a little better. I need medicine, please.");
+    saveGame(); updatePetUI();
+    return;
+  }
   petAnimate("happy-jump", 1400);
   petSay("<span class='en'>I love you, Yuanfang! You're the best!</span>");
   petVoice("puppy-love", "I love you, Yuanfang! You're the best!");
@@ -3251,6 +3636,14 @@ function tapPet(){
     return;
   }
   if(petSleeping){ petHearts(2); return; }
+  if(pet.condition){
+    petHearts(3);
+    petSay(pet.condition === "sick"
+      ? "<span class='en'>Oh no, Yuanfang. I'm sick. Cough, cough. I need medicine, please.</span> 🤒"
+      : "<span class='en'>Ouch, Yuanfang! I'm hurt. I need medicine, please.</span> 🩹");
+    petSpeakEn(petConditionText());
+    return;
+  }
   if(petIsHungry()){
     petSay("<span class='en'>Yuanfang, I'm hungry! Please feed me!</span> 🍖");
     petVoice("puppy-hungry", "Yuanfang, I'm hungry! Please feed me!");
@@ -3553,7 +3946,11 @@ function show(id){
     if(id === "view-home") renderThemes();
     if(id === "view-g6units") renderG6Units();
     if(id === "view-shop"){ renderShop(); renderStickers(); }
-    if(id === "view-pet") updatePetUI();
+    if(id === "view-pet"){
+      updatePetUI();
+      if(started && pet.adopted && pet.condition)
+        setTimeout(function(){ petSpeakEn(petConditionText()); }, 450);
+    }
     if(id === "view-race" || id === "view-home") syncNow(false);
   }
   if(started) sfxWhoosh();
@@ -5637,7 +6034,7 @@ function applyCloud(myDoc, otherDocs){
     /* mirror that child's bin for the race display; never regress */
     var mirror = playerStore[otherId] || freshSnapshot();
     if(!mirror.pet) mirror.pet = freshSnapshot().pet;
-    if(!mirror.pet.inv) mirror.pet.inv = { food:0, bone:0, water:0, milk:0, soap:0 };
+    if(!mirror.pet.inv) mirror.pet.inv = { food:0, bone:0, water:0, milk:0, soap:0, medicine:0 };
     if((cloudOther.updatedAt|0) >= (mirror.cloudUpdatedAt|0)){
       mirror.todayPoints = cloudOther.todayPoints|0;
       mirror.pointsDay = cloudOther.pointsDay || "";
@@ -5776,6 +6173,7 @@ $("petWaterBtn").addEventListener("click", function(){ usePetItem("water"); });
 $("petMilkBtn").addEventListener("click", function(){ usePetItem("milk"); });
 $("petBathBtn").addEventListener("click", function(){ usePetItem("soap"); });
 $("petPlayBtn").addEventListener("click", playWithPet);
+$("petMedicineBtn").addEventListener("click", feedMedicine);
 $("petPatBtn").addEventListener("click", patPet);
 $("petSleepBtn").addEventListener("click", togglePetSleep);
 $("playerYuanfangBtn").addEventListener("click", function(){ switchPlayer("yuanfang", true); });
