@@ -198,6 +198,8 @@
   .dots { display:flex; gap:7px; flex-wrap:wrap; justify-content:center; flex:1; }
   .dot { width:15px; height:15px; border-radius:50%; background:rgba(255,255,255,.75); border:3px solid #b8a9e8; transition:all .25s;}
   .dot.on { background:#ffd93d; border-color:#ffb703; transform:scale(1.35);}
+  .dots.many { gap:4px; }
+  .dots.many .dot { width:9px; height:9px; border-width:2px; }
   .dot.done { background:#80ed99; border-color:#38b000;}
   .word-bubbles { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:20px; }
   .bubble-btn { width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,.92); font-size:33px; display:grid; place-items:center; box-shadow:0 5px 0 rgba(91,74,138,.28); position:relative; transition:transform .15s; font-weight:900; color:#3b2d5c;}
@@ -424,6 +426,23 @@
   .sticker.locked { background: #f1eaff; border-color: #c8b6e8; filter: grayscale(1); opacity: .45; position: relative; }
   .sticker.locked .lock { position: absolute; right: 1px; bottom: 1px; font-size: 19px; filter: none; }
   .sticker-note { font-size: 16px; font-weight: 900; color: #7a6fa3; margin-top: 10px; }
+  .sticker-btn { position: relative; padding: 0; }
+  .sticker-btn .sell-tag { position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%);
+    background: linear-gradient(160deg,#ffd93d,#ffb703); color: #7a4a00; font-size: 13px; font-weight: 900;
+    border-radius: 999px; padding: 1px 9px; white-space: nowrap; box-shadow: 0 3px 0 #d96f00; }
+  .sticker-btn.selected { outline: 6px solid #ff5d8f; transform: scale(1.14) rotate(-4deg); background: #ffe3ec; }
+  .sticker-btn.selling { animation: sellFly .65s ease-in forwards; }
+  @keyframes sellFly { 0%{transform:scale(1.14) rotate(-4deg);opacity:1;}
+    45%{transform:translateY(-34px) scale(1.3) rotate(10deg);opacity:1;}
+    100%{transform:translateY(-90px) scale(.3) rotate(40deg);opacity:0;} }
+  .sell-bar { margin-top: 20px; background: #fff7d6; border: 3px dashed #ffb703; border-radius: 24px;
+    padding: 14px 16px; font-size: 19px; font-weight: 900; color: #7a4a00; text-align: center; line-height: 1.5; }
+  .sell-bar .sell-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 12px; }
+  .sell-yes { min-height: 62px; padding: 12px 30px; border-radius: 999px; font-size: 22px; font-weight: 900; color: #fff;
+    background: linear-gradient(160deg,#80ed99,#38b000); box-shadow: 0 7px 0 #2b8a00; text-shadow: 0 2px 0 rgba(0,0,0,.14); }
+  .sell-no { min-height: 62px; padding: 12px 30px; border-radius: 999px; font-size: 22px; font-weight: 900;
+    background: #fff; color: #3b2d5c; box-shadow: 0 7px 0 rgba(91,74,138,.3); }
+  .sell-yes:active, .sell-no:active { transform: scale(.93); }
   .shop-panel { background: rgba(255,255,255,.9); border-radius: 30px; padding: 18px; box-shadow: 0 6px 0 rgba(91,74,138,.18); }
   .shop-note { font-size: 17px; font-weight: 800; color: #7a6fa3; margin: 0 0 6px; }
   .shop-group-title { font-size: 21px; font-weight: 900; margin: 16px 0 10px; }
@@ -890,6 +909,7 @@
     <div class="sticker-shelf">
       <div class="stickers" id="stickerShelf"></div>
       <div class="sticker-note" id="stickerNote"></div>
+      <div class="sell-bar" id="sellBar"></div>
     </div>
 
     <h2 class="section-title">🎁 宝贝商店 <span class="wave-line"></span></h2>
@@ -1255,6 +1275,9 @@
 <script src="audio-8.js"></script>
 <script src="audio-9.js"></script>
 <script src="audio-10.js"></script>
+<script src="audio-11.js"></script>
+<script src="audio-12.js"></script>
+<script src="audio-13.js"></script>
 <script>
 "use strict";
 /* ================= data ================= */
@@ -1346,6 +1369,29 @@ function isYuanyuan(){ return currentPlayer === "yuanyuan"; }
       else t.words.push({en:x[0], zh:x[1], emoji:x[2]});
     });
   });
+})();
+/* ===== vocabulary expansion: every young theme 30+ words (numbers to 100),
+   daily phrases 30, grade-6 words +42, phrases +20, sentences +10.
+   Every new word/phrase/sentence has its own pre-recorded clip below. ===== */
+(function(){
+  var extra2 = {"animals": [["lion", "狮子", "🦁"], ["tiger", "老虎", "🐯"], ["monkey", "猴子", "🐵"], ["cow", "奶牛", "🐄"], ["horse", "马", "🐴"], ["goat", "山羊", "🐐"], ["mouse", "老鼠", "🐭"], ["panda", "熊猫", "🐼"], ["koala", "考拉", "🐨"], ["owl", "猫头鹰", "🦉"], ["whale", "鲸鱼", "🐳"], ["shark", "鲨鱼", "🦈"], ["turtle", "乌龟", "🐢"], ["octopus", "章鱼", "🐙"]], "colors": [["beige", "米色", "#e8dcc3"], ["turquoise", "青绿色", "#40e0d0"], ["violet", "紫罗兰色", "#8f5fe8"], ["magenta", "洋红色", "#e83e9e"], ["lime", "青柠绿", "#a6d61c"], ["navy", "藏青色", "#1f3a93"], ["teal", "蓝绿色", "#008080"], ["coral", "珊瑚色", "#ff7f50"], ["cream", "奶油色", "#fff3d6"], ["mint", "薄荷绿", "#98e6c3"], ["lavender", "淡紫色", "#c3a6e8"], ["maroon", "栗色", "#800000"], ["olive", "橄榄绿", "#808000"], ["cyan", "青色", "#00c2d1"], ["indigo", "靛蓝色", "#4b0082"]], "fruits": [["green apple", "青苹果", "🍏"], ["lime", "青柠", "🍋‍🟩"], ["avocado", "牛油果", "🥑"], ["tomato", "西红柿", "🍅"], ["olive", "橄榄", "🫒"], ["chestnut", "栗子", "🌰"], ["peanut", "花生", "🥜"], ["plum", "李子", "🟣"], ["apricot", "杏子", "🟠"], ["raspberry", "树莓", "🩷"], ["fig", "无花果", "🟢"], ["durian", "榴莲", "🟡"], ["lychee", "荔枝", "🔴"], ["dragon fruit", "火龙果", "🐲"]], "body": [["brain", "大脑", "🧠"], ["heart", "心脏", "❤️"], ["bone", "骨头", "🦴"], ["thumb", "大拇指", "👍"], ["nail", "指甲", "💅"], ["neck", "脖子", "🧣"], ["shoulder", "肩膀", "👕"], ["knee", "膝盖", "🦵"], ["toe", "脚趾", "🦶"], ["eyebrow", "眉毛", "〰️"], ["stomach", "肚子", "🍽️"], ["back", "背", "🎒"], ["elbow", "手肘", "💪"], ["wrist", "手腕", "⌚"], ["ankle", "脚踝", "🧦"]], "family": [["child", "孩子", "🧒"], ["classmate", "同学", "🧑‍🎓"], ["doctor", "医生", "👩‍⚕️"], ["nurse", "护士", "🧑‍⚕️"], ["cook", "厨师", "👨‍🍳"], ["farmer", "农民", "👨‍🌾"], ["policeman", "警察", "👮"], ["firefighter", "消防员", "🧑‍🚒"], ["singer", "歌手", "🧑‍🎤"], ["artist", "画家", "🧑‍🎨"], ["king", "国王", "🤴"], ["queen", "女王", "👸"], ["prince", "王子", "🫅"], ["neighbor", "邻居", "🏡"]]};
+  THEMES.forEach(function(th){
+    if(th.id === "family") th.zh = "家人和身边的人";
+    (extra2[th.id] || []).forEach(function(x){
+      if(th.id === "colors") th.words.push({en:x[0], zh:x[1], color:x[2]});
+      else th.words.push({en:x[0], zh:x[1], emoji:x[2]});
+    });
+    if(th.id === "numbers"){
+      [["twenty-one", "二十一", 21], ["twenty-two", "二十二", 22], ["twenty-three", "二十三", 23], ["twenty-four", "二十四", 24], ["twenty-five", "二十五", 25], ["twenty-six", "二十六", 26], ["twenty-seven", "二十七", 27], ["twenty-eight", "二十八", 28], ["twenty-nine", "二十九", 29], ["thirty", "三十", 30], ["forty", "四十", 40], ["fifty", "五十", 50], ["sixty", "六十", 60], ["seventy", "七十", 70], ["eighty", "八十", 80], ["ninety", "九十", 90], ["one hundred", "一百", 100]].forEach(function(x){ th.words.push({en:x[0], zh:x[1], num:x[2]}); });
+    }
+  });
+  YOUNG_PHRASE_THEME.words.push.apply(YOUNG_PHRASE_THEME.words, [{"en": "Good afternoon!", "zh": "下午好！", "emoji": "🌤️", "clip": "phrase-good-afternoon.mp3"}, {"en": "Good evening!", "zh": "晚上好！", "emoji": "🌆", "clip": "phrase-good-evening.mp3"}, {"en": "Good night!", "zh": "晚安！", "emoji": "🌙", "clip": "phrase-good-night.mp3"}, {"en": "How old are you?", "zh": "你几岁了？", "emoji": "🎂", "clip": "phrase-how-old-are-you.mp3"}, {"en": "I love you!", "zh": "我爱你！", "emoji": "❤️", "clip": "phrase-i-love-you.mp3"}, {"en": "Let's go!", "zh": "我们走吧！", "emoji": "🚀", "clip": "phrase-lets-go.mp3"}, {"en": "Be careful!", "zh": "小心！", "emoji": "⚠️", "clip": "phrase-be-careful.mp3"}, {"en": "Wait a moment.", "zh": "等一下。", "emoji": "⏳", "clip": "phrase-wait-a-moment.mp3"}, {"en": "I don't know.", "zh": "我不知道。", "emoji": "🤷", "clip": "phrase-i-dont-know.mp3"}, {"en": "Of course!", "zh": "当然啦！", "emoji": "👌", "clip": "phrase-of-course.mp3"}, {"en": "You're welcome.", "zh": "不客气。", "emoji": "😊", "clip": "phrase-youre-welcome.mp3"}, {"en": "Excuse me.", "zh": "打扰一下。", "emoji": "🙋", "clip": "phrase-excuse-me.mp3"}]);
+  var g6extra = {"g6-places": [{"en": "park", "zh": "公园", "emoji": "🌳", "ph": "/pɑːk/", "ex": "Let's play in the park.", "exzh": "我们去公园玩吧。", "clip": "g6word-park.mp3", "g6": true}, {"en": "school", "zh": "学校", "emoji": "🏫", "ph": "/skuːl/", "ex": "Our school is big and beautiful.", "exzh": "我们的学校又大又漂亮。", "clip": "g6word-school.mp3", "g6": true}, {"en": "zoo", "zh": "动物园", "emoji": "🦁", "ph": "/zuː/", "ex": "There are many animals in the zoo.", "exzh": "动物园里有许多动物。", "clip": "g6word-zoo.mp3", "g6": true}, {"en": "bank", "zh": "银行", "emoji": "🏦", "ph": "/bæŋk/", "ex": "The bank is next to the post office.", "exzh": "银行在邮局旁边。", "clip": "g6word-bank.mp3", "g6": true}, {"en": "hotel", "zh": "酒店", "emoji": "🏨", "ph": "/həʊˈtel/", "ex": "We stayed in a hotel last night.", "exzh": "我们昨晚住在酒店里。", "clip": "g6word-hotel.mp3", "g6": true}, {"en": "airport", "zh": "机场", "emoji": "✈️", "ph": "/ˈeəpɔːt/", "ex": "The airport is far from my home.", "exzh": "机场离我家很远。", "clip": "g6word-airport.mp3", "g6": true}, {"en": "beach", "zh": "海滩", "emoji": "🏖️", "ph": "/biːtʃ/", "ex": "We played on the beach yesterday.", "exzh": "我们昨天在海滩上玩。", "clip": "g6word-beach.mp3", "g6": true}], "g6-travel": [{"en": "bus", "zh": "公共汽车", "emoji": "🚌", "ph": "/bʌs/", "ex": "I go to school by bus.", "exzh": "我乘公共汽车去学校。", "clip": "g6word-bus.mp3", "g6": true}, {"en": "bike", "zh": "自行车", "emoji": "🚲", "ph": "/baɪk/", "ex": "My bike is red.", "exzh": "我的自行车是红色的。", "clip": "g6word-bike.mp3", "g6": true}, {"en": "boat", "zh": "小船", "emoji": "⛵", "ph": "/bəʊt/", "ex": "The boat is on the river.", "exzh": "小船在河上。", "clip": "g6word-boat.mp3", "g6": true}, {"en": "road", "zh": "道路", "emoji": "🛣️", "ph": "/rəʊd/", "ex": "Look both ways before you cross the road.", "exzh": "过马路前要左右看。", "clip": "g6word-road.mp3", "g6": true}, {"en": "bridge", "zh": "桥", "emoji": "🌉", "ph": "/brɪdʒ/", "ex": "There is a bridge over the river.", "exzh": "河上有一座桥。", "clip": "g6word-bridge.mp3", "g6": true}, {"en": "passport", "zh": "护照", "emoji": "🛂", "ph": "/ˈpɑːspɔːt/", "ex": "Don't forget your passport.", "exzh": "别忘了你的护照。", "clip": "g6word-passport.mp3", "g6": true}, {"en": "driver", "zh": "司机", "emoji": "🚕", "ph": "/ˈdraɪvə/", "ex": "The driver is very kind.", "exzh": "这位司机很友好。", "clip": "g6word-driver.mp3", "g6": true}], "g6-weekend": [{"en": "weekend", "zh": "周末", "emoji": "📅", "ph": "/ˌwiːkˈend/", "ex": "What will you do this weekend?", "exzh": "你这周末打算做什么？", "clip": "g6word-weekend.mp3", "g6": true}, {"en": "homework", "zh": "家庭作业", "emoji": "📚", "ph": "/ˈhəʊmwɜːk/", "ex": "I do my homework after dinner.", "exzh": "我晚饭后做家庭作业。", "clip": "g6word-homework.mp3", "g6": true}, {"en": "picnic", "zh": "野餐", "emoji": "🧺", "ph": "/ˈpɪknɪk/", "ex": "Let's have a picnic in the park.", "exzh": "我们去公园野餐吧。", "clip": "g6word-picnic.mp3", "g6": true}, {"en": "camping", "zh": "露营", "emoji": "🏕️", "ph": "/ˈkæmpɪŋ/", "ex": "We went camping last weekend.", "exzh": "我们上周末去露营了。", "clip": "g6word-camping.mp3", "g6": true}, {"en": "fishing", "zh": "钓鱼", "emoji": "🎣", "ph": "/ˈfɪʃɪŋ/", "ex": "My father likes fishing.", "exzh": "我爸爸喜欢钓鱼。", "clip": "g6word-fishing.mp3", "g6": true}, {"en": "swimming", "zh": "游泳", "emoji": "🏊", "ph": "/ˈswɪmɪŋ/", "ex": "Swimming is good exercise.", "exzh": "游泳是很好的运动。", "clip": "g6word-swimming.mp3", "g6": true}, {"en": "drawing", "zh": "画画", "emoji": "🎨", "ph": "/ˈdrɔːɪŋ/", "ex": "She is good at drawing.", "exzh": "她很擅长画画。", "clip": "g6word-drawing.mp3", "g6": true}], "g6-feelings": [{"en": "excited", "zh": "兴奋的", "emoji": "🤩", "ph": "/ɪkˈsaɪtɪd/", "ex": "I am excited about the trip.", "exzh": "我对这次旅行很兴奋。", "clip": "g6word-excited.mp3", "g6": true}, {"en": "tired", "zh": "累的", "emoji": "😴", "ph": "/ˈtaɪəd/", "ex": "I am tired after running.", "exzh": "跑完步我累了。", "clip": "g6word-tired.mp3", "g6": true}, {"en": "hungry", "zh": "饿的", "emoji": "😋", "ph": "/ˈhʌŋɡri/", "ex": "I am hungry. Let's eat.", "exzh": "我饿了，我们吃饭吧。", "clip": "g6word-hungry.mp3", "g6": true}, {"en": "thirsty", "zh": "渴的", "emoji": "🥤", "ph": "/ˈθɜːsti/", "ex": "He is thirsty. Give him some water.", "exzh": "他渴了，给他一些水。", "clip": "g6word-thirsty.mp3", "g6": true}, {"en": "surprised", "zh": "惊讶的", "emoji": "😮", "ph": "/səˈpraɪzd/", "ex": "She was surprised at the news.", "exzh": "她听到这个消息很惊讶。", "clip": "g6word-surprised.mp3", "g6": true}, {"en": "proud", "zh": "自豪的", "emoji": "🦚", "ph": "/praʊd/", "ex": "I am proud of my sister.", "exzh": "我为我姐姐感到自豪。", "clip": "g6word-proud.mp3", "g6": true}, {"en": "nervous", "zh": "紧张的", "emoji": "😬", "ph": "/ˈnɜːvəs/", "ex": "Don't be nervous. Take a deep breath.", "exzh": "别紧张，深呼吸。", "clip": "g6word-nervous.mp3", "g6": true}], "g6-past": [{"en": "played", "zh": "玩了", "emoji": "⚽", "ph": "/pleɪd/", "ex": "We played football yesterday.", "exzh": "我们昨天踢了足球。", "clip": "g6word-played.mp3", "g6": true}, {"en": "watched", "zh": "看了", "emoji": "📺", "ph": "/wɒtʃt/", "ex": "I watched TV last night.", "exzh": "我昨晚看了电视。", "clip": "g6word-watched.mp3", "g6": true}, {"en": "cooked", "zh": "做饭了", "emoji": "👨‍🍳", "ph": "/kʊkt/", "ex": "My mother cooked dinner for us.", "exzh": "妈妈为我们做了晚饭。", "clip": "g6word-cooked.mp3", "g6": true}, {"en": "cleaned", "zh": "打扫了", "emoji": "🧹", "ph": "/kliːnd/", "ex": "He cleaned his room on Sunday.", "exzh": "他星期天打扫了房间。", "clip": "g6word-cleaned.mp3", "g6": true}, {"en": "studied", "zh": "学习了", "emoji": "📖", "ph": "/ˈstʌdid/", "ex": "She studied English last night.", "exzh": "她昨晚学习了英语。", "clip": "g6word-studied.mp3", "g6": true}, {"en": "travelled", "zh": "旅行了", "emoji": "✈️", "ph": "/ˈtrævəld/", "ex": "We travelled to Beijing last year.", "exzh": "我们去年去北京旅行了。", "clip": "g6word-travelled.mp3", "g6": true}, {"en": "helped", "zh": "帮助了", "emoji": "🤝", "ph": "/helpt/", "ex": "I helped my friend with her homework.", "exzh": "我帮助朋友做作业。", "clip": "g6word-helped.mp3", "g6": true}], "g6-compare": [{"en": "better", "zh": "更好的", "emoji": "👍", "ph": "/ˈbetə/", "ex": "This book is better than that one.", "exzh": "这本书比那本书更好。", "clip": "g6word-better.mp3", "g6": true}, {"en": "slower", "zh": "更慢的", "emoji": "🐢", "ph": "/ˈsləʊə/", "ex": "The turtle is slower than the rabbit.", "exzh": "乌龟比兔子慢。", "clip": "g6word-slower.mp3", "g6": true}, {"en": "happier", "zh": "更开心的", "emoji": "😄", "ph": "/ˈhæpiə/", "ex": "I am happier today than yesterday.", "exzh": "我今天比昨天更开心。", "clip": "g6word-happier.mp3", "g6": true}, {"en": "easier", "zh": "更容易的", "emoji": "✅", "ph": "/ˈiːziə/", "ex": "This question is easier than that one.", "exzh": "这道题比那道更容易。", "clip": "g6word-easier.mp3", "g6": true}, {"en": "harder", "zh": "更难的", "emoji": "🧩", "ph": "/ˈhɑːdə/", "ex": "Maths is harder than English for me.", "exzh": "对我来说数学比英语更难。", "clip": "g6word-harder.mp3", "g6": true}, {"en": "closer", "zh": "更近的", "emoji": "📍", "ph": "/ˈkləʊsə/", "ex": "The park is closer to my home than the zoo.", "exzh": "公园比动物园离我家更近。", "clip": "g6word-closer.mp3", "g6": true}, {"en": "farther", "zh": "更远的", "emoji": "🔭", "ph": "/ˈfɑːðə/", "ex": "The moon is farther than the clouds.", "exzh": "月亮比云更远。", "clip": "g6word-farther.mp3", "g6": true}]};
+  G6_THEMES.forEach(function(th){
+    (g6extra[th.id] || []).forEach(function(w){ th.words.push(w); });
+  });
+  G6_PHRASE_THEME.words.push.apply(G6_PHRASE_THEME.words, [{"en": "go to school", "zh": "去上学", "emoji": "🏫", "ex": "I go to school by bus.", "exzh": "我乘公共汽车去上学。", "clip": "g6phrase-go-to-school.mp3", "g6": true}, {"en": "go home", "zh": "回家", "emoji": "🏠", "ex": "Let's go home together.", "exzh": "我们一起回家吧。", "clip": "g6phrase-go-home.mp3", "g6": true}, {"en": "have breakfast", "zh": "吃早餐", "emoji": "🍳", "ex": "I have breakfast at seven.", "exzh": "我七点吃早餐。", "clip": "g6phrase-have-breakfast.mp3", "g6": true}, {"en": "have lunch", "zh": "吃午餐", "emoji": "🍱", "ex": "We have lunch at school.", "exzh": "我们在学校吃午餐。", "clip": "g6phrase-have-lunch.mp3", "g6": true}, {"en": "have dinner", "zh": "吃晚餐", "emoji": "🍽️", "ex": "My family has dinner at six thirty.", "exzh": "我家六点半吃晚餐。", "clip": "g6phrase-have-dinner.mp3", "g6": true}, {"en": "brush teeth", "zh": "刷牙", "emoji": "🪥", "ex": "Brush your teeth before bed.", "exzh": "睡前要刷牙。", "clip": "g6phrase-brush-teeth.mp3", "g6": true}, {"en": "wash face", "zh": "洗脸", "emoji": "🧼", "ex": "I wash my face in the morning.", "exzh": "我早上洗脸。", "clip": "g6phrase-wash-face.mp3", "g6": true}, {"en": "do morning exercises", "zh": "做早操", "emoji": "🤸", "ex": "We do morning exercises every day.", "exzh": "我们每天做早操。", "clip": "g6phrase-do-morning-exercises.mp3", "g6": true}, {"en": "play basketball", "zh": "打篮球", "emoji": "🏀", "ex": "He plays basketball after school.", "exzh": "他放学后打篮球。", "clip": "g6phrase-play-basketball.mp3", "g6": true}, {"en": "play ping-pong", "zh": "打乒乓球", "emoji": "🏓", "ex": "Let's play ping-pong this afternoon.", "exzh": "我们今天下午打乒乓球吧。", "clip": "g6phrase-play-ping-pong.mp3", "g6": true}, {"en": "listen to music", "zh": "听音乐", "emoji": "🎵", "ex": "She likes to listen to music.", "exzh": "她喜欢听音乐。", "clip": "g6phrase-listen-to-music.mp3", "g6": true}, {"en": "watch a film", "zh": "看电影", "emoji": "🎬", "ex": "We will watch a film tonight.", "exzh": "我们今晚要看电影。", "clip": "g6phrase-watch-a-film.mp3", "g6": true}, {"en": "visit grandparents", "zh": "看望祖父母", "emoji": "👴", "ex": "I visit my grandparents every Sunday.", "exzh": "我每个星期天看望祖父母。", "clip": "g6phrase-visit-grandparents.mp3", "g6": true}, {"en": "help my mother", "zh": "帮助妈妈", "emoji": "💐", "ex": "I help my mother clean the house.", "exzh": "我帮妈妈打扫房子。", "clip": "g6phrase-help-my-mother.mp3", "g6": true}, {"en": "make a snowman", "zh": "堆雪人", "emoji": "⛄", "ex": "The children make a snowman in winter.", "exzh": "孩子们冬天堆雪人。", "clip": "g6phrase-make-a-snowman.mp3", "g6": true}, {"en": "fly a kite", "zh": "放风筝", "emoji": "🪁", "ex": "Let's fly a kite in the park.", "exzh": "我们去公园放风筝吧。", "clip": "g6phrase-fly-a-kite.mp3", "g6": true}, {"en": "take a bus", "zh": "乘公共汽车", "emoji": "🚌", "ex": "You can take a bus to the zoo.", "exzh": "你可以乘公共汽车去动物园。", "clip": "g6phrase-take-a-bus.mp3", "g6": true}, {"en": "cross the street", "zh": "过马路", "emoji": "🚸", "ex": "Be careful when you cross the street.", "exzh": "过马路时要小心。", "clip": "g6phrase-cross-the-street.mp3", "g6": true}, {"en": "wait for the bus", "zh": "等公共汽车", "emoji": "🚏", "ex": "We wait for the bus at the stop.", "exzh": "我们在车站等公共汽车。", "clip": "g6phrase-wait-for-the-bus.mp3", "g6": true}, {"en": "keep quiet", "zh": "保持安静", "emoji": "🤫", "ex": "Please keep quiet in the library.", "exzh": "请在图书馆保持安静。", "clip": "g6phrase-keep-quiet.mp3", "g6": true}]);
+  G6_SENTENCES.push.apply(G6_SENTENCES, [{"type": "fill", "q": "There ___ two cats under the tree.", "zh": "树下有两只猫。", "ans": "are", "opts": ["are", "is", "am", "be"], "full": "There are two cats under the tree.", "clip": "g6sent-55.mp3"}, {"type": "fill", "q": "She ___ her homework every evening.", "zh": "她每天晚上做家庭作业。", "ans": "does", "opts": ["does", "do", "did", "doing"], "full": "She does her homework every evening.", "clip": "g6sent-56.mp3"}, {"type": "fill", "q": "We are ___ to the zoo tomorrow.", "zh": "我们明天要去动物园。", "ans": "going", "opts": ["going", "go", "goes", "went"], "full": "We are going to the zoo tomorrow.", "clip": "g6sent-57.mp3"}, {"type": "fill", "q": "He ___ a bike to school yesterday.", "zh": "他昨天骑自行车去学校。", "ans": "rode", "opts": ["rode", "ride", "rides", "riding"], "full": "He rode a bike to school yesterday.", "clip": "g6sent-58.mp3"}, {"type": "fill", "q": "This book is ___ than that one.", "zh": "这本书比那本书更有趣。", "ans": "more interesting", "opts": ["more interesting", "interesting", "most interesting", "interestinger"], "full": "This book is more interesting than that one.", "clip": "g6sent-59.mp3"}, {"type": "fill", "q": "You should ___ your hands before eating.", "zh": "吃饭前你应该洗手。", "ans": "wash", "opts": ["wash", "washes", "washed", "washing"], "full": "You should wash your hands before eating.", "clip": "g6sent-60.mp3"}, {"type": "fill", "q": "___ you like some water?", "zh": "你想喝点水吗？", "ans": "Would", "opts": ["Would", "Are", "Is", "Do"], "full": "Would you like some water?", "clip": "g6sent-61.mp3"}, {"type": "choose", "q": "", "zh": "你打算这周末做什么？", "ans": "What are you going to do this weekend?", "opts": ["What are you going to do this weekend?", "What did you do last weekend?", "How was your weekend?", "Where is the weekend?"], "full": "What are you going to do this weekend?", "clip": "g6sent-62.mp3"}, {"type": "fill", "q": "My father ___ to work by car every day.", "zh": "我爸爸每天开车去上班。", "ans": "goes", "opts": ["goes", "go", "going", "went"], "full": "My father goes to work by car every day.", "clip": "g6sent-63.mp3"}, {"type": "fill", "q": "Don't ___ late for school.", "zh": "上学不要迟到。", "ans": "be", "opts": ["be", "is", "are", "am"], "full": "Don't be late for school.", "clip": "g6sent-64.mp3"}]);
 })();
 /* grade-6 to grade-7 grammar sentence practice: be / present simple /
    present continuous / past simple / future / comparatives / can-must /
@@ -1650,9 +1696,12 @@ var curTheme = null, curIdx = 0;
    Questions never come out in list order (no one, two, three...). */
 var curOrder = [], curPos = 0;
 function reshuffleTheme(avoidIdx){
-  curOrder = shuffle(curTheme.words.map(function(_, i){ return i; }));
+  curOrder = freshQueue("theme:" + curTheme.id,
+    curTheme.words.map(function(_, i){ return i; }), curTheme.words.length);
   if(curOrder.length > 1 && curOrder[0] === avoidIdx){
-    var t = curOrder[0]; curOrder[0] = curOrder[1]; curOrder[1] = t;
+    var j = 1 + Math.floor(Math.random() * (curOrder.length - 1));
+    var t = curOrder[0]; curOrder[0] = curOrder[j]; curOrder[j] = t;
+    lastRoundSeq["theme:" + curTheme.id] = curOrder.map(roundKeyOf);
   }
   curPos = 0;
   curIdx = curOrder[0];
@@ -1662,6 +1711,61 @@ var game = null;
 
 function $(id){ return document.getElementById(id); }
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+/* Anti-repeat rounds: finishing a round and starting again must NOT bring
+   back the same questions in the same order. freshQueue remembers the last
+   round per module and picks a new order that (a) is never identical,
+   (b) never starts with the previous round's last question, and (c) reuses
+   as few of the previous round's questions as the pool allows.
+   freshOptions does the same for one question's option order. */
+var lastRoundSeq = {}, lastOptionSeq = {};
+function roundKeyOf(x){
+  if(x == null) return "";
+  if(typeof x !== "object") return String(x);
+  if(x.word) return (x.theme ? x.theme.id + ":" : "") + x.word.en;
+  if(x.en) return x.en;
+  if(x.full) return x.full;
+  if(x.q) return x.q;
+  if(x.answer) return (x.kind || "") + ":" + x.answer;
+  return JSON.stringify(x);
+}
+function pickFresh(name, candidates){
+  var prev = lastRoundSeq[name] || [], prevSet = {};
+  prev.forEach(function(k){ prevSet[k] = true; });
+  var best = null, bestScore = 1e9;
+  candidates.forEach(function(cand){
+    var keys = cand.map(roundKeyOf);
+    if(prev.length && keys.join("|") === prev.join("|")) return;
+    if(prev.length && keys[0] === prev[prev.length - 1]) return;
+    var overlap = 0, samePos = 0;
+    keys.forEach(function(k, i){
+      if(prevSet[k]) overlap++;
+      if(prev[i] === k) samePos++;
+    });
+    var score = overlap * 3 + samePos;
+    if(score < bestScore){ bestScore = score; best = cand; }
+  });
+  if(!best) best = candidates[0];
+  lastRoundSeq[name] = best.map(roundKeyOf);
+  return best;
+}
+function freshQueue(name, pool, count){
+  count = Math.min(count, pool.length);
+  var cands = [];
+  for(var i = 0; i < 60; i++) cands.push(shuffle(pool).slice(0, count));
+  return pickFresh(name, cands);
+}
+function freshBuiltQueue(name, builder){
+  var cands = [];
+  for(var i = 0; i < 40; i++) cands.push(builder());
+  return pickFresh(name, cands);
+}
+function freshOptions(name, arr, keyFn){
+  keyFn = keyFn || roundKeyOf;
+  var prev = lastOptionSeq[name], cand = shuffle(arr), tries = 0;
+  while(prev && cand.map(keyFn).join("|") === prev && tries++ < 24) cand = shuffle(arr);
+  lastOptionSeq[name] = cand.map(keyFn).join("|");
+  return cand;
+}
 
 /* ================= mascot (SVG owl) ================= */
 var OWL = '<svg viewBox="0 0 200 210" width="100%" role="img" aria-label="猫头鹰老师">'
@@ -1701,11 +1805,15 @@ var musicOn = true;           // background music toggle
 var voicePlaying = false;
 var recActive = false;
 var songPlaying = false;
-var BGM_BASE = 0.28, BGM_DUCK = 0.06;
-/* All 279 pre-recorded clips (words, letters, praise, puppy, dialogue,
+var BGM_BASE = 0.34, BGM_DUCK = 0.13;   /* gentle duck: music stays audible under speech */
+/* All pre-recorded clips (words, letters, praise, puppy, dialogue,
    sound effects, background music, alphabet song) embedded as base64
    data URIs so this page is one self-contained file: it can be sent to
-   each child's phone and opened directly, with sound, no other files. */
+   each child's phone and opened directly, with sound, no other files.
+   Every voice clip is loudness-normalised to the same level (ffmpeg
+   loudnorm, -16 LUFS, true-peak -1.5 dB, quiet outliers lifted with a
+   limiter) so words, praise and dialogue all play at one steady volume
+   instead of jumping loud and quiet from clip to clip. */
 var AUDIO_DATA = window.AUDIO_DATA || {};
 function audioSrc(key){
   if(!key) return "";
@@ -1751,16 +1859,33 @@ function nameText(t){
 }
 
 function bgmWanted(){ return started && musicOn && !recActive && !document.hidden; }
+/* one central, smooth volume ramp so the music never jumps up or down */
+var bgmRamp = null;
+function setBgmVolume(target){
+  clearInterval(bgmRamp); bgmRamp = null;
+  var from = bgmAudio.volume;
+  if(Math.abs(from - target) < 0.012){ bgmAudio.volume = target; return; }
+  var step = 0, steps = 10;
+  bgmRamp = setInterval(function(){
+    step++;
+    bgmAudio.volume = from + (target - from) * (step / steps);
+    if(step >= steps){ clearInterval(bgmRamp); bgmRamp = null; }
+  }, 45);
+}
 function ensureBgm(){
   if(!bgmWanted()){
+    clearInterval(bgmRamp); bgmRamp = null;
     if(!bgmAudio.paused) bgmAudio.pause();
     return;
   }
-  bgmAudio.volume = (voicePlaying || songPlaying) ? BGM_DUCK : BGM_BASE;
+  var target = (voicePlaying || songPlaying) ? BGM_DUCK : BGM_BASE;
   if(bgmAudio.paused){
+    bgmAudio.volume = target;   /* start at the right level, no loud blip */
     var pr = bgmAudio.play();
     /* if the browser still blocks it, the next tap calls ensureBgm again */
     if(pr && pr.catch) pr.catch(function(){});
+  } else {
+    setBgmVolume(target);
   }
 }
 function updateBgm(){ ensureBgm(); }
@@ -1771,7 +1896,7 @@ function speakTTS(text, rate){
   try{
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(nameText(text));
-    u.lang = "en-US"; u.rate = rate && rate < 0.8 ? 0.55 : 0.85; u.pitch = 1.1;
+    u.lang = "en-US"; u.rate = rate && rate < 0.8 ? 0.55 : 0.85; u.pitch = 1.1; u.volume = 0.9;
     var vs = speechSynthesis.getVoices();
     var v = vs.filter(function(x){return /^en[-_]US/i.test(x.lang);})[0]
          || vs.filter(function(x){return /^en/i.test(x.lang);})[0];
@@ -1862,18 +1987,18 @@ function sfx(name, vol){
   try{
     sfxAudio.pause();
     sfxAudio.src = audioSrc("sfx-" + name);
-    sfxAudio.volume = (vol == null ? 0.55 : vol);
+    sfxAudio.volume = (vol == null ? 0.45 : vol);
     var pr = sfxAudio.play();
     if(pr && pr.catch) pr.catch(function(){});
   }catch(e){}
 }
 var lastPopAt = 0;
-function sfxPop(){ var now = Date.now(); if(now - lastPopAt < 160) return; lastPopAt = now; sfx("click", 0.45); }
-function sfxDing(){ sfx("correct", 0.65); }
-function sfxWrong(){ sfx("wrong", 0.55); }
-function sfxStar(){ sfx("star", 0.32); }
-function sfxFanfare(){ sfx("fanfare", 0.7); }
-function sfxWhoosh(){ sfx("whoosh", 0.18); }
+function sfxPop(){ var now = Date.now(); if(now - lastPopAt < 160) return; lastPopAt = now; sfx("click", 0.35); }
+function sfxDing(){ sfx("correct", 0.45); }
+function sfxWrong(){ sfx("wrong", 0.4); }
+function sfxStar(){ sfx("star", 0.28); }
+function sfxFanfare(){ sfx("fanfare", 0.5); }
+function sfxWhoosh(){ sfx("whoosh", 0.22); }
 
 /* unlock audio inside a tap gesture; also the music self-heal entry point */
 var audioCtx = null;
@@ -1935,7 +2060,7 @@ function snapshot(){
     totalCorrect:totalCorrect, todayCorrect:todayCorrect,
     chestsOpenedToday:chestsOpenedToday, savedDay:savedDay,
     todayPoints:todayPoints, pointsDay:pointsDay,
-    songRewardDay:songRewardDay, stickers:stickers.slice(), learned:learned,
+    songRewardDay:songRewardDay, stickers:stickers.slice(), stickerIdx:stickerIdx, learned:learned,
     themeDone:themeDone, recRewarded:recRewarded,
     abcHeard:(typeof abcHeard !== "undefined" ? abcHeard : {}),
     talkRewarded:(typeof talkRewarded !== "undefined" ? talkRewarded : {}),
@@ -1948,7 +2073,7 @@ function freshSnapshot(){
   return { points:0, totalEarned:0, streak:0, bestStreak:0, totalCorrect:0,
     todayCorrect:0, chestsOpenedToday:0, savedDay:todayKey(),
     todayPoints:0, pointsDay:todayKey(), songRewardDay:"",
-    stickers:[], learned:{}, themeDone:{}, recRewarded:{},
+    stickers:[], stickerIdx:0, learned:{}, themeDone:{}, recRewarded:{},
     abcHeard:{}, talkRewarded:{}, ownedOutfits:["none"], ownedBgs:["rainbow"],
     equippedOutfit:"none", equippedBg:"rainbow",
     pet:{ adopted:false, hunger:75, thirst:75, happy:80, lastUpdate:0,
@@ -2005,7 +2130,7 @@ function applySnapshot(s){
     savedDay = todayKey(); todayCorrect = 0; chestsOpenedToday = 0;
   }
   if(pointsDay !== todayKey()){ pointsDay = todayKey(); todayPoints = 0; }
-  stickerIdx = stickers.length;
+  stickerIdx = Math.max(s.stickerIdx|0, stickers.length);
   nextMilestone = (Math.floor(totalEarned / 50) + 1) * 50;
 }
 function saveGame(){
@@ -2203,7 +2328,8 @@ function updateRewardUI(){
   if(typeof updatePetUI === "function") updatePetUI();
   var note = $("stickerNote");
   if(note) note.textContent = "⭐ 再得 " + (nextMilestone - totalEarned)
-    + " 分解锁下一张贴纸 · 学完主题、闯关成功也有贴纸哦";
+    + " 分解锁下一张贴纸 · 学完主题、闯关成功也有贴纸哦"
+    + (stickers.length ? " · 点一张贴纸可以卖掉换 ⭐5 分 💰" : "");
   if(typeof renderRace === "function") renderRace();
   if(typeof renderPlayerSwitch === "function") renderPlayerSwitch();
 }
@@ -2287,16 +2413,87 @@ function giveSticker(why){
   toast("🎉 " + why + " 得到贴纸 " + st);
   saveGame(); updateRewardUI();
 }
+/* sell a sticker for 5 spendable points: tap a sticker, confirm, it flies
+   away, points land at once and sync. Locked slots can never be sold.
+   Sale points are spendable only (they do not inflate the lifetime level
+   or today's race score, and cannot mint a replacement sticker). */
+var sellPick = -1, sellBusy = false;
+function renderSellBar(){
+  var bar = $("sellBar"); if(!bar) return;
+  if(!stickers.length){
+    sellPick = -1;
+    bar.innerHTML = "🏅 还没有贴纸哦，答对题目、开宝箱、学完一个主题都能得到贴纸，"
+      + "贴纸还能卖 ⭐5 分呢！";
+    return;
+  }
+  if(sellPick < 0 || sellPick >= stickers.length){
+    bar.innerHTML = "💰 " + P().zh + "有 " + stickers.length
+      + " 张贴纸，点一张贴纸可以卖掉换 ⭐5 分";
+    return;
+  }
+  bar.innerHTML = "确定卖掉这张 " + stickers[sellPick] + " 贴纸，换 ⭐5 分吗？"
+    + '<div class="sell-actions">'
+    + '<button type="button" class="sell-yes" id="sellYesBtn">确定卖 ⭐+5</button>'
+    + '<button type="button" class="sell-no" id="sellNoBtn">不卖了</button></div>';
+  $("sellYesBtn").addEventListener("click", sellPickedSticker);
+  $("sellNoBtn").addEventListener("click", function(){
+    ensureAudio(); sfxPop(); sellPick = -1; renderStickers();
+  });
+}
+function sellPickedSticker(){
+  if(sellBusy || sellPick < 0 || sellPick >= stickers.length) return;
+  ensureAudio();
+  sellBusy = true;
+  var idx = sellPick, emoji = stickers[idx];
+  var btn = document.querySelector('[data-sell="' + idx + '"]');
+  if(btn){ btn.classList.add("selling"); btn.disabled = true; }
+  sfxStar(); confetti(42);
+  setTimeout(function(){
+    sellBusy = false;
+    if(stickers[idx] !== emoji){ renderStickers(); return; }
+    var before = points;
+    stickers.splice(idx, 1);
+    sellPick = -1;
+    points += 5;
+    if(btn) flyPoints(btn, "+5");
+    renderPointsCountUp(before, points);
+    renderStickers();
+    updateRewardUI();
+    saveGame();                       /* local save + scheduled sync push */
+    if(typeof syncNow === "function" && typeof myIdentity === "function"
+       && myIdentity() === currentPlayer) syncNow(false);   /* push right away */
+    showPraiseBanner("💰 卖掉贴纸啦！",
+      "⭐ +5 分 · 还剩 " + stickers.length + " 张贴纸", true);
+    toast("💰 " + P().zh + "卖掉一张贴纸 " + emoji + "，⭐+5 分！", true);
+    playVoice("sell-sticker-yf.mp3",
+      { fallback:"Great, Yuanfang! You sold a sticker and got five points!" });
+  }, 660);
+}
 function renderStickers(){
   var shelf = $("stickerShelf");
   var slots = Math.max(STICKER_POOL.length, stickers.length);
   var html = "";
   for(var i = 0; i < slots; i++){
-    if(i < stickers.length) html += '<span class="sticker">' + stickers[i] + '</span>';
+    if(i < stickers.length)
+      html += '<button type="button" class="sticker sticker-btn'
+        + (i === sellPick ? ' selected' : '') + '" data-sell="' + i
+        + '" aria-label="卖掉这张贴纸换5分">' + stickers[i]
+        + '<span class="sell-tag">卖5分</span></button>';
     else html += '<span class="sticker locked">' + STICKER_POOL[i % STICKER_POOL.length]
       + '<span class="lock">🔒</span></span>';
   }
   shelf.innerHTML = html;
+  shelf.querySelectorAll("[data-sell]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(sellBusy) return;
+      ensureAudio(); sfxPop();
+      sellPick = parseInt(b.getAttribute("data-sell"), 10);
+      renderStickers();
+      var bar = $("sellBar");
+      if(bar && bar.scrollIntoView) bar.scrollIntoView({ block:"nearest", behavior:"smooth" });
+    });
+  });
+  renderSellBar();
 }
 
 /* ---- treasure chest: every 10 correct answers today ---- */
@@ -3549,7 +3746,7 @@ function renderWord(autoSpeak){
   $("themeTitle").textContent = curTheme.en;
   $("themeSub").textContent = curTheme.zh + " · 🔀 随机出题 · 第 " + (curPos+1) + " / " + curTheme.words.length + " 个";
   $("wordVisual").innerHTML = visualHTML(w);
-  $("countStars").textContent = w.num ? "⭐".repeat(w.num) : "";
+  $("countStars").textContent = w.num ? (w.num <= 20 ? "⭐".repeat(w.num) : "⭐ × " + w.num) : "";
   $("wordEn").className = "word-en" + (w.en.length > 12 ? " long" : "");
   $("wordEn").innerHTML = nameText(w.en).split("").map(function(ch,i){
     return '<span class="ltr" style="color:'+TILE_COLORS[i%TILE_COLORS.length]+';animation-delay:'+(i*0.07)+'s">'+(ch===" "?"&nbsp;":ch)+'</span>';
@@ -3566,6 +3763,7 @@ function renderWord(autoSpeak){
   resetRecorderUI();
   renderQuiz(w);
   // dots + bubbles follow the shuffled question order, not the list order
+  $("dots").className = "dots" + (curOrder.length > 24 ? " many" : "");
   $("dots").innerHTML = curOrder.map(function(wi, pos){
     var x = curTheme.words[wi];
     var cls = "dot" + (pos===curPos ? " on" : "") + (learned[curTheme.id+":"+x.en] ? " done" : "");
@@ -3576,7 +3774,7 @@ function renderWord(autoSpeak){
     var x = curTheme.words[wi];
     var inner;
     if(x.color) inner = '<span class="mini-blob" style="background:'+x.color+'"></span>';
-    else if(x.num) inner = x.num;
+    else if(x.num) inner = x.num >= 100 ? '<span style="font-size:21px">' + x.num + '</span>' : x.num;
     else inner = x.emoji;
     return '<button type="button" class="bubble-btn'+(pos===curPos?" on":"")+'" data-idx="'+wi+'" data-pos="'+pos+'" aria-label="'+x.en+'">'
       + inner + (learned[curTheme.id+":"+x.en] ? '<span class="tick">✓</span>' : '') + '</button>';
@@ -3613,7 +3811,7 @@ function renderQuiz(w){
     + '<span class="pts-badge">⭐ 答对 +' + (curTheme.pts ? 2 : 1) + ' 分</span>';
   $("quizFeedback").textContent = "";
   var distract = shuffle(curTheme.words.filter(function(x){ return x.en !== w.en; })).slice(0,3);
-  var options = shuffle([w].concat(distract));
+  var options = freshOptions("quiz:" + curTheme.id + ":" + w.en, [w].concat(distract));
   $("zhOptions").innerHTML = options.map(function(x,i){
     return '<button type="button" class="zh-option" data-en="'+x.en+'" style="background:'+OPTION_BGS[i%OPTION_BGS.length]+'">'+x.zh+'</button>';
   }).join("");
@@ -3818,7 +4016,7 @@ function playRecording(){
   if(!recURL) return;
   if(recAudio){ recAudio.pause(); }
   stopVoice();
-  recAudio = new Audio(recURL);
+  recAudio = new Audio(recURL); recAudio.volume = 0.9;
   voicePlaying = true; updateBgm();
   recAudio.onended = function(){ voicePlaying = false; updateBgm(); };
   recAudio.play().catch(function(){ voicePlaying = false; updateBgm(); toast("播放失败，再录一次试试 🎤"); });
@@ -3875,6 +4073,7 @@ function showAbc(i, speakIt){
 /* alphabet song: pre-recorded track (music + singing voice), tiles light up in time */
 var songAudio = new Audio(audioSrc("abc-song"));
 songAudio.preload = "auto";
+songAudio.volume = 0.6;   /* song sits at the same level as the voices */
 var SONG_STARTS = [0.35,0.97,1.59,2.21,2.83,3.45,4.07,5.17,5.79,6.41,7.03,7.65,7.99,8.33,8.67,9.01,9.96,10.58,11.20,11.82,12.44,13.06,13.96,14.58,15.20,15.82];
 var SONG_ENDING_AT = 17.37;
 var songTick = null, songIdx = -1;
@@ -3962,11 +4161,11 @@ function allWords(){
 function gamePts(target){ return target.theme.pts ? 2 : 1; }
 function startGame(){
   ensureAudio();
-  var pool = shuffle(allWords());
-  var targets = [], seen = {};
-  for(var i=0;i<pool.length && targets.length<10;i++){
-    if(!seen[pool[i].word.en]){ seen[pool[i].word.en]=true; targets.push(pool[i]); }
-  }
+  var seen = {}, pool = [];
+  allWords().forEach(function(x){
+    if(!seen[x.word.en]){ seen[x.word.en] = true; pool.push(x); }
+  });
+  var targets = freshQueue("game:" + currentPlayer, pool, 10);
   game = { targets: targets, round: 0, score: 0, lock: false, firstTry: true };
   $("gameStart").hidden = true; $("gameEnd").hidden = true; $("gamePlay").hidden = false;
   nextRound();
@@ -3993,7 +4192,7 @@ function nextRound(){
   same.concat(others).forEach(function(w){
     if(distract.length < 3 && !used[w.en]){ used[w.en]=true; distract.push(w); }
   });
-  var options = shuffle([target.word].concat(distract));
+  var options = freshOptions("game-opt:" + target.word.en, [target.word].concat(distract));
   if(gameMode === "pic"){
     /* big tappable picture + English word; options are Chinese meanings */
     $("gamePicBtn").hidden = false;
@@ -4321,7 +4520,7 @@ function playTalkMine(thenAuto){
   if(!talkRecURL) return;
   stopVoice();
   if(talkRecAudio) talkRecAudio.pause();
-  talkRecAudio = new Audio(talkRecURL);
+  talkRecAudio = new Audio(talkRecURL); talkRecAudio.volume = 0.9;
   voicePlaying = true; updateBgm();
   talkRecAudio.onended = function(){
     voicePlaying = false; updateBgm();
@@ -4599,7 +4798,7 @@ function stopReadFlow(){
 function startRead(){
   ensureAudio(); sfxPop();
   stopReadFlow();
-  readQueue = shuffle(readPool()).slice(0, 8);
+  readQueue = freshQueue("read:" + currentPlayer, readPool(), 8);
   readIdx = 0; readScore = 0;
   $("readStart").hidden = true; $("readEnd").hidden = true; $("readPlay").hidden = false;
   showReadSentence();
@@ -4820,7 +5019,7 @@ $("spellModeFillBtn").addEventListener("click", function(){ ensureAudio(); setSp
 function startSpell(){
   ensureAudio(); sfxPop();
   stopSpellFlow();
-  spellQueue = shuffle(spellPool()).slice(0, 10);
+  spellQueue = freshQueue("spell:" + currentPlayer, spellPool(), 10);
   spellIdx = 0; spellScore = 0;
   $("spellStart").hidden = true; $("spellEnd").hidden = true; $("spellPlay").hidden = false;
   nextSpellQuestion();
@@ -4845,7 +5044,7 @@ function nextSpellQuestion(){
     var pattern = w.en.slice(0, pos) + "_" + w.en.slice(pos + 1);
     var letters = shuffle("abcdefghijklmnopqrstuvwxyz".split("")
       .filter(function(c){ return c !== answer; })).slice(0, 3);
-    options = shuffle([answer].concat(letters));
+    options = freshOptions("spell-opt:fill:" + w.en, [answer].concat(letters));
     $("spellPicBtn").innerHTML = optionVisual(w)
       + '<span class="game-word-en">' + pattern + '</span>'
       + '<span class="game-tap-hint">👆 点图片听发音 · ' + w.zh + '</span>';
@@ -4853,7 +5052,8 @@ function nextSpellQuestion(){
       + '<span class="pts-badge">⭐ 答对 +' + pts + ' 分</span>';
   } else {
     answer = w.en;
-    options = shuffle([w.en].concat(misspellings(w.en).slice(0, 3)));
+    options = freshOptions("spell-opt:" + spellMode + ":" + w.en,
+      [w.en].concat(misspellings(w.en).slice(0, 3)));
     if(spellMode === "zh"){
       $("spellPicBtn").innerHTML = '<span class="o-emoji">❓</span>'
         + '<span class="game-word-en">' + w.zh + '</span>'
@@ -4937,7 +5137,7 @@ function stopSentFlow(){
 function startSent(){
   ensureAudio(); sfxPop();
   stopSentFlow();
-  sentQueue = shuffle(G6_SENTENCES).slice(0, 10);
+  sentQueue = freshQueue("sent", G6_SENTENCES, 10);
   sentIdx = 0; sentScore = 0;
   $("sentStart").hidden = true; $("sentEnd").hidden = true; $("sentPlay").hidden = false;
   nextSentQuestion();
@@ -4959,7 +5159,7 @@ function nextSentQuestion(){
         + "<br/><small>" + q.zh + "</small>"
       : "🇨🇳 " + q.zh + "<br/><small>选正确的英语句子</small>")
     + ' <span class="pts-badge">⭐ 答对 +2 分</span>';
-  var options = shuffle(q.opts);   // option order always shuffled
+  var options = freshOptions("sent-opt:" + q.full, q.opts);   // shuffled, never the same order twice
   $("sentOptions").innerHTML = options.map(function(o, i){
     return '<button type="button" class="zh-option sent-option" data-opt="'
       + o.replace(/"/g, "&quot;") + '" style="background:'
@@ -5059,7 +5259,7 @@ function buildListenQueue(){
 function startListen(){
   ensureAudio(); sfxPop();
   stopListenFlow();
-  listenQueue = buildListenQueue();
+  listenQueue = freshBuiltQueue("listen", buildListenQueue);
   listenIdx = 0; listenScore = 0;
   $("listenStart").hidden = true; $("listenEnd").hidden = true; $("listenPlay").hidden = false;
   nextListenQuestion();
@@ -5072,6 +5272,8 @@ function nextListenQuestion(){
   var token = ++listenToken;
   listenLock = false; listenFirst = true;
   var q = listenQueue[listenIdx];
+  q.options = freshOptions("listen-opt:" + q.kind + ":" + q.answer, q.options,
+    function(o){ return typeof o === "object" ? o.value : o; });
   $("listenRoundLabel").textContent = "第 " + (listenIdx + 1) + " / " + listenQueue.length + " 题";
   $("listenProgressFill").style.width = (listenIdx / listenQueue.length * 100) + "%";
   $("listenStars").textContent = listenScore;
@@ -5153,7 +5355,8 @@ function startFreeTalk(){
   ensureAudio(); sfxPop();
   stopFreeFlow(); stopVoice();
   var qs = freeQuestions();
-  freeQueue = shuffle(qs.map(function(q, i){ return { q:q, orig:i }; }));
+  var mapped = qs.map(function(q, i){ return { q:q, orig:i }; });
+  freeQueue = freshQueue("free:" + talkScene.id, mapped, mapped.length);
   freePos = 0; freeScore = 0;
   talkRunning = true;
   renderTalk();
