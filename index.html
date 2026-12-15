@@ -911,13 +911,12 @@
       <div class="count-stars" id="countStars"></div>
       <div class="word-en" id="wordEn">cat</div>
       <div class="word-ph" id="wordPh" hidden></div>
-      <div class="word-zh" id="wordZh">？？？</div>
+      <div class="word-zh" id="wordZh" hidden></div>
       <div class="word-example" id="wordExample" hidden></div>
 
       <div class="card-controls">
         <button class="act-btn btn-listen" id="listenBtn" type="button"><span class="ico">🔊</span>听一听</button>
         <button class="act-btn btn-slow" id="slowBtn" type="button"><span class="ico">🐢</span>慢慢读</button>
-        <button class="act-btn btn-peek" id="peekBtn" type="button"><span class="ico">👀</span>看中文</button>
         <button class="act-btn btn-rec" id="recBtn" type="button"><span class="ico">🎤</span><span id="recLabel">我来读</span></button>
         <button class="act-btn btn-play" id="playRecBtn" type="button" hidden><span class="ico">▶️</span>听我的</button>
       </div>
@@ -1640,6 +1639,17 @@ function P(){ return PLAYERS[currentPlayer]; }
 function otherPlayerIds(){ return PLAYER_IDS.filter(function(id){ return id !== currentPlayer; }); }
 function otherPlayerId(){ return otherPlayerIds()[0]; }
 var curTheme = null, curIdx = 0;
+/* curOrder = shuffled word indexes for this round; curPos = position in it.
+   Questions never come out in list order (no one, two, three...). */
+var curOrder = [], curPos = 0;
+function reshuffleTheme(avoidIdx){
+  curOrder = shuffle(curTheme.words.map(function(_, i){ return i; }));
+  if(curOrder.length > 1 && curOrder[0] === avoidIdx){
+    var t = curOrder[0]; curOrder[0] = curOrder[1]; curOrder[1] = t;
+  }
+  curPos = 0;
+  curIdx = curOrder[0];
+}
 var soundOn = true;
 var game = null;
 
@@ -3438,7 +3448,7 @@ function visualHTML(w, big){
 }
 function openTheme(id){
   curTheme = themeById(id);
-  curIdx = 0;
+  reshuffleTheme(-1);   // every entry into a theme starts a fresh random order
   sfxPop();
   show("view-theme");
   renderWord(true);
@@ -3448,7 +3458,7 @@ function renderWord(autoSpeak){
   if(quizTimer){ clearTimeout(quizTimer); quizTimer = null; }
   var w = curTheme.words[curIdx];
   $("themeTitle").textContent = curTheme.en;
-  $("themeSub").textContent = curTheme.zh + " · 第 " + (curIdx+1) + " / " + curTheme.words.length + " 个";
+  $("themeSub").textContent = curTheme.zh + " · 🔀 随机出题 · 第 " + (curPos+1) + " / " + curTheme.words.length + " 个";
   $("wordVisual").innerHTML = visualHTML(w);
   $("countStars").textContent = w.num ? "⭐".repeat(w.num) : "";
   $("wordEn").className = "word-en" + (w.en.length > 12 ? " long" : "");
@@ -3458,28 +3468,34 @@ function renderWord(autoSpeak){
   var phEl = $("wordPh");
   phEl.hidden = !w.ph;
   phEl.textContent = w.ph || "";
-  renderWordExample(w, !!learned[curTheme.id+":"+w.en]);
-  /* Chinese stays hidden until the child picks it below (or peeks) */
-  $("wordZh").textContent = learned[curTheme.id+":"+w.en] ? w.zh : "？？？";
+  renderWordExample(w, false);
+  /* No Chinese under the English while answering — even for words learned
+     before. The meaning only appears in the options below, and is shown
+     here as confirmation after a correct pick. */
+  $("wordZh").hidden = true;
+  $("wordZh").textContent = "";
   resetRecorderUI();
   renderQuiz(w);
-  // dots
-  $("dots").innerHTML = curTheme.words.map(function(x,i){
-    var cls = "dot" + (i===curIdx ? " on" : "") + (learned[curTheme.id+":"+x.en] ? " done" : "");
-    return '<span class="'+cls+'"></span>';
+  // dots + bubbles follow the shuffled question order, not the list order
+  $("dots").innerHTML = curOrder.map(function(wi, pos){
+    var x = curTheme.words[wi];
+    var cls = "dot" + (pos===curPos ? " on" : "") + (learned[curTheme.id+":"+x.en] ? " done" : "");
+    return '<span class="'+cls+'" data-idx="'+wi+'"></span>';
   }).join("");
   // bubbles
-  $("wordBubbles").innerHTML = curTheme.words.map(function(x,i){
+  $("wordBubbles").innerHTML = curOrder.map(function(wi, pos){
+    var x = curTheme.words[wi];
     var inner;
     if(x.color) inner = '<span class="mini-blob" style="background:'+x.color+'"></span>';
     else if(x.num) inner = x.num;
     else inner = x.emoji;
-    return '<button type="button" class="bubble-btn'+(i===curIdx?" on":"")+'" data-idx="'+i+'" aria-label="'+x.en+' '+x.zh+'">'
+    return '<button type="button" class="bubble-btn'+(pos===curPos?" on":"")+'" data-idx="'+wi+'" data-pos="'+pos+'" aria-label="'+x.en+'">'
       + inner + (learned[curTheme.id+":"+x.en] ? '<span class="tick">✓</span>' : '') + '</button>';
   }).join("");
   document.querySelectorAll("#wordBubbles .bubble-btn").forEach(function(b){
     b.addEventListener("click", function(){
-      curIdx = parseInt(b.getAttribute("data-idx"),10);
+      curPos = parseInt(b.getAttribute("data-pos"),10);
+      curIdx = curOrder[curPos];
       sfxPop(); renderWord(true);
     });
   });
@@ -3491,8 +3507,9 @@ function renderWordExample(w, revealZh){
   var exEl = $("wordExample");
   if(!w.ex){ exEl.hidden = true; exEl.innerHTML = ""; return; }
   exEl.hidden = false;
+  /* example translation also waits until after a correct pick */
   exEl.innerHTML = "📖 " + w.ex
-    + '<span class="ex-zh">' + (revealZh ? w.exzh : "例句中文：答对或点「看中文」就显示 👀") + '</span>';
+    + (revealZh && w.exzh ? '<span class="ex-zh">' + w.exzh + '</span>' : '');
 }
 function speakWord(rate){
   var w = curTheme.words[curIdx];
@@ -3524,17 +3541,19 @@ function chooseZh(btn, w){
     quizLock = true;
     btn.classList.add("correct");
     btn.insertAdjacentHTML("beforeend", '<span class="mark">✅</span>');
-    $("wordZh").textContent = w.zh;
+    $("wordZh").textContent = w.zh;   // Chinese confirmation, only after answering right
+    $("wordZh").hidden = false;
     renderWordExample(w, true);
     sfxDing(); confetti(36);
     var res = awardCorrect(btn, quizFirstTry, curTheme.pts || 8);
     markLearned(w);
-    var fromIdx = curIdx, advanced = false;
+    var fromPos = curPos, advanced = false;
     function advance(){
       if(advanced) return; advanced = true;
       if(quizTimer){ clearTimeout(quizTimer); quizTimer = null; }
-      if(!$("view-theme").hidden && curIdx === fromIdx && fromIdx < curTheme.words.length - 1){
-        curIdx = fromIdx + 1;
+      if(!$("view-theme").hidden && curPos === fromPos && fromPos < curOrder.length - 1){
+        curPos = fromPos + 1;
+        curIdx = curOrder[curPos];   // next in the shuffled order, never list order
         renderWord(true);   // next word appears and speaks itself
       }
     }
@@ -3547,10 +3566,10 @@ function chooseZh(btn, w){
     $("quizFeedback").style.color = "#2b8a00";
     showPraiseBanner("🎉 " + praiseText,
       "⭐ +" + res.pts + " 分" + (res.streak >= 2 ? " · 🔥 连对 " + res.streak + " 题" : ""));
-    if(fromIdx < curTheme.words.length - 1){
+    if(fromPos < curOrder.length - 1){
       quizTimer = setTimeout(advance, 5600);   // safety if audio is blocked
     } else {
-      $("quizFeedback").innerHTML += "<br/>🏁 这一组选完啦，" + P().zh + "太棒了！回首页选下一个主题吧 🌈";
+      $("quizFeedback").innerHTML += "<br/>🏁 这一组选完啦，" + P().zh + "太棒了！点「下一个」再随机来一组 🔀";
     }
   } else {
     quizFirstTry = false;
@@ -3570,11 +3589,13 @@ function markLearned(w, theme){
   learned[key] = true;
   if(theme === curTheme && !$("view-theme").hidden){
     /* update dots/ticks in place: rebuilding the card mid-tap swallowed clicks */
-    document.querySelectorAll("#dots .dot").forEach(function(d,i){
-      d.classList.toggle("done", !!learned[theme.id+":"+theme.words[i].en]);
+    document.querySelectorAll("#dots .dot").forEach(function(d){
+      var wi = parseInt(d.getAttribute("data-idx"),10);
+      d.classList.toggle("done", !!learned[theme.id+":"+theme.words[wi].en]);
     });
-    document.querySelectorAll("#wordBubbles .bubble-btn").forEach(function(b,i){
-      if(learned[theme.id+":"+theme.words[i].en] && !b.querySelector(".tick"))
+    document.querySelectorAll("#wordBubbles .bubble-btn").forEach(function(b){
+      var wi = parseInt(b.getAttribute("data-idx"),10);
+      if(learned[theme.id+":"+theme.words[wi].en] && !b.querySelector(".tick"))
         b.insertAdjacentHTML("beforeend", '<span class="tick">✓</span>');
     });
   }
@@ -3590,25 +3611,18 @@ function markLearned(w, theme){
 $("listenBtn").addEventListener("click", function(){ ensureAudio(); speakWord(0.82); });
 $("slowBtn").addEventListener("click", function(){ ensureAudio(); speakWord(0.5); });
 $("wordVisualBtn").addEventListener("click", function(){ ensureAudio(); speakWord(0.82); });
-$("peekBtn").addEventListener("click", function(){
-  ensureAudio();
-  var w = curTheme.words[curIdx];
-  $("wordZh").textContent = w.zh;
-  renderWordExample(w, true);
-  $("quizFeedback").textContent = "记住啦 👉 " + nameText(w.en) + " 是「" + w.zh + "」，再选一选 👇";
-  $("quizFeedback").style.color = "#4361ee";
-  speakWord(0.82);
-});
 $("wordCard").addEventListener("click", function(e){
   if(e.target.closest("button")) return;
   ensureAudio(); speakWord(0.82);
 });
 $("prevBtn").addEventListener("click", function(){
-  curIdx = (curIdx - 1 + curTheme.words.length) % curTheme.words.length;
+  if(curPos > 0){ curPos--; curIdx = curOrder[curPos]; }
+  else reshuffleTheme(curIdx);   // wrapping around starts a fresh random round
   sfxPop(); renderWord(true);
 });
 $("nextBtn").addEventListener("click", function(){
-  curIdx = (curIdx + 1) % curTheme.words.length;
+  if(curPos < curOrder.length - 1){ curPos++; curIdx = curOrder[curPos]; }
+  else reshuffleTheme(curIdx);   // finished the round: shuffle again, no repeat of the last word first
   sfxPop(); renderWord(true);
 });
 
