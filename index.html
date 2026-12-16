@@ -4682,7 +4682,7 @@ function endGame(){
     { fallback:"Great job, Yuanfang! You did it!" });
   else playVoice("game-end-yf-try.mp3",
     { fallback:"Good job, Yuanfang! Let's play again!" });
-  if(score >= 6){
+  if(score >= total * 0.9){
     setTimeout(function(){ giveSticker("原方闯关成功，答对 " + score + " 关！"); }, 900);
   }
   game = null;
@@ -5166,7 +5166,7 @@ function endRoundPanel(prefix, score, total, what){
     { fallback:"Great job, Yuanfang! You did it!" });
   else playVoice("game-end-yf-try.mp3",
     { fallback:"Good job, Yuanfang! Let's play again!" });
-  if(score >= total * 0.6)
+  if(score >= total * 0.9)
     setTimeout(function(){ giveSticker("原方" + what + "成功！"); }, 900);
 }
 
@@ -5920,7 +5920,7 @@ function endFreeTalk(){
   showPraiseBanner("💬 " + praise, "自由对话完成 ⭐ +" + bonus + " 分");
   $("talkStatus").innerHTML = "🎉 " + P().zh + "自由对话完成！答对 " + freeScore
     + " / " + total + " 轮，奖励 ⭐+" + bonus + "分！";
-  if(freeScore >= total * 0.75)
+  if(freeScore >= total * 0.9)
     setTimeout(function(){ giveSticker("原方自由对话答得真好！"); }, 900);
   $("talkStartBtn").textContent = "🔁 再来一轮自由对话";
   showTalkButtons({ start:true });
